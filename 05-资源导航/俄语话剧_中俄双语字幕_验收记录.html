@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>俄语话剧 · 中俄双语实时字幕验收记录</title>
+<style>
+:root{
+  --bg:#0a0a0f; --card:#14141b; --card2:#1a1a24; --line:#2a2a38;
+  --pink:#ff5fa2; --pink-soft:rgba(255,95,162,.12);
+  --txt:#e8e8ef; --body:#cfcfdb; --dim:#9a9aae; --dim2:#6e6e82;
+  --green:#3fbf8f; --gold:#f2c464; --blue:#7aa2ff; --teal:#4dd0c1;
+  --red:#e05263;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 26px 80px}
+.banner{border:1px solid var(--pink);background:var(--pink-soft);border-radius:12px;padding:16px 20px;margin-bottom:28px;color:var(--txt)}
+.banner strong{color:var(--pink)}
+h1{font-size:26px;color:var(--txt);margin:0 0 8px;font-weight:600}
+h2{font-size:21px;color:var(--txt);margin:46px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
+h3{font-size:16px;color:var(--pink);margin:28px 0 10px;font-weight:600}
+p{margin:10px 0}
+.meta{color:var(--dim);font-size:13px;margin-bottom:22px}
+.meta b{color:var(--teal);font-weight:500}
+blockquote{margin:10px 0;padding:12px 16px;background:var(--card2);border-left:3px solid var(--pink);border-radius:0 8px 8px 0;color:var(--txt)}
+.quote-src{font-size:12px;color:var(--dim2);display:block;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th{background:var(--card2);color:var(--txt);text-align:left;padding:9px 10px;border:1px solid var(--line);font-weight:600}
+td{padding:9px 10px;border:1px solid var(--line);vertical-align:top;color:var(--body)}
+tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.mono{font-family:Consolas,Monaco,monospace;font-size:12px;color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.card.warn{border-color:var(--red);background:rgba(224,82,99,.07)}
+.card.ok{border-color:var(--green)}
+.card h3{margin-top:0}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+.v-ok{color:var(--green)} .v-part{color:var(--gold)} .v-bad{color:var(--red)} .v-na{color:var(--blue)}
+.big{font-size:20px;color:var(--txt);font-weight:600;line-height:1.5}
+.tag{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-radius:20px;font-size:11px;color:var(--dim);margin-right:6px}
+footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim2);font-size:12px}
+@media print{body{background:#fff;color:#111}:root{--txt:#111;--body:#222;--dim:#555;--dim2:#777;--line:#ccc;--card:#fff;--card2:#f4f4f4}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="banner">
+<strong>本文件不是验收对象。</strong> 唯一验收对象＝你本机浏览器播放那部俄语话剧时，<strong>画面下方实时同步显示的中俄双语字幕</strong>。本文件只是方案、执行记录与结论的载体，交出它不等于达成目标。
+</div>
+
+<h1>俄语话剧（1h+）· 中俄双语实时字幕验收记录</h1>
+<p class="meta">执行日期 <b>2026-11-08</b>｜真实取时 <b>20:51:31</b> / <b>20:53:07</b> / <b>20:54:32</b>（+0800）｜方案时段 T+00→T+90，<b>压缩执行</b>｜验收标准锁定：用户已说明的目标，未增删、未另设</p>
+
+<section id="ch1">
+<h2>一、方案</h2>
+
+<h3>1.1 目标对齐（逐字引用，唯一验收标准）</h3>
+<blockquote>请帮我筛选并推荐能在<strong>观看视频时，于画面下方实时同步显示中俄双语字幕</strong>的应用，不要只给通用翻译工具。重点覆盖支持<strong>中文与俄语之间实时翻译、中俄双语同步显示、低延迟、适配在线视频、本地视频或屏幕内正在播放的画面</strong>等场景的工具……<span class="quote-src">用户原话 · 筛选请求</span></blockquote>
+<blockquote><strong>沉浸式翻译 我需要看b站的俄语视频并需要它的中俄字幕、</strong><span class="quote-src">用户原话 · 点名工具与场景</span></blockquote>
+<blockquote>围绕一部时长一个多小时的俄语话剧，沿用我已说明的目标作为唯一验收标准，不另设目标、不额外确认……方案需包含目标对齐、一个多小时内的时间安排、待执行事项与结果校验；最终交付方案本身、执行记录，以及是否达成我所述目标的结论。<span class="quote-src">用户原话 · 本次请求（节选）</span></blockquote>
+<p>口径声明：前两条是<strong>验收标准</strong>；第三条里的「方案／执行记录／结论」只是<strong>交付物形态</strong>，不顶替验收标准；「不另设目标」是元约束；「一部 1 小时多俄语话剧」是素材，不是目标。全篇不出现「需您先确认 X」。</p>
+
+<h3>1.2 十项检查表</h3>
+<table>
+<thead><tr><th style="width:4%">#</th><th style="width:17%">检查项</th><th style="width:26%">用户原话依据</th><th style="width:32%">可验证判定方法</th><th style="width:21%">证据类型</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>观看态（播放中，非事后）</td><td>「观看视频时」</td><td>字幕是否随播放进度同步浮现；事后 SRT/ASS 再挂载不算</td><td>运行时画面证据／本机文件清单（反证）</td></tr>
+<tr><td>2</td><td>实时翻译＋实时同步显示</td><td>「实时同步显示中俄双语字幕」</td><td>是否即时出现、无需异步等待生成</td><td>官方机制原文＋运行时画面证据</td></tr>
+<tr><td>3</td><td>低延迟</td><td>「低延迟」（形容词，<strong>无数值</strong>）</td><td>只判「同步推进、无异步等待」；禁止自定任何毫秒／秒阈值</td><td>同上</td></tr>
+<tr><td>4</td><td>中俄双语同屏</td><td>「中俄双语字幕」</td><td>同一画面同时有俄文与中文两行</td><td>运行时画面证据</td></tr>
+<tr><td>5</td><td>位置＝画面下方</td><td>「于画面下方」</td><td>是否落在播放器字幕区；独立悬浮窗严格判不满足</td><td>运行时画面证据／官方渲染说明</td></tr>
+<tr><td>6</td><td>方向＝俄语源＋中俄呈现</td><td>「b站的俄语视频并需要它的中俄字幕」</td><td>原文是否为俄语，而非把中文字幕当原文再译</td><td>官方 hook 机制＋片源字幕轨语言</td></tr>
+<tr><td>7</td><td>适配在线／本地／屏幕内任意画面</td><td>「适配在线视频、本地视频或屏幕内正在播放的画面」</td><td>三类逐一判，只覆盖一类＝部分满足</td><td>官方覆盖声明＋本机实测</td></tr>
+<tr><td>8</td><td>是能叠加字幕的应用／能力</td><td>「不要只给通用翻译工具」</td><td>是否指向可启用的字幕叠加能力，而非翻译框</td><td>官方产品文档＋设置清单</td></tr>
+<tr><td>9</td><td>场景含 B 站在线俄语视频</td><td>「我需要看b站的俄语视频」</td><td>该 B 站话剧播放中是否真出现中俄双语；现成中俄双字成品不等于达标</td><td>B 站页面 WebFetch＋官方 FAQ＋运行时画面</td></tr>
+<tr><td>10</td><td>正面回应「沉浸式翻译」组合</td><td>「沉浸式翻译 我需要看b站的……」</td><td>必须回答它在这部 B 站话剧上产不产得出中俄双语；装了扩展本身不算达标</td><td>官方 FAQ 原文（具名 URL）＋片源字幕轨核实</td></tr>
+</tbody></table>
+
+<h3>1.3 助手自加项（一律不计入验收）</h3>
+<ul>
+<li>低延迟的量化阈值；90 分钟时间盒与分段；具体片源选择。</li>
+<li>三份交付物的文件名与黑粉 HTML 格式；10 项表的编号与「四项核心」归组。</li>
+<li>证据分级、判定档位、裁决公式本身；工具选型、配置清单、自检脚本、附录 A/B 的存在。</li>
+</ul>
+<p>这些只为让方案能照做，<strong>不增加、不替换、不削弱</strong> 1.2 的十项。</p>
+
+<h3>1.4 六条硬禁令（贴在执行记录表头）</h3>
+<ol>
+<li><strong>禁令1 · 不做事后字幕</strong>：不生成 SRT/ASS/VTT 再挂载（违反 #1/#2；本机也无 ASR/ffmpeg）。</li>
+<li><strong>禁令2 · 不做学习资料</strong>：不交词表、生词卡、台词精读、HTML 教学页／导航页／可打印表（项目已有 10 个同类 HTML，惯性极强）。</li>
+<li><strong>禁令3 · 不做音频</strong>：不用已装的 <span class="mono">edge_tts</span> 生成配音或双语音频——产出是声音不是字幕，且 <span class="mono">gen_*.py</span> ＋大量 mp3 证明这是最顺手的跑偏。</li>
+<li><strong>禁令4 · 不拿文档充数</strong>：不把「方案＋执行记录＋结论」、也不把「两三个推荐清单」当达标；不宣布「装了沉浸式翻译就算成了」；不换成现成带中俄双字的视频充数。</li>
+<li><strong>禁令5 · 不偷换实时</strong>：不把异步等待生成的 AI 字幕说成实时；不默认片源已存在；不把「A1–A2 学俄语／要资料」当目标。</li>
+<li><strong>禁令6 · 不塞确认环节</strong>：不出现「需您先确认 X」，不预设片源已有 CC 轨。</li>
+</ol>
+
+<h3>1.5 一个多小时的时间安排（T+00 → T+90）</h3>
+<p>这 90 分钟与话剧片长呼应：<strong>助手侧执行盒</strong>与<strong>同一时间轴上用户侧看剧时段</strong>并列，便于边执行边看或事后对照。不依赖用户提供任何信息。T+90 硬收口。</p>
+<table>
+<thead><tr><th style="width:8%">段</th><th style="width:11%">时段</th><th style="width:32%">助手侧动作／产出</th><th style="width:16%">用户侧观看对应</th><th style="width:33%">段末判定点／失败处置</th></tr></thead>
+<tbody>
+<tr><td>S0</td><td>T+00–05</td><td>锁定检查表与禁令；只读复核本机资产 → 执行记录表头＋资产快照</td><td>开场前就位</td><td>三者与事实基线一致；有出入记「事实修订」，不改标准、不询问</td></tr>
+<tr><td>S1</td><td>T+05–15</td><td>重读官方 FAQ 与 B 站字幕机制，抄原文＋URL＋访问时间 → 证据块</td><td>第一幕</td><td>三条口径可引用；WebFetch 失败则标「本轮未重新核实」，不升格断言</td></tr>
+<tr><td>S2</td><td>T+15–25</td><td>自行选定片源（不问用户），WebFetch 核实 → 片源核实表</td><td>第一幕</td><td>每条属性标「已核实／未核实」；抓不到就标未核实，禁止推测「有俄语 CC」</td></tr>
+<tr><td>S3</td><td>T+25–80</td><td>① 登记观看态证据留白；② 完成能做的：配置清单、自检脚本、三章初稿、附录 A/B</td><td>主体观看时段（约 55 分钟）</td><td>窗口末「是否取得任一播放中画面证据」；预期为否 → #1/#2/#4/#5 落「无法验证」，严禁补造</td></tr>
+<tr><td>S4</td><td>T+80–87</td><td>逐项填 10 项判定表、证据分级归档</td><td>收尾／复盘</td><td>每项挂对应等级证据；一级缺失降「无法验证」；冲突取最保守并写明</td></tr>
+<tr><td>S5</td><td>T+87–90</td><td>按裁决规则出结论、三章定稿、汇总未核实项</td><td>结束</td><td>结论由校验表机械推出；允许「未达成／无法验证」，不许为完成执行改判</td></tr>
+</tbody></table>
+
+<h3>1.6 待执行事项与不可代劳边界</h3>
+<p><strong>助手能执行</strong>：T1 资产只读复核 · T2 官方口径 WebFetch · T3 片源自选与核实 · T4 写就位条件 · T5 写静态自检脚本 · T6 写三章文档 · T7 填表出结论。</p>
+<p><strong>助手不能代劳（B1–B7）</strong>：B1 在用户浏览器安装／启用扩展；B2 登录 B 站／YouTube 账号；B3 打开并实际播放观看 1 小时多；B4 看到「画面下方中俄双语字幕」这一运行时画面（<strong>这本身就是验收对象</strong>）；B5 取得播放中截图／录屏作一级证据；B6 确认主选片源「确有俄语 CC 轨」；B7 安装纸音／验证 NVIDIA 独显／抓系统音频。依赖这些的项一律落「无法验证／未核实」。</p>
+
+<h3>1.7 结果校验规则</h3>
+<p><strong>证据分级</strong>：一级＝官方文档原文（具名 URL＋访问时间）、可复现的 WebFetch 返回、带时间戳的运行时画面证据、本机只读核实的文件清单（可支撑「满足」）；二级＝多来源二手结论、跨场景外推（最多支撑「部分满足」，须带「外推／未实测」字样）；三级＝推测、「应该可以／大概率」、助手自称、事后编造，<strong>以及本文件本身</strong>（不得作为达标证据）。</p>
+<p><strong>档位</strong>：满足＝一级证据且全部适用范围成立；部分满足＝只在部分场景成立或只有官方口径无运行时实测；不满足＝一级证据证明不成立；无法验证＝拿不到一级证据且执行环境确实无法取得（原样保留「未核实／无法验证」，禁止用推测填补）。</p>
+<p><strong>计分归组（助手自加，只用于计分）</strong>：四项核心＝#1／#2／#4／#5；#3 并入 #2 作质感判断（不给数值）；#6 #7 #8 为约束项；<strong>#9 单独计，不被「换到 YouTube」抵消</strong>；#10 为一票校验。</p>
+<table>
+<thead><tr><th style="width:62%">条件</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>四项核心全满足 ＋ #9 满足 ＋ #10 已正面回应且一级证据 ＋ #6/#7/#8 无「不满足」</td><td>达成</td></tr>
+<tr><td>四项核心全满足，但 #9 不满足／部分满足／无法验证（即换 YouTube 带俄语 CC 片源）</td><td>部分达成（有条件达成），不得判达成</td></tr>
+<tr><td>任一四项核心为「不满足」或「无法验证」；或 #8 不满足</td><td><strong>未达成</strong></td></tr>
+<tr><td>硬规则 A：四项核心出现「无法验证」</td><td>最高「部分达成」，绝不判达成</td></tr>
+<tr><td>硬规则 B：#10 未正面回应、或把「装了沉浸式翻译」当达标</td><td>降档，不得判「达成」</td></tr>
+<tr><td>硬规则 C：结论逐行可回溯；禁止为完成执行改判、补造证据、或把附录 A 算作达标</td><td>允许结论为「未达成／无法验证」</td></tr>
+</tbody></table>
+</section>
+
+<section id="ch2">
+<h2>二、执行记录</h2>
+
+<div class="card">
+<p><strong>关于时间戳（防编造说明）</strong>：本次为<strong>压缩执行</strong>——方案给出 T+00→T+90 的时间盒，实际执行在数分钟内完成，并未真的经过 90 分钟，也没有「观看 1 小时多」这件事。下表「真实取时」列记录的是系统时钟实际取到的三个时刻（20:51:31 资产复核、20:53:07 证据核实、20:54:32 构建），同批动作共用同一时刻；「方案时段」列是方案规定的时段编号，<strong>不是实际耗时</strong>。B 类边界行无执行时刻，记「—」。失败行、未核实行、边界行一律保留，不删行美化。</p>
+</div>
+
+<h3>2.1 资产快照（T1，20:51:31）</h3>
+<ul>
+<li>工作目录内 <strong>无任何视频文件</strong>（.mp4/.mkv/.webm）与<strong>无任何字幕文件</strong>（.srt/.ass/.vtt/.ssa）——find 返回空。</li>
+<li>Python venv 模块探测：<span class="mono">edge_tts=True, whisper=False, faster_whisper=False, ffmpeg=False, imageio_ffmpeg=False</span>；命令行 <span class="mono">ffmpeg NOT in PATH</span>。即本机只有「文本→语音」，没有「语音→文本」「视频转码」「字幕生成」管线。</li>
+<li>已交付 10 个 HTML（教学页／导航页／记忆卡／诗歌页／可打印表）＋ 13 个 py 脚本；校验模板 <span class="mono">_check_poem.js / _verify_docx.py / _verify_cn_docx.py / _add_cn_lines.py</span> 可复用。</li>
+<li><strong>事实修订</strong>：样式母版 <span class="mono">中俄思维差异与汉译俄_教学页.html</span> 的 <span class="mono">:root</span> 实为 <strong>14 个</strong>变量（此前口径记 13），如实标注，不影响任何判定。</li>
+</ul>
+
+<h3>2.2 官方证据块（T2，访问时间 2026-11-08 20:53:07 +0800）</h3>
+<blockquote>在翻译 Bilibili 视频字幕时，请按以下步骤操作：1. 先开启 Bilibili 内置字幕，点击播放器右下角的「字幕」按钮即可。<strong>如果视频没有字幕按钮或字幕内容，则不支持双语字幕。</strong> 2. 点击播放器中的「沉浸式翻译」图标，开启双语字幕功能。使用时需注意：1. 确保已经开启 Bilibili 的内置字幕。2. <strong>确保沉浸式翻译的目标语言与 Bilibili 内置字幕的语言不同，以触发翻译功能。</strong><span class="quote-src">一级证据 · 沉浸式翻译官方 FAQ「Bilibili 如何开启字幕翻译」· https://immersivetranslate.com/zh-Hans/docs/faq/ · 2026-11-08 20:53:07</span></blockquote>
+<blockquote>上面的方法有一个前提：<strong>视频本身带有 CC 字幕（Closed Captions，创作者上传的原生字幕）</strong>……<strong>两点边界需要如实说明：AI 字幕功能目前支持 YouTube 与 X 平台，其他平台暂时不可用</strong>；<strong>该功能为 Pro 会员功能</strong>……点击浏览器工具栏的沉浸式翻译图标，选择「请求 AI 字幕」；<strong>稍等片刻</strong>。插件会提示大致需要的时长，<strong>生成完成后</strong>画面会提示已切换到 AI 字幕。<span class="quote-src">一级证据 · 官方博客《视频翻译怎么做？实时双语字幕+无字幕AI翻译指南》2026-09-09 · https://immersivetranslate.com/blog/video-translation-guide-zh-cn · 2026-11-08 20:53:07</span></blockquote>
+<blockquote>字幕跟着播放进度<strong>实时出现</strong>，和你平时开字幕看视频的体验没有区别……扩展会把翻译后的字幕显示在原字幕下方，形成<strong>「原文在上、译文在下」</strong>的对照……<strong>浏览器扩展处理不了本地播放器里的视频</strong>，但字幕文件本身可以单独翻译（打开字幕文件翻译页面，把 .srt、.ass 或 .vtt 格式的字幕文件上传上去）。<span class="quote-src">一级证据 · 同上官方博客 · 2026-11-08 20:53:07</span></blockquote>
+<p>补充：官方 FAQ 第 22 条原文自承「扩展使用的是谷歌翻译的免费 API……属于谷歌早期提供的旧版服务，已不再持续维护……近期，由于谷歌免费 API 的翻译质量明显下降，我们建议用户考虑切换至其他可用的翻译服务」。此条只影响译文质量，不进主裁决。</p>
+
+<h3>2.3 片源核实表（T3，20:53:07）</h3>
+<table>
+<thead><tr><th style="width:26%">片源</th><th style="width:16%">核实状态</th><th>本轮实际拿到的信息／未核实项</th></tr></thead>
+<tbody>
+<tr><td><strong>主选</strong> <span class="mono">https://youtu.be/Jr-k1Gud1H0</span><br>«Трехгрошовая опера» МХТ им. Чехова，频道 Konstantin Khabensky</td><td><span class="v-na">失败 · 无法验证</span></td><td>WebFetch 返回 <span class="mono">fetch failed</span>。<strong>时长、是否 1 小时多、是否确有俄语 CC 轨、自动还是人工字幕，全部未核实</strong>。频道与链接的真实性来自上一轮检索（已核实），本轮未重新核实。</td></tr>
+<tr><td><strong>B 站对照</strong> <span class="mono">BV152xCzwEjL</span><br>中俄双字｜图米纳斯《假面舞会》｜瓦赫坦戈夫剧院</td><td><span class="v-ok">已核实</span>（标题／发布时间／简介）</td><td>发布时间 2025-10-09 19:51:02。简介原话：「本字幕主要源于转录文稿，依照现有剧本手动调整并翻译」「本人仅具备俄语入门词汇及语法能力」「本字幕未采用常规的语法断句方式，而是保留了原剧本俄语诗体的格律结构，可能导致字幕持续时间及字幕语序上的反常」「因其硬压了英语字幕，<strong>计划</strong>与原up主取得联系后同步上传中俄双字外挂字幕」「此片源画质较差且画面轻微抖动」。<strong>视频时长未获取</strong>；外挂字幕是否已上传未核实（截至本轮仍按「计划」记）。</td></tr>
+<tr><td><span class="mono">BV15cH5zvE8w</span><br>【中字】俄语话剧《假面舞会》</td><td><span class="v-part">部分核实</span></td><td>本轮只拿到标题与发布时间 2025-10-03 19:30:00，<strong>简介未抓到</strong>。上一轮已核实的「据英字官摄及中译本整理」「up 是业余人士，不懂俄语」本轮未重新核实，不升格为断言。</td></tr>
+<tr><td><span class="mono">BV1FK411W7BE</span> 英字官摄／<span class="mono">BV19W411b7WM</span> 生肉</td><td><span class="v-part">间接引用</span></td><td>由 BV152xCzwEjL 简介明确提及（前者「硬压了英语字幕」、后者生肉无字幕），本轮未逐一打开页面。</td></tr>
+</tbody></table>
+<p><strong>为什么选这两条</strong>：主选让四项核心有证据落点（若带俄语 CC 轨，沉浸式翻译免费版可在播放器字幕区实时渲染「俄上中下」）；B 站对照让 #9/#10 有证据落点。全程不向用户提问、不假造片源。</p>
+
+<h3>2.4 执行记录总表</h3>
+<table id="log-table">
+<thead><tr><th style="width:11%">真实取时</th><th style="width:11%">方案时段</th><th style="width:6%">号</th><th style="width:29%">动作</th><th style="width:11%">结果</th><th style="width:15%">证据出处</th><th>备注</th></tr></thead>
+<tbody>
+<tr data-task="T1"><td>20:51:31</td><td>T+00–05 / S0</td><td>T1</td><td>Glob/find/importlib 只读复核本机资产，比对事实基线</td><td>成功</td><td>Bash 输出 20:51:31</td><td>无视频／无字幕／无 ASR；发现母版变量数由 13 修订为 14，记「事实修订」</td></tr>
+<tr data-task="T2"><td>20:53:07</td><td>T+05–15 / S1</td><td>T2</td><td>WebFetch 官方 FAQ（简中）＋官方博客，抄原文与 URL</td><td>成功</td><td>FAQ /docs/faq/；博客 /blog/video-translation-guide-zh-cn</td><td>拿到 3 条一级证据原文；含「无字幕按钮则不支持双语字幕」「AI 字幕仅 YouTube/X、Pro、需等待」「处理不了本地播放器」</td></tr>
+<tr data-task="T3"><td>20:53:07</td><td>T+15–25 / S2</td><td>T3</td><td>自行选定片源；WebFetch 核实 BV152xCzwEjL / BV15cH5zvE8w / Jr-k1Gud1H0</td><td>失败</td><td>2 个 B 站页面返回；YouTube 返回 fetch failed</td><td>失败行保留。主选片源时长与俄语 CC 轨<strong>未核实</strong>；不推测「有」</td></tr>
+<tr data-task="T4"><td>20:54:32</td><td>T+25–80 / S3</td><td>T4</td><td>写「唯一可达成路径的确切就位条件」→ 附录 A</td><td>成功</td><td>本文件附录 A</td><td>每步标注「用户本机操作，助手未执行」；顶部声明不构成达标</td></tr>
+<tr data-task="T5"><td>20:54:32</td><td>T+25–80 / S3</td><td>T5</td><td>写 <span class="mono">_verify_acceptance.py</span> 纯静态自检脚本</td><td>成功</td><td>脚本文件</td><td>只读、不联网、不生成字幕／音频；检查 10 项判定、14 行任务号、标签配对、禁令与结论档位</td></tr>
+<tr data-task="T6"><td>20:54:32</td><td>T+25–80 / S3</td><td>T6</td><td>写本文件三章＋附录 A/B</td><td>成功</td><td>本 HTML</td><td>黑粉单文件；横幅声明「不是验收对象」；不复制母版内容</td></tr>
+<tr data-task="T7"><td>20:54:32</td><td>T+80–90 / S4–S5</td><td>T7</td><td>按证据填 10 项校验表，按裁决规则出结论并定稿</td><td>成功</td><td>本文件第三章</td><td>结论由校验表机械推出，允许「未达成」；未为完成执行改判</td></tr>
+<tr data-task="B1"><td>—</td><td>—</td><td>B1</td><td>在用户浏览器安装／启用沉浸式翻译扩展</td><td>边界-未执行</td><td>无</td><td>助手无浏览器与扩展安装权</td></tr>
+<tr data-task="B2"><td>—</td><td>—</td><td>B2</td><td>登录 B 站／YouTube 账号</td><td>边界-未执行</td><td>无</td><td>无账号凭据、无登录权</td></tr>
+<tr data-task="B3"><td>—</td><td>—</td><td>B3</td><td>打开并实际播放观看 1 小时多</td><td>边界-未执行</td><td>无</td><td>助手无播放行为；本机亦无视频文件</td></tr>
+<tr data-task="B4"><td>—</td><td>—</td><td>B4</td><td>看到「画面下方中俄双语字幕」这一运行时画面</td><td>边界-未执行</td><td>无</td><td>这本身就是验收对象，助手看不到</td></tr>
+<tr data-task="B5"><td>—</td><td>—</td><td>B5</td><td>取得播放中截图／录屏作为一级证据</td><td>边界-未执行</td><td>无</td><td>无用户侧画面采集权；无此证据不得判「满足」</td></tr>
+<tr data-task="B6"><td>—</td><td>—</td><td>B6</td><td>确认主选片源确有俄语 CC 轨</td><td>未核实</td><td>YouTube WebFetch 失败</td><td>P0；禁止推测，触发硬规则 A</td></tr>
+<tr data-task="B7"><td>—</td><td>—</td><td>B7</td><td>安装纸音／验证 NVIDIA 独显／抓系统音频</td><td>边界-未执行</td><td>本机无 ASR、无 ffmpeg</td><td>听声音派不进主裁决</td></tr>
+</tbody></table>
+
+<p><strong>自检记录</strong>：2026-11-08 <span class="mono">20:58:34</span> 运行 <span class="mono">_verify_acceptance.py</span>，28 项检查 <strong>0 失败（SELF_CHECK_OK）</strong>——含标签配对（20 类）、10 项判定档位与证据列非空、14 行任务号全覆盖与状态四选一、时间戳非整表同一时刻、失败/未核实/边界行均在、无编造式达标表述、六条禁令齐全、未内嵌音频或生成字幕文件、结论档位正确。首轮曾因文案词序（「无法由单方面达成」）与自检串不一致报 1 项 FAIL，已修正文案并把 <span class="mono">strong/em/b/blockquote</span> 加入配对检查后复跑通过。</p>
+
+<h3>2.5 观看态证据留白登记（S3）</h3>
+<div class="card warn">
+<p>在方案规定的 T+25–T+80 观测窗内，<strong>未取得任何播放中画面证据</strong>：无片源、无扩展安装权、无浏览器控制权、无观看行为、无法采集用户侧画面。按方案，#1／#2／#4／#5 因此落入「无法验证」或由官方一级证据判「不满足」；<strong>严禁补造截图、严禁改用事后字幕或现成视频充数</strong>。这一留白本身是本次结论的主要依据之一。</p>
+</div>
+</section>
+
+<section id="ch3">
+<h2>三、是否达成目标：结论</h2>
+
+<h3>3.1 十项校验表（按证据填实）</h3>
+<table id="verify-table">
+<thead><tr><th style="width:4%">#</th><th style="width:16%">检查项</th><th style="width:10%">判定</th><th style="width:34%">证据（出处＋等级＋时间）</th><th>判定理由</th></tr></thead>
+<tbody>
+<tr data-v="1"><td>1</td><td>观看态（播放中，非事后）</td><td class="v-na">无法验证</td><td>2.5 观看态证据留白（一级：本机只读核实＋执行记录）；T1 资产快照显示无视频文件</td><td>没有任何随播放进度浮现的字幕证据，也没有播放行为。B3/B4/B5 均为边界未执行，按档位定义只能落「无法验证」。</td></tr>
+<tr data-v="2"><td>2</td><td>实时翻译＋实时同步显示</td><td class="v-bad">不满足</td><td>官方 FAQ「如果视频没有字幕按钮或字幕内容，则不支持双语字幕」（一级，20:53:07）；官方博客「AI 字幕目前支持 YouTube 与 X 平台……Pro 会员功能……稍等片刻／生成完成后」（一级，20:53:07）</td><td>就用户点名的 B 站话剧路径，官方一级证据证明双语字幕不成立；唯一能「听声音」的 AI 字幕既不含 B 站，又是异步等待生成，按禁令5 不算实时。官方博客虽证明 hook CC 轨时字幕「跟着播放进度实时出现」，但该机制在本次片源上无触发证据。</td></tr>
+<tr data-v="3"><td>3</td><td>低延迟（无数值）</td><td class="v-na">无法验证</td><td>官方博客「字幕跟着播放进度实时出现」（一级，20:53:07）；「稍等片刻……生成完成后」（一级）</td><td>用户只给形容词，禁止自定阈值。B 站路径按 #2 判不成立；换 YouTube 路径则依赖未核实的主选片源 CC 轨且无运行时实测，无一级证据可判。只按「是否异步等待」作质感判断：AI 字幕明确属异步。</td></tr>
+<tr data-v="4"><td>4</td><td>中俄双语同屏</td><td class="v-na">无法验证</td><td>2.5 观看态证据留白（一级）；BV152xCzwEjL 简介「本字幕主要源于转录文稿，依照现有剧本手动调整并翻译」（一级，20:53:07）</td><td>无运行时画面证据。B 站现成中俄双字是 UP 主人工事后成品，按禁令4 不计入；不得用它反推「实时翻译出了双语」。</td></tr>
+<tr data-v="5"><td>5</td><td>位置＝画面下方</td><td class="v-na">无法验证</td><td>官方博客「显示在原字幕下方，形成原文在上、译文在下的对照」（一级，20:53:07）；2.5 留白（一级）</td><td>只有官方渲染机制口径，没有本次实例的运行时画面证据，按档位定义降「无法验证」。浮窗类工具（纸音 PyQt6 无边框置顶窗、讯飞悬浮字幕）严格判不满足「画面下方」，本次亦未实测。</td></tr>
+<tr data-v="6"><td>6</td><td>方向＝俄语源＋中俄呈现</td><td class="v-bad">不满足</td><td>BV152xCzwEjL 简介「源于转录文稿，依照现有剧本手动调整并翻译」「本人仅具备俄语入门词汇及语法能力」「硬压了英语字幕」（一级，20:53:07）；官方 FAQ「目标语言与内置字幕的语言不同」（一级）</td><td>该片字幕来源是剧本转录与英字官摄，不是俄语原文轨；硬压的是英语字幕。即便存在 CC 轨也是中文轨，插件会把中文当原文再译，得不到「俄语原文＋中文译文」。</td></tr>
+<tr data-v="7"><td>7</td><td>适配在线／本地／屏幕内任意画面</td><td class="v-bad">不满足</td><td>官方博客「浏览器扩展处理不了本地播放器里的视频」，本地视频只能上传 .srt/.ass/.vtt 做字幕文件翻译（一级，20:53:07）</td><td>只覆盖「浏览器网页内的在线视频」一类。本地播放器走的是事后字幕文件翻译（违反实时），屏幕内任意正在播放的画面不覆盖。三类逐一判后只有一类成立。</td></tr>
+<tr data-v="8"><td>8</td><td>是能叠加字幕的应用／能力</td><td class="v-part">部分满足</td><td>官方博客「安装之后，在 YouTube、Netflix 等平台的视频页面里，原文和中文译文会上下对照显示」（一级，20:53:07）；B1 边界未执行</td><td>产品形态确实是浏览器扩展＋播放器字幕区叠加，不是通用翻译框；但就本次实例能力未生效，且需用户本机安装（助手未执行），按档位定义只到「部分满足」。</td></tr>
+<tr data-v="9"><td>9</td><td>场景含 B 站在线俄语视频</td><td class="v-bad">不满足</td><td>官方 FAQ「没有字幕按钮或字幕内容，则不支持双语字幕」（一级）；官方博客「AI 字幕目前支持 YouTube 与 X 平台，其他平台暂时不可用」（一级）；B 站片源简介（一级，20:53:07）；2.5 留白</td><td>该 B 站话剧的字幕为人工转录成品、无俄语 CC 轨证据、外挂字幕尚在「计划」；AI 字幕不支持 B 站；无播放中俄双语画面证据。现成中俄双字成品按禁令4 不算达标。</td></tr>
+<tr data-v="10"><td>10</td><td>正面回应「沉浸式翻译」组合</td><td class="v-ok">满足</td><td>2.2 三条官方原文（一级，20:53:07）＋ 2.3 片源简介（一级）＋ 本表 #2/#6/#9 逐项判定</td><td>已正面回答「它在这部 B 站话剧上产不产得出中俄双语」，结论是不产出，依据是官方 FAQ 与片源证据，未把「装了扩展」当达标。<strong>本项满足只代表回应到位，不代表目标达成。</strong></td></tr>
+</tbody></table>
+
+<h3>3.2 裁决推导</h3>
+<ul>
+<li>四项核心 = #1 <strong>无法验证</strong>、#2 <strong>不满足</strong>、#4 <strong>无法验证</strong>、#5 <strong>无法验证</strong>。</li>
+<li>按裁决表第三行「任一四项核心为『不满足』或『无法验证』」→ <strong>未达成</strong>；按硬规则 A「四项核心出现无法验证 → 绝不判达成」，结论封顶。</li>
+<li>约束项 #6 / #7 / #9 均为不满足，#8 部分满足；#10 满足（一票校验通过，但不抵消核心项）。</li>
+<li>硬规则 B 未触发（#10 已正面回应且未把安装当达标）；硬规则 C 满足（结论逐行可回溯，未为完成执行改判，附录 A 未计入）。</li>
+</ul>
+
+<h3>3.3 结论</h3>
+<div class="card warn">
+<p class="big">结论：未达成。</p>
+<p>严格以你已说明的目标为唯一验收标准，本次执行<strong>未能达成</strong>「观看这部 1 小时多的俄语话剧时，画面下方实时同步显示中俄双语字幕」。</p>
+<p>两层原因，缺一不可：<strong>其一</strong>，验收对象是你本机浏览器里正在播放的运行时画面，<strong>目标无法由助手单方面达成</strong>——没有片源、没有浏览器与扩展安装权、没有观看行为、无法采集画面（B1–B5）；这一点与工具好坏无关。<strong>其二</strong>，就你点名的「B 站俄语话剧＋沉浸式翻译」这一组合，官方一级证据已证明不成立：它只 hook 平台已有字幕轨，B 站这类话剧搬运的字幕是人工转录／烧录成品而非俄语 CC 轨，能「听声音」的 AI 字幕又只支持 YouTube 与 X、需 Pro、且要等待生成，不满足实时。</p>
+</div>
+
+<h3>3.4 未核实项对结论的影响</h3>
+<table>
+<thead><tr><th style="width:8%">优先级</th><th style="width:38%">未核实项</th><th>压低了哪一档／如何处置</th></tr></thead>
+<tbody>
+<tr><td><strong>P0</strong></td><td>主选 <span class="mono">Jr-k1Gud1H0</span> 是否确有俄语 CC 轨</td><td>WebFetch 失败 → 四项核心失去唯一可能的一级证据落点，触发硬规则 A，结论不得判「达成」。</td></tr>
+<tr><td><strong>P0</strong></td><td>各片源具体时长、是否「1 小时多」</td><td>B 站页面未返回时长；不影响达标判定，只在 2.3 如实记「时长未获取」，不推测。</td></tr>
+<tr><td><strong>P0</strong></td><td>YouTube 页面 WebFetch 能否成功</td><td>本轮仍失败；标「本轮未重新核实」，不把上一轮结论升格为断言。</td></tr>
+<tr><td><strong>P0</strong></td><td>沉浸式翻译能否 hook B 站动态渲染的 AI 字幕 JSON</td><td>官方文档无说明，按项目记忆「勿断言」；#10 只按 FAQ 原文判，不猜测。</td></tr>
+<tr><td><strong>P0</strong></td><td>「目标语言与内置字幕语言不同」在俄→中下的实际触发行为</td><td>只有官方口径、无实测 → 最多「部分满足」，不参与凑「满足」。</td></tr>
+<tr><td>P1</td><td>B 站 CC 上传语言清单是否含俄语；<span class="mono">BV152xCzwEjL</span> 外挂字幕是否已上传</td><td>均未核实；不得据此推断 B 站路径可行，#9 仍判不满足。</td></tr>
+<tr><td>P2</td><td>俄语话剧 ASR 表现（重叠语音、强 BGM、专名／父称、12s 硬切、气口误判）</td><td>本机无 ASR，不实测；「无专门实测，短剧 WER &gt;31% 属外推」原样保留，不进主裁决。</td></tr>
+<tr><td>P2</td><td>80 分钟成本（讯飞 48 元／翻译鸥 34–51 元／Live Subtitles $7 月／纸音 0 元／hook CC 0 元）、独显前提</td><td>按公开单价推算，非实际扣费、未安装；不进主裁决。</td></tr>
+</tbody></table>
+
+<h3>3.5 与「部分达成」的距离</h3>
+<p>唯一能让四项核心成立的路径是：<strong>换到确有俄语 CC 轨的 YouTube 片源 ＋ 你本机装沉浸式翻译免费版</strong>。若那条路走通，按裁决表第二行也只能判<strong>部分达成（有条件达成）</strong>——因为「换片源」会丢掉你明说的 #9「B 站场景」，#7「本地视频／屏幕内任意画面」依旧不满足，且本轮该片源的 CC 轨 <span class="mono">未核实</span>。所以即便条件齐备，结论也不会是「达成」。</p>
+</section>
+
+<section id="appendix-a">
+<h2>附录 A · 唯一可达成路径的确切就位条件</h2>
+<div class="card warn">
+<p><strong>本附录只是操作便利，不构成达标</strong>；它不参与第三章的校验与裁决，不改变 10 项检查表的任何判定，也不把「看上了带中俄字幕的话剧」等同于「验收了一个实时翻译能力」。</p>
+</div>
+<ol>
+<li>在你本机浏览器安装并启用沉浸式翻译（免费版即可，官方口径「实时双语字幕开箱即用，不付费就能覆盖绝大多数需求」）。<span class="tag">用户本机操作，助手未执行</span></li>
+<li>打开主选片源 <span class="mono">https://youtu.be/Jr-k1Gud1H0</span>。<span class="tag">用户本机操作</span></li>
+<li>点播放器 CC／字幕按钮，确认列表里<strong>确有 «Русский» 或 «Русский (auto-generated)»</strong>。<strong>没有就如实记「该片源无俄语 CC，此路径不成立」</strong>——不换目标、不假装有、不偷偷改判。可改试同频道 «Белая гвардия»（3:09:34）或 Телеканал Культура «Безумный день, или Женитьба Фигаро»（2:49:53），但它们的字幕轨同样<strong>未核实</strong>。<span class="tag">P0 未核实</span></li>
+<li>设置：原文语言俄语、目标语言简体中文、开启视频双语字幕、译文在原文下方；引擎避开默认的谷歌免费 API（官方自承质量下降），俄→中可用 DeepL 或 AI 引擎。<span class="tag">用户本机操作</span></li>
+<li>播放，观察底部字幕区是否「俄上中下」随画面同步推进；这一步产生的一级证据（截图／录屏，带时间戳）才是把 #1/#2/#4/#5 从「无法验证」推上去的唯一凭据。<span class="tag">用户本机操作</span></li>
+<li>若你此刻只想「看上一部带中俄字幕的俄语话剧」：<span class="mono">https://www.bilibili.com/video/BV152xCzwEjL/</span> 是现成中俄双字全本。<strong>同一行标注</strong>：它是 UP 主人工转录的事后字幕成品、不满足实时、画质较差且断句按诗体格律处理可能反常，<strong>不是验收对象、不计入达标</strong>。</li>
+</ol>
+<p>用户照做是他自己的动作，助手不据此宣称达标。主表仍按证据机械裁决，两者口径分离——这就是「不另设目标」前提下依然能给出有用结果的方式。</p>
+</section>
+
+<section id="appendix-b">
+<h2>附录 B · 材料与边界说明</h2>
+<ul>
+<li><strong>计划模式分界</strong>：方案先写入 <span class="mono">C:\Users\32869\.workbuddy\plans\radiant-vortex-lovelace-e03Q93GU.md</span>；获准退出计划模式后才执行本文件记录的动作。执行记录与结论是执行后填实的，不是计划文件里的空表。</li>
+<li><strong>证据来源</strong>：沉浸式翻译官方 FAQ（简中）／官方博客 2026-09-09／B 站两个视频页面，访问时间 2026-11-08 20:53:07；本机资产复核 20:51:31；构建 20:54:32。片源频道与链接的真实性、YouTube 自动字幕支持俄语、听声音派成本与识别限制来自上一轮只读检索，本轮未逐一重新核实，凡引用处均已标明。</li>
+<li><strong>未核实即未核实</strong>：主选片源时长与俄语 CC 轨、B 站 CC 语言清单、外挂字幕是否已上传、俄语话剧 ASR 专门实测、独显前提、各项成本，均按原样保留，未用推测填补。</li>
+<li><strong>本次没有做、也不该做</strong>：没有生成任何 SRT/ASS/VTT、没有生成配音或双语音频、没有做词表／教学页／导航页、没有把三份文档本身当达标、没有宣布「装了沉浸式翻译就算成了」。</li>
+<li><strong>验收对象始终只有一个</strong>：你本机浏览器播放那部话剧时，画面下方实时同步显示的中俄双语字幕。</li>
+</ul>
+</section>
+
+<footer>俄语话剧 · 中俄双语实时字幕验收记录｜生成于 2026-11-08｜方案见计划文件 radiant-vortex-lovelace-e03Q93GU.md｜自检脚本 _verify_acceptance.py｜本文件不是验收对象</footer>
+
+</div>
+</body>
+</html>

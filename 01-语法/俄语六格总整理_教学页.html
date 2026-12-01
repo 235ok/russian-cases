@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>俄语六格总整理 · 一到六格</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --card:#14141b; --card2:#1b1b24; --line:#2a2a35;
+    --pink:#ff5fa2; --pink-soft:#ffa8cd; --pink-deep:#e0447e; --pink-dim:#7a3350;
+    --txt:#ece6ea; --muted:#9a93a0; --red:#e05263; --red-bg:#241218;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.78;font-size:15px}
+  .ru{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 20px 80px}
+  header.hero{border:1px solid var(--line);border-radius:16px;padding:28px 26px;
+    background:linear-gradient(135deg,#1a1020 0%,#14141b 60%);margin-bottom:14px}
+  header.hero h1{margin:0;font-size:26px;color:var(--pink);line-height:1.4}
+  header.hero p.sub{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;background:var(--pink);color:#fff;font-size:12px;
+    padding:2px 10px;border-radius:20px;margin-right:6px}
+  .tag.ghost{background:transparent;border:1px solid var(--pink);color:var(--pink)}
+  .legend{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);
+    border-radius:8px;padding:12px 16px;color:var(--muted);font-size:13px;margin:16px 0 30px}
+  h2{font-size:20px;color:var(--pink);margin:46px 0 6px;padding-bottom:8px;
+    border-bottom:1px solid var(--line)}
+  h3{font-size:16px;color:var(--pink-soft);margin:26px 0 8px}
+  h4{font-size:14.5px;color:var(--pink-soft);margin:18px 0 6px}
+  p{margin:10px 0}
+  .note{background:#16121a;border:1px dashed var(--pink-dim);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:13.5px;color:#d9c9d6}
+  .note b{color:var(--pink-soft)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin:14px 0}
+  .card .zh{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+  .card .ru{font-size:15.5px;line-height:2}
+  .card .ru .hl{color:var(--pink);font-weight:600}
+  table.grid{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  table.grid th{color:var(--pink);text-align:left;padding:8px 10px;border-bottom:1px solid var(--pink-dim);
+    font-weight:600;vertical-align:bottom}
+  table.grid td{padding:7px 10px;border-bottom:1px solid var(--line);color:#d8d2da;vertical-align:top}
+  table.grid td b{color:var(--pink-soft)}
+  table.grid tr:nth-child(even) td{background:#12121a}
+  code{background:#20121b;color:var(--pink-soft);padding:1px 6px;border-radius:5px;font-size:13px}
+  .wrong{background:var(--red-bg);border:1px solid #4a1a22;border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:#f0b9bf;font-size:14px}
+  .right{background:#20121b;border:1px solid var(--pink-dim);border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:var(--pink-soft);font-size:14px}
+  .mm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .mm ul{list-style:none;margin:4px 0 4px 12px;padding-left:22px;border-left:1px solid var(--pink-dim)}
+  .mm li{margin:7px 0;position:relative;padding-left:14px;font-size:14px}
+  .mm li::before{content:"";position:absolute;left:-23px;top:.95em;width:20px;height:1px;background:var(--pink-dim)}
+  .mm>.root{color:var(--pink);font-size:16px;font-weight:700;list-style:none}
+  .mm .b{color:var(--pink-soft);font-weight:600}
+  .mm .m{color:var(--muted);font-size:13px}
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0}
+  .ex .num{display:inline-block;background:var(--pink-dim);color:#fff;font-size:12px;
+    border-radius:6px;padding:1px 9px;margin-right:8px;vertical-align:2px}
+  .ex .stem{font-size:15px;line-height:2}
+  .bl{border-bottom:1.5px solid var(--pink);padding:0 5px;color:var(--pink-soft);font-weight:600}
+  details.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  details.ans summary{cursor:pointer;color:var(--pink);font-size:13px;font-weight:700;
+    list-style:none;outline:none;user-select:none}
+  details.ans summary::-webkit-details-marker{display:none}
+  details.ans summary::before{content:"▸ 答案与解析"}
+  details.ans[open] summary::before{content:"▾ 答案与解析"}
+  details.ans .body{margin-top:8px;font-size:13.5px;color:#d9c9d6;line-height:1.85}
+  details.ans .body .key{color:var(--pink);font-weight:700}
+  details.ans .body .why{color:var(--muted)}
+  details.ans .body .cn{color:#c9bfd0;margin-top:4px}
+  .btn{background:var(--pink);color:#fff;border:none;border-radius:8px;
+    padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--pink-deep)}
+  .foot{margin-top:50px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.9}
+  @media print{
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    .btn{display:none}
+    header.hero,.card,.note,.mm,.legend,.ex{background:#fff!important;border-color:#bbb!important}
+    h1,h2,h3,h4,header.hero h1,.mm .root,.mm .b,.ex .num{color:#111!important}
+    .card .zh,.mm .m,.legend,.why,.cn{color:#555!important}
+    table.grid td{color:#111!important}
+    details.ans summary{color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>俄语六格总整理</h1>
+  <p class="sub">ими́тельный → роди́тельный → да́тельный → вини́тельный → твори́тельный → предло́жный · 六格一图、六节分讲、对照表、词尾速查、专四练习、补充</p>
+  <p style="margin:10px 0 0">
+    <span class="tag">六格全景</span>
+    <span class="tag ghost">词法·二/三/六/八章</span>
+    <span class="tag ghost">专四练习 9 题</span>
+    <span class="tag ghost">补充 6 项</span>
+    <span class="tag ghost">可打印</span>
+  </p>
+</header>
+
+<div class="legend">
+  底层判断只有一句：<b style="color:var(--pink-soft)">中文用虚词（的、从、给、用、在、关于）做的事，俄语全部改由"词尾 + 前置词"承担</b>。所以每遇一句中文，先找"关系词"，再问它落到哪个格。依据：黄颖《新编俄语语法》第二章（名词格）、第八章（前置词 p284）、附5（动词接格 p77）、附1（в/на 搭配 p312）；并与《汉译俄核心方法》3b、二格专页交叉引用。
+</div>
+
+<h2>一、六格全景导图</h2>
+<div class="mm">
+  <ul class="root" style="border-left:none;margin:0;padding-left:0">
+    <li><span class="b">六格 = 六种"关系"</span>
+      <ul>
+        <li><span class="b">一格 Имени́тельный</span> 谁是主角？—— 主语、表语、称呼 <span class="m">不跟任何前置词</span></li>
+        <li><span class="b">二格 Роди́тельный</span> 谁的？没…？多少？从哪来？—— 所属/否定/数量/来处/比较 <span class="m">из·с·от·у·до·после·без·для·около·из-за…</span></li>
+        <li><span class="b">三格 Да́тельный</span> 给谁？—— 给予对象/年龄/感觉主体 <span class="m">к·по</span></li>
+        <li><span class="b">四格 Вини́тельный</span> 动作落在谁身上？往哪去？—— 直接宾语/方向 <span class="m">в·на·за·через·про</span></li>
+        <li><span class="b">五格 Твори́тельный</span> 用什么？和谁？—— 工具/伴随/身份 <span class="m">с·над·под·перед·за·между</span></li>
+        <li><span class="b">六格 Предло́жный</span> 在哪？关于谁？—— 位置/话题 <span class="m">в·на·о/об·при（永远不单独出现）</span></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<h2>二、六格对照总表（先立骨架）</h2>
+<table class="grid">
+  <tr><th>格</th><th>中文触发词</th><th>问句</th><th>核心功能</th><th>代表前置词</th><th>例</th></tr>
+  <tr><td><b>一 Имени́тельный</b></td><td>—（原形）</td><td class="ru">кто? что?</td><td>主语 / 表语（"是"字结构）/ 称呼</td><td>无</td><td class="ru">Студе́нт чита́ет.</td></tr>
+  <tr><td><b>二 Роди́тельный</b></td><td>的 / 没 / 数量 / 从</td><td class="ru">кого́? чего́?</td><td>所属·否定·数量·来处·比较对象</td><td class="ru">из, с, от, у, до, по́сле, без, для, о́коло, из-за, вме́сто</td><td class="ru">дом <span class="hl">отца́</span></td></tr>
+  <tr><td><b>三 Да́тельный</b></td><td>给 / 感到…</td><td class="ru">кому́? чему́?</td><td>给予对象·年龄·感觉主体</td><td class="ru">к, по</td><td class="ru">дать кни́гу <span class="hl">дру́гу</span></td></tr>
+  <tr><td><b>四 Вини́тельный</b></td><td>直接宾语 / 往</td><td class="ru">кого́? что?</td><td>直接宾语·方向</td><td class="ru">в, на, за, че́рез, про</td><td class="ru">чита́ть <span class="hl">кни́гу</span>；идти́ <span class="hl">в го́род</span></td></tr>
+  <tr><td><b>五 Твори́тельный</b></td><td>用 / 和 / 成为</td><td class="ru">кем? чем?</td><td>工具·伴随·身份·时间（见补充）</td><td class="ru">с, над, под, пе́ред, за, ме́жду</td><td class="ru">писа́ть <span class="hl">ру́чкой</span></td></tr>
+  <tr><td><b>六 Предло́жный</b></td><td>在 / 关于</td><td class="ru">о ком? о чём?</td><td>话题·位置（必须带前置词）</td><td class="ru">в, на, о/об, при</td><td class="ru">говори́ть <span class="hl">о фи́льме</span>；жи́ть <span class="hl">в Пеки́не</span></td></tr>
+</table>
+
+<h2>三、六格分讲</h2>
+
+<h3>3.1 一格 Имени́тельный · 主角格</h3>
+<p><b>功能</b>：①主语（动词现在/将来时与它一致：Студе́нт читает / Студе́нты читают）②表语——中文"是"字句直接用一格，俄语<b>不用动词 быть 现在时</b>：Э́то студе́нт.（不是 ~~Э́то есть студе́нт~~）③称呼（Приве́т, Ма́ша!）。</p>
+<div class="note"><b>判断步骤</b>：一句话里找动作发出者 → 发出者用一格。中文没有"主格"概念，但中文主语天然就是一格——<b>一格最接近中文直觉，反而不易错</b>；真正的坑在四格以后。</div>
+
+<h3>3.2 二格 Роди́тельный · "的"格</h3>
+<p><b>六大功能</b>：①所属（дом отца́ 家＝房子是父亲的）②нет + 二格（否定"存在"）③数量（мно́го вре́мени；数词三档：1→一格、2–4→单数二格、5+→复数二格）④量词与"部分"（ча́шка ча́я）⑤比较级比较对象（старше меня́，名词才可接二格，副词用 чем）⑥日期与来处（из Кита́я）。</p>
+<p><b>前置词按语义分八组</b>：来处 из/с/от（口诀 в→из、на→с、к→от）｜归属 у｜缺失 без｜目的 для｜时间 до/по́сле/с…до/во вре́мя｜位置 о́коло/напро́тив/вокру́г/среди́/ми́мо/про́тив/вдоль｜原因 из-за（坏原因）/от（自然原因）｜替代排除 вме́сто/кро́ме。</p>
+<div class="note"><b>判断步骤</b>：中文"的"出现 → 问"后面是具体的人/物吗？"→ 是 → 二格；"没有/不够/几个" → 数量与否定 → 二格；"从…" → 先分 в/на/к 才能选 из/с/от。<br>已建全页：见 <b>《俄语第二格（属格）教学页》</b> 与二格专项练习 docx，此处不重复展开。</div>
+
+<h3>3.3 三格 Да́тельный · "给"格</h3>
+<p><b>三大功能</b>：①给予对象——给类动词支配：дава́ть/дать, помога́ть/помо́чь, звони́ть, отвеча́ть, ве́рить, пока́зывать（кому́-чему́）②年龄与感觉主体——мне два́дцать лет；мне хо́лодно / ску́чно / жа́ль（无人称句主体用三格，不是一格！）③по——沿…（по у́лице）、每逢（по вечера́м）、分配（по три）。前置词 к 表方向接近（к врачу́）与时刻（к ве́черу）；благодаря́/согла́сно/вопреки́ 虽像抽象介词，接的也是三格。</p>
+<div class="wrong">~~Я хо́лодный.~~（我是冷的？）</div>
+<div class="right">Мне хо́лодно.（我感觉冷——主体用三格，谓语用谓语副词）</div>
+<div class="note"><b>判断步骤</b>：中文"给/送给/告诉/帮"里的接受者 → 三格；"我（他）感到…"的感受者 → 三格；"沿着/每当" → по + 三格。</div>
+
+<h3>3.4 四格 Вини́тельный · 宾语格</h3>
+<p><b>两大功能</b>：①及物动词的直接宾语（чита́ть кни́гу）②方向（в/на + 四格：идти́ в шко́лу / на по́чту）。核心判断是<b>动物性</b>：动物名词四格＝二格（я ви́жу бра́та），非动物＝一格（я ви́жу стол）；阴性词尾 -а→-у、-я→-ю（кни́гу）。</p>
+<p><b>前置词</b>：в/на（往）、за（去拿/到…后）、че́рез（穿过；过一段时间）、про（谈论/讲述，口语）。</p>
+<div class="note"><b>判断步骤</b>：动词后面"被做的事/被看的人" → 四格；"往…去" → в/на + 四格（对照"从…"＝二格，方向永远成对：в→из、на→с、к→от）。</div>
+
+<h3>3.5 五格 Твори́тельный · 工具格</h3>
+<p><b>四大功能</b>：①工具（писа́ть ру́чкой）②伴随——с + 五格（с дру́гом；с+五格与 с+二格同形异义：с дру́гом=和朋友、с рабо́ты=从单位，靠"伴随还是来源"判断）③身份成为（быть/стать/казаться + 五格：Он хо́чет стать вра́чом）④一类固定动词支配：занима́ться, по́льзоваться, владе́ть, горди́ться, интересова́ться, увлека́ться（чем）。</p>
+<p><b>前置词</b>：с（和）、над/под（上/下）、пе́ред（在…前）、за/ме́жду（在…后/之间）。</p>
+<div class="note"><b>判断步骤</b>：中文"用…/以…/借助…" → 五格；"和…一起" → с + 五格；"成为…/是（身份）" → 五格；动词尾巴是 -ться 类抽象动作（ заниматься 等）→ 先查附5 p77 确认接五格。</div>
+
+<h3>3.6 六格 Предло́жный · 位置格</h3>
+<p><b>两大功能</b>：①话题——о/об + 六格（говори́ть <b>о</b> фи́льме；об университе́те——о 在元音前变 об）②位置——в/на + 六格（в Пеки́не / на по́чте）。六格是<b>唯一永远不单独出现</b>的格：没有前置词就没有六格。</p>
+<p><b>в 还是 на</b>：有边界的三维容器/整体成员用 в，平面/活动/集合点用 на（на по́чте、на фа́брике 是历史习惯）——拿不准查附1（p312）。при＝在…条件下/在…时期（при Пу́шкине）。</p>
+<div class="note"><b>判断步骤</b>：中文"关于…" → о + 六格；"在…里/上" → 先判 в/на，再六格；"在…领导下/时期" → при。</div>
+
+<h2>四、六格词尾速查（硬变化范式 стол / кни́га / окно́）</h2>
+<table class="grid">
+  <tr><th>格</th><th>阳（стол）</th><th>阴（кни́га）</th><th>中（окно́）</th><th>复数</th></tr>
+  <tr><td><b>一</b></td><td class="ru">стол</td><td class="ru">кни́га</td><td class="ru">окно́</td><td class="ru">столы́ / кни́ги / о́кна</td></tr>
+  <tr><td><b>二</b></td><td class="ru">стола́</td><td class="ru">кни́ги</td><td class="ru">окна́</td><td class="ru">столо́в / книг / о́кон（阴复多零词尾！）</td></tr>
+  <tr><td><b>三</b></td><td class="ru">столу́</td><td class="ru">кни́ге</td><td class="ru">окну́</td><td class="ru">стола́м / кни́гам / окнам</td></tr>
+  <tr><td><b>四</b></td><td class="ru">стол（非动物）</td><td class="ru">кни́гу</td><td class="ru">окно́</td><td class="ru">动物＝二格；非动物＝一格</td></tr>
+  <tr><td><b>五</b></td><td class="ru">столо́м</td><td class="ru">кни́гой</td><td class="ru">окно́м</td><td class="ru">стола́ми / кни́гами / о́кнами</td></tr>
+  <tr><td><b>六</b></td><td class="ru">о столе́</td><td class="ru">о кни́ге</td><td class="ru">об окне́</td><td class="ru">о стола́х / кни́гах / о́кнах</td></tr>
+</table>
+<div class="note">软变化只换尾元音：неде́ля→неде́ле（三格）→неде́лей（五格）→о неде́ле；-ь 类：тетра́дь→тетра́ди（二/三/六格同形 -и）。重音移位是复习重点：луг→луга́、берег→на берегу́、стол→стола́——背词尾必带重音。</div>
+
+<h2>五、中文一对多映射表（错题高发区）</h2>
+<table class="grid">
+  <tr><th>中文虚词</th><th>俄语落点</th><th>判断关键</th></tr>
+  <tr><td>的</td><td>二格 / 形容词 / 物主代词 / кото́рый 从句</td><td>"的"后是具体人/物 → 二格；是性质 → 形容词；是小句 → кото́рый</td></tr>
+  <tr><td>从</td><td>из / с / от + 二格</td><td>先问出发点是 в、на 还是 к：в→из，на→с，к→от</td></tr>
+  <tr><td>在</td><td>в / на / у / при + 六格</td><td>容器成员用 в，活动/平面用 на；"在…那儿有" → у + 二格</td></tr>
+  <tr><td>给</td><td>三格（无前置词）</td><td>接受者；兼"给谁看/告诉谁"</td></tr>
+  <tr><td>用</td><td>五格（无前置词）</td><td>工具；"用…方法"仍五格</td></tr>
+  <tr><td>因为</td><td>из-за / от / благодаря́ + 二格（最后这个接二格名词，но благодаря́ 是三格前置词！）</td><td>坏原因 из-за、自然原因 от、好原因 благодаря́</td></tr>
+  <tr><td>关于</td><td>о/об + 六格</td><td>元音前 о→об</td></tr>
+</table>
+
+<h2>六、专四难度练习（9 题）</h2>
+<p style="color:var(--muted);font-size:13.5px">填空 3｜选择 3｜改错 3，覆盖六格。答案在每题下方折叠区，内附判断路径与中文翻译。</p>
+
+<div class="ex"><span class="num">1</span><div class="stem ru">У меня́ нет <span class="bl">____</span> (вре́мя).</div>
+<details class="ans"><div class="body"><span class="key">答案：вре́мени</span><br><span class="why">路径：нет + 二格（否定存在）→ вре́мя 是 -мя 类特殊名词，二格 -ени → вре́мени。中文：我没有时间。</span></div></details></div>
+
+<div class="ex"><span class="num">2</span><div class="stem ru">Я иду́ <span class="bl">____</span> (университе́т).</div>
+<details class="ans"><div class="body"><span class="key">答案：в университе́т</span><br><span class="why">路径：идти́ 表方向 → в + 四格；非动物阳名词四格＝一格 → в университе́т。中文：我去大学。</span></div></details></div>
+
+<div class="ex"><span class="num">3</span><div class="stem ru">Мы говори́м <span class="bl">____</span> (пого́да).</div>
+<details class="ans"><div class="body"><span class="key">答案：о пого́де</span><br><span class="why">路径："谈论某话题" → о + 六格；阴性 -а → -е → о пого́де。中文：我们在谈论天气。</span></div></details></div>
+
+<div class="ex"><span class="num">4</span><div class="stem ru">Я иду́ к <span class="bl">____</span>：врач / врачу́ / врача́。</div>
+<details class="ans"><div class="body"><span class="key">答案：к врачу́</span><br><span class="why">路径：к + 三格（方向接近）；阳名词三格 -у → врачу́。中文：我去看医生。</span></div></details></div>
+
+<div class="ex"><span class="num">5</span><div class="stem ru">Ключи́ лежа́т на <span class="bl">____</span>：стол / столе́ / стола́。</div>
+<details class="ans"><div class="body"><span class="key">答案：на столе́</span><br><span class="why">路径：лежáть 表位置 → на + 六格（不是方向！）；阳名词六格 -е → на столе́。中文：钥匙放在桌上。</span></div></details></div>
+
+<div class="ex"><span class="num">6</span><div class="stem ru">Я занима́юсь <span class="bl">____</span>：спорт / спо́ртом / спо́рту。</div>
+<details class="ans"><div class="body"><span class="key">答案：спо́ртом</span><br><span class="why">路径：занима́ться 固定支配五格（附5 p77）→ спо́ртом。中文：我从事体育（锻炼）。</span></div></details></div>
+
+<div class="ex"><span class="num">7</span><div class="stem">改错：<s class="ru">Я пишу́ письмо́ ручка.</s></div>
+<details class="ans"><div class="body"><span class="key">答案：ру́чкой</span><br><span class="why">路径：中文"用钢笔" → 工具 → 五格；阴性 -а → -ой → ру́чкой。中文：我用钢笔写信。</span></div></details></div>
+
+<div class="ex"><span class="num">8</span><div class="stem">改错：<s class="ru">Ма́ма чита́ет кни́га.</s></div>
+<details class="ans"><div class="body"><span class="key">答案：кни́гу</span><br><span class="why">路径：чита́ть 及物 → 直接宾语四格；阴性 -а → -у。中文：妈妈在读书。</span></div></details></div>
+
+<div class="ex"><span class="num">9</span><div class="stem">改错：<s class="ru">Мы бы́ли в Кита́е три день.</s></div>
+<details class="ans"><div class="body"><span class="key">答案：три дня́</span><br><span class="why">路径：数词三档——2–4 后名词用<b>单数二格</b>；день 是软尾名词，二格 дня（重音移到 я）。中文：我们在中国待了三天。</span></div></details></div>
+
+<p style="margin-top:26px"><button class="btn" onclick="toggleAll()">展开 / 收起全部答案</button></p>
+
+<h2>七、补充（专四范围 · 前文未提到）</h2>
+<div class="note"><b>补充 1 · 部分二格</b>：要"一部分"而非"整个"时，阳性物质名词二格可用 -у/-ю 结尾：выпить <span class="ru">ча́ю</span>（喝点茶）、съесть <span class="ru">су́пу</span>（口语）；阴性/中性仍用常规二格（стака́н воды́）。对比：выпить чай＝把（那杯）茶喝掉，выпить ча́ю＝喝一些茶。</div>
+<div class="note"><b>补充 2 · 五格表时间</b>：五格可单独表"在何时"，无需前置词：<span class="ru">у́тром</span> 在早上、<span class="ru">вечером</span> 在晚上、<span class="ru">днём</span> 在白天、<span class="ru">но́чью</span> 在夜里、<span class="ru">о́сенью</span> 在秋天、<span class="ru">ле́том</span> 在夏天。与 в + 六格的时间（不说 ~~в ве́чере~~；具体时刻改用 в + 数词：в семь часо́в）区分：五格表泛时段，в + 六格表具体时刻（в семь часо́в）。</div>
+<div class="note"><b>补充 3 · 形容词短尾的支配格速查</b>：短尾形容词自带"接格"要求，专四高频组合——<span class="ru">ра́д + 三格</span>（рад прие́зду 为…高兴）、<span class="ru">дово́лен + 五格</span>（дово́лен результа́том）、<span class="ru">гото́в к + 三格</span>（гото́в к экза́мену）、<span class="ru">уве́рен в + 六格</span>（уве́рен в себе́）、<span class="ru">согла́сен с + 五格</span>。一张表背五条接格。</div>
+<div class="note"><b>补充 4 · 特殊词干名词</b>：<span class="ru">день</span> →（о）<span class="ru">дне</span>（五格 днём）；<span class="ru">путь</span> →（五格）<span class="ru">путём</span>、（三/六格）<span class="ru">пути́</span>；-мя 类：<span class="ru">вре́мя/и́мя</span> 二、三、六格均 -ени（вре́мени、о вре́мени）。第 1 题已涉及 вре́мени，此处补齐另两个。</div>
+<div class="note"><b>补充 5 · -ия / -ие 结尾名词</b>：六格/二格词尾是 -ии 且前置词后不还原：<span class="ru">в Росси́и</span>（在俄罗斯）、<span class="ru">в зда́нии</span>（在大楼里）——不是 ~~в Росси́ие~~。同类：Росси́я→Росси́и、исто́рия→об исто́рии。</div>
+<div class="note"><b>补充 6 · по + 六格 表"在…之后"</b>：公文/书面语中 по + 六格＝после：<span class="ru">по прибы́тии</span>（到达后）、<span class="ru">по око́нчании университе́та</span>（大学毕业后）。与 по + 三格的"沿/每逢/分配"义是<b>两个不同系统</b>——看到 по 先问"是轨迹还是之后"。</div>
+
+<div class="foot">
+  俄语六格总整理 · 依据：黄颖《新编俄语语法》第二章（名词变格）、第八章（前置词 p284）、附5（动词接格 p77）、附1（в/на 搭配 p312）<br>
+  交叉引用：《俄语第二格（属格）教学页》（二格全体系）、《汉译俄核心方法》3b（六格系统）、二格高频难点专项练习 docx<br>
+  黑粉母版 · 单文件可打印 · 初稿 v1 · 如有错误将检索权威来源校正
+</div>
+
+</div>
+<script>
+function toggleAll(){
+  const ds=document.querySelectorAll('details.ans');
+  const anyClosed=Array.from(ds).some(d=>!d.open);
+  ds.forEach(d=>d.open=anyClosed);
+}
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details.ans').forEach(d=>d.open=true));
+</script>
+</body>
+</html>

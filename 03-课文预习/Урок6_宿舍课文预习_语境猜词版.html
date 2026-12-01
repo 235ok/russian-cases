@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Общежития российских университетов · 语境预习</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --card:#14141b; --card2:#1b1b24; --line:#2a2a35;
+    --pink:#ff5fa2; --pink-soft:#ffa8cd; --pink-deep:#e0447e; --pink-dim:#7a3350;
+    --txt:#ece6ea; --muted:#9a93a0; --red:#e05263; --red-bg:#241218;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.78;font-size:15px}
+  .ru{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:36px 20px 80px}
+  header.hero{border:1px solid var(--line);border-radius:16px;padding:28px 26px;
+    background:linear-gradient(135deg,#1a1020 0%,#14141b 60%);margin-bottom:14px}
+  header.hero h1{margin:0;font-size:25px;color:var(--pink);line-height:1.4}
+  header.hero p.sub{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;background:var(--pink);color:#fff;font-size:12px;
+    padding:2px 10px;border-radius:20px;margin-right:6px}
+  .tag.ghost{background:transparent;border:1px solid var(--pink);color:var(--pink)}
+  .legend{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);
+    border-radius:8px;padding:12px 16px;color:var(--muted);font-size:13px;margin:16px 0 30px}
+  .legend b{color:var(--pink-soft)}
+  h2{font-size:20px;color:var(--pink);margin:48px 0 6px;padding-bottom:8px;
+    border-bottom:1px solid var(--line)}
+  h3{font-size:16px;color:var(--pink-soft);margin:26px 0 8px}
+  p{margin:10px 0}
+  .note{background:#16121a;border:1px dashed var(--pink-dim);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:13.5px;color:#d9c9d6}
+  .note b{color:var(--pink-soft)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin:14px 0}
+  .card h4{margin:0 0 8px;color:var(--pink);font-size:15px}
+  .card .row{margin:6px 0;font-size:13.5px;color:#d9c9d6}
+  .card .row b.lbl{color:var(--pink-soft);font-weight:600;margin-right:6px}
+  .text{background:var(--card2);border:1px solid var(--line);border-radius:12px;
+    padding:18px 22px;margin:14px 0;font-size:16px;line-height:2.15}
+  .text h3{margin-top:4px;color:var(--txt);font-size:18px;text-align:center}
+  .text p{margin:12px 0}
+  mark.hit{padding:0 1px;border-radius:2px;color:inherit}
+  mark.t1{background:rgba(255,95,162,.16);border-bottom:1.5px solid var(--pink)}
+  mark.t2{background:transparent;border:1px solid var(--pink-dim);border-bottom:1.5px dashed var(--pink)}
+  mark.t3{background:var(--red-bg);color:#f0b9bf;border-bottom:1.5px dotted var(--red)}
+  .guess{background:#16121a;border:1px solid var(--pink-dim);border-radius:8px;
+    padding:10px 14px;margin:10px 0;font-size:13.5px}
+  .guess .qt{color:var(--pink-soft);font-weight:600}
+  details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  details summary{cursor:pointer;color:var(--pink);font-size:13px;font-weight:700;
+    list-style:none;outline:none;user-select:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ "}
+  details[open] summary::before{content:"▾ "}
+  details .body{margin-top:8px;font-size:13.5px;color:#d9c9d6;line-height:1.85}
+  details .body .key{color:var(--pink);font-weight:700}
+  details .body .why{color:var(--muted)}
+  table.grid{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+  table.grid th{color:var(--pink);text-align:left;padding:8px 9px;border-bottom:1px solid var(--pink-dim);
+    font-weight:600;vertical-align:bottom}
+  table.grid td{padding:7px 9px;border-bottom:1px solid var(--line);color:#d8d2da;vertical-align:top}
+  table.grid td b{color:var(--pink-soft)}
+  table.grid tr:nth-child(even) td{background:#12121a}
+  .mm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .mm ul{list-style:none;margin:4px 0 4px 12px;padding-left:22px;border-left:1px solid var(--pink-dim)}
+  .mm li{margin:7px 0;position:relative;padding-left:14px;font-size:14px}
+  .mm li::before{content:"";position:absolute;left:-23px;top:.95em;width:20px;height:1px;background:var(--pink-dim)}
+  .mm .root{color:var(--pink);font-size:16px;font-weight:700;list-style:none}
+  .mm .b{color:var(--pink-soft);font-weight:600}
+  .mm .m{color:var(--muted);font-size:13px}
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0}
+  .ex .num{display:inline-block;background:var(--pink-dim);color:#fff;font-size:12px;
+    border-radius:6px;padding:1px 9px;margin-right:8px;vertical-align:2px}
+  .ex .stem{font-size:14.5px;line-height:2}
+  .bl{border-bottom:1.5px solid var(--pink);padding:0 5px;color:var(--pink-soft);font-weight:600}
+  .sup{font-size:11.5px;color:var(--muted);vertical-align:super}
+  .foot{margin-top:50px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.95}
+  @media print{
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    header.hero,.card,.note,.mm,.legend,.text,.ex,.guess{background:#fff!important;border-color:#bbb!important}
+    h1,h2,h3,h4,header.hero h1,.mm .root,.mm .b{color:#111!important}
+    .card .row,.mm .m,.legend,.why,.note{color:#555!important}
+    table.grid td{color:#111!important}
+    details summary{color:#111!important}
+    details>*{display:block!important}
+    mark.hit{background:transparent!important;color:#111!important}
+    mark.t1{border-bottom:2px solid #111}
+    mark.t2{border-bottom:2px dashed #111}
+    mark.t3{border-bottom:2px dotted #111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Общежи́тия росси́йских университе́тов · 语境预习</h1>
+  <p class="sub">УРОК 6 · p119–120 · 正文命中 35 词 · 读前预测 → 语境猜词 → 读后输出</p>
+  <p style="margin:10px 0 0">
+    <span class="tag">35 命中词</span>
+    <span class="tag ghost">3 段任务 · 6 组猜词（8 词）</span>
+    <span class="tag ghost">单文件可打印</span>
+  </p>
+</header>
+
+<div class="legend">
+  <b>怎么用（别一次看完）</b>：① 只看标题和提示卡做读前预测 → ② 读正文，遇到高亮词先猜、再点开核对 → ③ 做读后输出 → ④ 最后才翻到 S4 总表系统复习 → ⑤ 勾明日微任务。<br>
+  <b>这不是翻译练习</b>：全文不给通篇译文；加粗/彩底的词是词表里在正文出现的 35 个，按“可猜性”分三档——<mark class="hit t1">实线</mark>＝靠词根/列举能猜，<mark class="hit t2">虚线框</mark>＝要搭配线索，<mark class="hit t3">红底点线</mark>＝必须查词释义。
+</div>
+
+<h2>S1 · 读前 5 分钟：背景 + 预测</h2>
+<div class="card">
+  <h4>背景卡（先看这个，再碰课文）</h4>
+  <div class="row">俄罗斯大学宿舍常见三种：走廊式（коридо́рный，洗漱和厨房在楼层公共区）、单元式（бло́чный，几间房共一个小单元）、公寓式（кварти́рный，套间里自带厨房卫浴）。留学生常和俄罗斯同学混住；学校官网上能查住宿条件。宿舍区有门禁、监控和消防系统。跨文化交流里，最常见的一幕是各国学生做本国菜请邻居尝。</div>
+</div>
+<div class="card">
+  <h4>提示卡（只看这三张）</h4>
+  <div class="row"><b class="lbl">标题</b>Общежи́тия росси́йских университе́тов</div>
+  <div class="row"><b class="lbl">关键词</b><span class="ru">общежи́тие · ку́хня · безопа́сность</span></div>
+  <div class="row"><b class="lbl">作者</b><span class="ru">Ли На из Кита́я</span>，在莫斯科读硕士</div>
+</div>
+<div class="card">
+  <h4>预测 5 问（先写自己的答案，别查词）</h4>
+  <div class="row">1. 看标题：这篇讲“宿舍生活”还是“租房入住”？为什么？</div>
+  <div class="row">2. 如果你要去俄罗斯留学，入学前最想了解宿舍哪三件事？</div>
+  <div class="row">3. 猜一猜：文中说俄罗斯大学宿舍有几种类型？</div>
+  <div class="row">4. 圈出你认为文中会出现的词：<span class="ru">общежи́тие / ку́хня / пли́тка / пляж / ка́мпус / конфере́нц-зал / бага́ж / WIT-ФАЙ</span>（6 真 + 3 干扰）。</div>
+  <div class="row">5. 作者 Ли На 是谁？从第一人称判断她的身份。</div>
+  <details><summary>读后再回看（预测答案）</summary><div class="body">
+    <span class="key">1</span> 宿舍生活（общежи́тия），不是租房——题名与作者“住在宿舍”的第一段已定位。<br>
+    <span class="key">2</span> 开放题；常见答案：条件、类型、安全、位置、费用。<br>
+    <span class="key">3</span> 三种：коридо́рный / бло́чный / кварти́рный。<br>
+    <span class="key">4</span> 真词：общежи́тие、ку́хня、пли́тка、ка́мпус（＋视角情况出现 consulted 类词）；干扰：пляж、конфере́нц-зал、бага́ж、вай-фай 属另一组租房/酒店词表。<br>
+    <span class="key">5</span> 中国留学生，在莫斯科读硕士（магистрату́ра）。
+  </div></details>
+</div>
+
+<h2>S2 · 正文 + 语境猜词（核心）</h2>
+<div class="note">读法：<b>先读整段抓大意</b>，再对高亮词做“我猜＝？我靠什么线索猜的”；点开折叠层核对，<b>不要停下来查词</b>。6 组猜词点（覆盖 8 个目标词）在相应段落后。文末三处 <span class="sup">①②③</span> 为图片辨识存疑，标“待核”，未擅自改课文。</div>
+
+<div class="text ru">
+<h3>Общежи́тия росси́йских университе́тов</h3>
+
+<p>Меня́ зову́т Ли На, я прие́хала из Кита́я. Сейча́с я учу́сь в <mark class="hit t1">магистрату́ре</mark> в одно́м из моско́вских университе́тов. Я живу́ в общежи́тии университе́та. Жизнь в общежи́тии никогда́ не ка́жется ску́чной: хо́чешь не хо́чешь, всё вре́мя обща́ешься, знако́мишься, встреча́ешься, <mark class="hit t1">тусу́ешься</mark>…</p>
+
+<div class="guess"><span class="qt">猜词点 1 · тусу́ешься</span>　前面连着“交流、认识、见面”，最后一个动词大概是什么意思？靠的是“排比线索”。
+<details><summary>点开看：词义 + 我靠什么猜的</summary><div class="body"><span class="key">тусова́ться (с кем)</span> 聚会、碰头（口语）。线索：与 обща́ешься / знако́мишься / встреча́ешься 并列，都是“跟人来往”；教材词表标注为俗语。<span class="why">重音按教材词表 тусовáться，与黄颖书规则不冲突。</span></div></details></div>
+
+<p>Общежи́тия росси́йских ву́зов име́ют свои́ <mark class="hit t2">осо́бенности</mark> <mark class="hit t1">по сравне́нию</mark> с кита́йскими. Так что при <mark class="hit t2">пода́че</mark> <mark class="hit t1">заявле́ния</mark> о <mark class="hit t1">поступле́нии</mark> в университе́т лу́чше подро́бно <mark class="hit t2">ознако́миться</mark> с <mark class="hit t1">усло́виями</mark> <mark class="hit t1">прожива́ния</mark>, кото́рые мо́жно найти́ на официальном са́йте университе́та. Мне бы хоте́лось <mark class="hit t2">кра́тко</mark> рассказа́ть об общежи́тиях росси́йских университе́тов, что́бы у вас бы́ло пе́рвое представле́ние о них: э́то <mark class="hit t3">актуа́льно</mark> для иностра́нных студе́нтов при вы́боре бу́дущего ме́ста <mark class="hit t1">обуче́ния</mark>.</p>
+
+<div class="guess"><span class="qt">猜词点 2 · ти́п / пода́ча</span>　“быва́ют неско́льких ти́пов: коридо́рного, бло́чного и кварти́рного”——冒号后面列了三个词，тип 是什么？“при пода́че заявле́ния”里，пода́ча 和 заявле́ние 是什么关系？
+<details><summary>点开看：词义 + 我靠什么猜的</summary><div class="body"><span class="key">тип</span> 类型；<span class="key">пода́ча заявле́ния</span> 递交申请（固定搭配，不是“给资料”）。线索：冒号列举＝类型；“动作＋宾语”名词化＝提交申请。</div></details></div>
+
+<p>Общежи́тия в росси́йских ву́зах быва́ют неско́льких <mark class="hit t1">ти́пов</mark>: <mark class="hit t1">коридо́рного</mark>, <mark class="hit t1">бло́чного</mark> и кварти́рного. В <mark class="hit t1">коридо́рных</mark> <mark class="hit t1">душевы́е</mark>, <mark class="hit t1">туале́тные</mark> ко́мнаты и о́бщие ку́хни находя́тся на этаже́, в <mark class="hit t1">бло́чных</mark> – в ка́ждой се́кции. В общежи́тиях кварти́рного <mark class="hit t1">ти́па</mark> ва́нная и ку́хня находятся прямо в кварти́ре.</p>
+
+<div class="guess"><span class="qt">猜词点 3 · коридо́рный / бло́чный / душева́я</span>　“在 коридо́рных 里，душевы́е、卫生间、公共厨房在楼层；在 бло́чных 里，则在每个单元”——三种宿舍的差别是什么？душева́я 和 душ 什么关系？
+<details><summary>点开看：词义 + 我靠什么猜的</summary><div class="body"><span class="key">коридо́рный</span> 走廊式；<span class="key">бло́чный</span> 单元式；<span class="key">душева́я</span> 淋浴室（душ 派生）。线索：对仗结构“在…在…”＋名词并列（卫生间/厨房）→ 都是房间/设施类。</div></details></div>
+
+<p>У мно́гих ву́зов есть общежи́тия всех трёх ти́пов, иностра́нных студе́нтов мо́гут <mark class="hit t3">посети́ть</mark> в любо́м из них<span class="sup">①</span>. Обы́чно в ка́ждой ко́мнате <mark class="hit t1">прожива́ют</mark> от одного́ до четырёх челове́к. Как пра́вило, студе́нты <mark class="hit t1">бакалавриа́та</mark> живу́т по два-три, ре́же по четыре челове́ка в ко́мнате, магистра́нты ча́ще всего́ <mark class="hit t2">се́лят</mark> по дво́е, а вот аспира́нтов в не́которых ву́зах <mark class="hit t2">се́лят</mark> по одному́. Иностра́нных студе́нтов в росси́йских ву́зах <mark class="hit t2">се́лят</mark> как с российскими <mark class="hit t2">уча́щимися</mark>, так и в кор́пусах, где специа́льно <mark class="hit t2">выделя́ют</mark> для <mark class="hit t1">гражда́н</mark> други́х стран.</p>
+
+<div class="guess"><span class="qt">猜词点 4 · сели́ть vs жить</span>　“магистра́нтов се́лят по дво́е”——这里的 се́лят 是自己住，还是学校把人安置进去？为什么用 по＋数词？
+<details><summary>点开看：词义 + 我靠什么猜的</summary><div class="body"><span class="key">сели́ть (кого)</span> 使定居、安置入住（学校做动作，学生是宾语）；与 жить（自己住）相反方向。по＋数词＝每间几个人（分配意义，по＋三格数词）。<span class="why">词表中文“使定居，使落户”对应；完成体 посели́ть 在本文中未独立出现。<b>重音规律</b>（Morpher 官方核）：不定式 сели́ть 重音在 и，变位 се́лят 重音跳回词干 е——这是第二变位法常见移位，别写成 селя́т。</span></div></details></div>
+
+<p>Мно́гие росси́йские университе́ты принима́ют студе́нтов из ра́зных стран. Оди́н из популя́рных <mark class="hit t1">вариа́нтов</mark> «культу́рного <mark class="hit t1">обме́на</mark>» – <mark class="hit t1">приготовле́ние</mark> <mark class="hit t1">национа́льных</mark> блюд. Ребя́та гото́вят <mark class="hit t2">привы́чную</mark> для них еду́ и угоща́ют сосе́дей. На ку́хне в большинстве́ общежи́тий есть <mark class="hit t1">электри́ческие</mark> <mark class="hit t1">пли́тки</mark>, <mark class="hit t1">микроволно́вые пе́чи</mark>, иногда́ есть и посу́да. Э́того доста́точно, что́бы приготови́ть о́бед<span class="sup">②</span> и́ли у́жин.</p>
+
+<div class="guess"><span class="qt">猜词点 5 · пли́тка / обме́н</span>　厨房里“электри́ческие пли́тки и микроволно́вые пе́чи”能干嘛？做各国菜请邻居吃，为什么叫 «культу́рного обме́на»？
+<details><summary>点开看：词义 + 我靠什么猜的</summary><div class="body"><span class="key">пли́тка</span> 炉灶（электри́ческая пли́тка 电炉）；<span class="key">микроволно́вая печь</span> 微波炉（микро-＋волна́＋печь 拆开猜）；<span class="key">обме́н</span> 交流／交换（文化互换，用食物做媒介）。线索：厨房场景＋“为了做饭”的目的从句。</div></details></div>
+
+<p>Студе́нческие <mark class="hit t1">ка́мпусы</mark> росси́йских ву́зов ча́сто представля́ют собо́й городки́<span class="sup">③</span>, отде́льно стоя́щие от общежи́тий магази́ны, кафе́ и столовые, апте́ки, <mark class="hit t1">отделе́ния</mark> ба́нков и так да́лее. Большинство́ общежи́тий росси́йских ву́зов нахо́дится в шагово́й доступности от основны́х уче́бных кор́пусов. Одна́ко студе́нтам не́которых университе́тов прихо́дится е́здить на ле́кции на тра́нспорте.</p>
+
+<div class="guess"><span class="qt">猜词点 6 · ка́мпус</span>　“ка́мпусы представля́ют собо́й городки́, магази́ны, кафе́…”——ка́мпус 和这些设施是同一层关系吗？
+<details><summary>点开看：词义 + 我靠什么猜的</summary><div class="body"><span class="key">ка́мпус</span> 校园、校区（国际词，英语 campus）；presently “представля́ют собо́й”＝“本身是/构成”，后面列举的是它包含的设施。线索：同位解释＋国际词。</div></details></div>
+
+<p>Большо́е внима́ние уделя́ется безопа́сности студе́нтов. Для э́того во мно́гих общежи́тиях функциони́руют систе́мы видеонаблюде́ния, круглосу́точно рабо́тают сотру́дники охра́ны. Обы́чно студе́нты вхо́дят в зда́ние по пропуска́м, а в не́которых общежи́тиях – да́же по отпеча́ткам па́льцев и́ли по распознава́нию лица́. Кро́ме того́, в ка́ждом зда́нии установлена́ систе́ма противопожа́рной безопа́сности. Одни́м сло́вом, администра́ция общежи́тий стара́ется сде́лать всё, что́бы <mark class="hit t1">прожива́ющие</mark> <mark class="hit t2">уча́щиеся</mark> жи́ли комфо́ртно и споко́йно. Не́которые ву́зы да́же отправля́ют студе́нтов общежи́тий на ку́рсы иностра́нных языко́в, что́бы им про́ще бы́ло обща́ться с <mark class="hit t2">уча́щимися</mark> из други́х стран и помога́ть им.</p>
+
+<p>Жизнь в общежи́тии рассматри́вается как часть студе́нческой культу́ры, она́ помога́ет иностра́нным <mark class="hit t2">уча́щимся</mark> лу́чше узна́ть культу́ру страны́ изуча́емого языка́.</p>
+</div>
+
+<div class="note">
+  <b>三处存疑（图片辨识，未擅改课文）</b>：<span class="sup">①</span> “иностра́нных студе́нтов могут посети́ть”——语法上主语应为主格 <span class="ru">иностра́нные студе́нты</span>，图中字形近二格，待核；<span class="sup">②</span> “о́бед”处图片字形近 <span class="ru">о́бщий</span>，按语义取“午饭”，待核；<span class="sup">③</span> “городки́”后疑缺冒号或连接词，待核。<br>
+  另：教材词表把 <span class="ru">посети́ть</span> 的中文印成“使迁入/使住入”属串排，正确义为<b>访问、参观</b>——这是 t3 档直接给释义的原因。
+</div>
+
+<h2>S3 · 读后输出（先自己做，再看答案）</h2>
+
+<h3>一、理解题 3</h3>
+<div class="ex"><span class="num">1</span><div class="stem ru">Кто авто́р текста и отку́да она́ прие́хала?</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">Ли На，из Кита́я</span>，在莫斯科某大学读硕士。<span class="why">路径：首段第一句自报姓名国籍，第二句交代身份。</span><div class="cn">中文：作者叫李娜，从中国来，现在在莫斯科读硕士。</div></div></details></div>
+<div class="ex"><span class="num">2</span><div class="stem ru">Ско́лько ти́пов общежи́тий упомина́ется и каки́е и́менно?</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">Три: коридо́рный, бло́чный и кварти́рный.</span><span class="why">路径：第三段 “неско́льких ти́пов: …” 冒号后三项并列。</span><div class="cn">中文：三种——走廊式、单元式、公寓式。</div></div></details></div>
+<div class="ex"><span class="num">3</span><div class="stem ru">Почему́ жизнь в общежи́тии «никогда́ не ка́жется ску́чной»?</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">Потому́ что всё вре́мя прихо́дится обща́ться, знако́миться, встреча́ться, тусова́ться.</span><span class="why">路径：冒号后四个动词正是“不无聊”的原因；抓第四个口语词 тусова́ться。</span><div class="cn">中文：因为总在跟人交往、认识、见面、聚会。</div></div></details></div>
+
+<h3>二、句型仿写 3（中文触发词是入口）</h3>
+<div class="ex"><span class="num">1</span><div class="stem"><b>触发词</b>：「A 和 B 相比有自己的特点」——<span class="ru">A име́ет свои́ осо́бенности по сравне́нию с B</span>（提醒：с + 五格）。<br>仿写：________________________________________</div></div>
+<div class="ex"><span class="num">2</span><div class="stem"><b>触发词</b>：「在…之前最好先了解…」——<span class="ru">перед … лу́чше подро́бно ознако́миться с …</span>（提醒：ознако́миться с + 五格）。<br>仿写：________________________________________</div></div>
+<div class="ex"><span class="num">3</span><div class="stem"><b>触发词</b>：「为了（让）…」——<span class="ru">…, что́бы …</span>（提醒：чтобы + 过去时／不定式）。<br>仿写：________________________________________</div></div>
+
+<h3>三、填空 5（从 t1 高频词出）</h3>
+<div class="ex"><span class="num">1</span><div class="stem ru">Сейча́с я учу́сь в <span class="bl">____</span> в одно́м из моско́вских университе́тов.（硕士学制）</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">магистрату́ре</span><span class="why">路径：в + 六格；магистрату́ра 词尾 -а → -е。</span><div class="cn">中文：我现在在莫斯科一所大学读硕士。</div></div></details></div>
+<div class="ex"><span class="num">2</span><div class="stem ru">Общежи́тия име́ют свои́ <span class="bl">____</span> по сравне́нию с кита́йскими.（特点）</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">осо́бенности</span><span class="why">路径：свои́ + 复数（与 общежи́тия 呼应），осо́бенность → -и。</span><div class="cn">中文：宿舍有自己的特点，和中国的不一样。</div></div></details></div>
+<div class="ex"><span class="num">3</span><div class="stem ru">Лу́чше подро́бно ознако́миться с <span class="bl">____</span> прожива́ния.（条件）</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">усло́виями</span><span class="why">路径：ознако́миться с + 五格；усло́вие → усло́виями。</span><div class="cn">中文：最好先详细了解住宿条件。</div></div></details></div>
+<div class="ex"><span class="num">4</span><div class="stem ru">В коридо́рных <span class="bl">____</span> и туале́тные ко́мнаты находятся на этаже́.（淋浴室）</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">душевы́е</span><span class="why">路径：与 туале́тные 并列，复数主格；душева́я → душевы́е。</span><div class="cn">中文：走廊式宿舍里，淋浴室和卫生间在楼层上。</div></div></details></div>
+<div class="ex"><span class="num">5</span><div class="stem ru">Оди́н из популя́рных вариа́нтов культу́рного <span class="bl">____</span> – приготовле́ние национа́льных блюд.（交流）</div>
+<details><summary>点开看：答案与判断路径</summary><div class="body"><span class="key">обме́на</span><span class="why">路径：культу́рного + 二格（の一），обме́н → обме́на。</span><div class="cn">中文：最受欢迎的文化交流方式之一，就是做民族菜。</div></div></details></div>
+
+<h3>四、微写作 1</h3>
+<div class="ex"><span class="num">1</span><div class="stem">题目：<span class="ru">Моё общежи́тие</span>，或“给即将来俄罗斯的同学的 3 条建议”。3–5 句，至少用 3 个本课词（写完对照下方三段式自查，不打分）。<br><br>________________________________________<br>________________________________________<br>________________________________________</div></div>
+
+<h2>S4 · 分档总表 + 词根导图（读完才翻）</h2>
+<div class="note"><b>分档口径</b>：t1 完全可猜 25 词｜t2 部分可猜 8 词｜t3 必须查词 2 词，合计 <b>35</b>。另 <span class="ru">прожить</span>（完成体独立词形未出现）、<span class="ru">заселя́ть/засели́ть</span>（正文未出现）仅作词族补注，<b>不进 35 计数、不高亮</b>。</div>
+
+<h3>词根簇导图（先成链，再记词）</h3>
+<div class="mm">
+  <ul class="root" style="border-left:none;margin:0;padding-left:0">
+    <li><span class="b">35 命中词 · 5 条记忆簇</span>
+      <ul>
+        <li><span class="b">① 居住/安置</span>：жить → <span class="ru">прожива́ть / прожива́ние</span> ｜ <span class="ru">сели́ть</span>（同语义场，非严格同根）　<span class="m">补注：прожить、заселя́ть/засели́ть</span></li>
+        <li><span class="b">② 学习教育</span>：учи́ться → <span class="ru">магистрату́ра / бакалавриа́т / обуче́ние / уча́щийся</span></li>
+        <li><span class="b">③ -ние/-ение 动名词</span>：<span class="ru">сравне́ние / поступле́ние / приготовле́ние / отделе́ние / прожива́ние / обуче́ние / усло́вие</span></li>
+        <li><span class="b">④ 宿舍设施</span>：<span class="ru">коридо́рный / бло́чный / душева́я / туале́тный / пли́тка / микроволно́вая печь / ка́мпус</span></li>
+        <li><span class="b">⑤ 跨文化</span>：<span class="ru">осо́бенность / сравне́ние / обме́н / национа́льный / привы́чный / граждани́н</span></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<h3>25 词 · t1 完全可猜</h3>
+<table class="grid">
+  <tr><th>词</th><th>文中形式</th><th>中文</th><th>猜的线索</th></tr>
+  <tr><td class="ru">магистратура́</td><td class="ru">в магистрату́ре</td><td>硕士学制</td><td>词根 маги́стр</td></tr>
+  <tr><td class="ru">бакалавриа́т</td><td class="ru">студе́нты бакалавриа́та</td><td>本科学制</td><td>与 магистратура 对照</td></tr>
+  <tr><td class="ru">обуче́ние</td><td class="ru">ме́ста обуче́ния</td><td>教学、培训</td><td>учи́ться 派生</td></tr>
+  <tr><td class="ru">прожива́ние</td><td class="ru">усло́вия прожива́ния</td><td>居住</td><td>жить → прожива́ть</td></tr>
+  <tr><td class="ru">прожива́ть</td><td class="ru">прожива́ют / прожива́ющие</td><td>居住；住着的人</td><td>词族同根</td></tr>
+  <tr><td class="ru">сравне́ние</td><td class="ru">по сравне́нию с</td><td>比较</td><td>по…с 固定框架</td></tr>
+  <tr><td class="ru">поступле́ние</td><td class="ru">о поступле́нии</td><td>进入（入学）</td><td>-ние 动名词</td></tr>
+  <tr><td class="ru">приготовле́ние</td><td class="ru">приготовле́ние блюд</td><td>准备（做饭）</td><td>готовить 派生</td></tr>
+  <tr><td class="ru">отделе́ние</td><td class="ru">отделе́ния ба́нков</td><td>分支机构</td><td>отде́лить 派生</td></tr>
+  <tr><td class="ru">коридо́рный</td><td class="ru">коридо́рных</td><td>走廊式的</td><td>коридо́р + -ный</td></tr>
+  <tr><td class="ru">бло́чный</td><td class="ru">бло́чных</td><td>单元式的</td><td>блок + -ный</td></tr>
+  <tr><td class="ru">душева́я</td><td class="ru">душевы́е</td><td>淋浴室</td><td>душ 派生</td></tr>
+  <tr><td class="ru">туале́тный</td><td class="ru">туале́тные ко́мнаты</td><td>盥洗室的</td><td>国际词</td></tr>
+  <tr><td class="ru">электри́ческий</td><td class="ru">электри́ческие пли́тки</td><td>电的</td><td>国际词</td></tr>
+  <tr><td class="ru">национа́льный</td><td class="ru">национа́льные блю́да</td><td>民族的</td><td>на́ция 派生</td></tr>
+  <tr><td class="ru">микроволно́вая печь</td><td class="ru">микроволно́вые пе́чи</td><td>微波炉</td><td>复合词拆解</td></tr>
+  <tr><td class="ru">ка́мпус</td><td class="ru">студе́нческие ка́мпусы</td><td>校园、校区</td><td>国际词 campus</td></tr>
+  <tr><td class="ru">тип</td><td class="ru">ти́пов / ти́па</td><td>类型</td><td>冒号列举</td></tr>
+  <tr><td class="ru">заявле́ние</td><td class="ru">пода́че заявле́ния</td><td>申请书</td><td>заяви́ть 派生</td></tr>
+  <tr><td class="ru">усло́вие</td><td class="ru">с усло́виями</td><td>条件</td><td>「条件」搭配</td></tr>
+  <tr><td class="ru">вариа́нт</td><td class="ru">вариа́нтов обме́на</td><td>方案、方式</td><td>国际词</td></tr>
+  <tr><td class="ru">обме́н</td><td class="ru">культу́рного обме́на</td><td>交流、交换</td><td>定义句</td></tr>
+  <tr><td class="ru">граждани́н</td><td class="ru">для гражда́н</td><td>公民</td><td>词根 гражда-</td></tr>
+  <tr><td class="ru">пли́тка</td><td class="ru">электри́ческие пли́тки</td><td>炉灶</td><td>厨房场景</td></tr>
+  <tr><td class="ru">тусова́ться</td><td class="ru">тусу́ешься</td><td>聚会、碰头（口语）</td><td>排比动词</td></tr>
+</table>
+
+<h3>8 词 · t2 部分可猜</h3>
+<table class="grid">
+  <tr><th>词</th><th>文中形式</th><th>中文</th><th>要靠什么线索</th></tr>
+  <tr><td class="ru">осо́бенность</td><td class="ru">свои́ осо́бенности</td><td>特点、特殊性</td><td>свои́ + “与…相比”</td></tr>
+  <tr><td class="ru">пода́ча</td><td class="ru">при пода́че заявле́ния</td><td>提交</td><td>与 заявле́ние 搭配</td></tr>
+  <tr><td class="ru">ознако́миться</td><td class="ru">ознако́миться с усло́виями</td><td>了解、熟悉</td><td>с + 五格框架</td></tr>
+  <tr><td class="ru">кра́тко</td><td class="ru">кра́тко рассказа́ть</td><td>简短地</td><td>副词修饰动词</td></tr>
+  <tr><td class="ru">сели́ть</td><td class="ru">се́лят по двое</td><td>安置入住</td><td>与 жить 方向相反</td></tr>
+  <tr><td class="ru">выделя́ть</td><td class="ru">выделя́ют для гражда́н</td><td>分出、划出</td><td>для + 二格</td></tr>
+  <tr><td class="ru">привы́чный</td><td class="ru">привы́чную еду́</td><td>习以为常的</td><td>привы́чка 派生</td></tr>
+  <tr><td class="ru">уча́щийся</td><td class="ru">уча́щиеся / уча́щимся</td><td>学生、学习者</td><td>учи́ться 派生</td></tr>
+</table>
+
+<h3>2 词 · t3 必须查词</h3>
+<table class="grid">
+  <tr><th>词</th><th>文中形式</th><th>中文</th><th>为什么归 t3</th></tr>
+  <tr><td class="ru">актуа́льный</td><td class="ru">э́то актуа́льно для…</td><td>迫切的、切合现实的</td><td>抽象义，中文难直接猜</td></tr>
+  <tr><td class="ru">посети́ть</td><td class="ru">могу́т посети́ть</td><td>访问、参观</td><td>词表中文串排为“使迁入”，需直接纠正</td></tr>
+</table>
+
+<h2>S5 · 自我核对与反馈</h2>
+<div class="card">
+  <div class="row"><b class="lbl">✅ 亮点</b>今天哪一个词是我靠线索猜出来的？写下词和线索：________________</div>
+  <div class="row"><b class="lbl">🔧 改进点</b>哪一处我猜错了？正确词义是什么？为什么线索用错了：________________</div>
+  <div class="row"><b class="lbl">💡 更地道</b>仿写里哪一句最接近课文表达？把它抄一遍：________________</div>
+  <div class="row"><b class="lbl">📅 明日微任务</b>用 5 个本课词（магистратура / общежитие / условия / проживать / обмен）各造 1 句；回来在打卡表画 ✓。</div>
+  <div class="row"><b class="lbl">🔥 streak</b>连续预习天数：____ 天（今天＝第 ____ 天）</div>
+</div>
+
+<div class="foot">
+  依据：教材 УРОК 6 p119–121（正文 + НОВЫЕ СЛОВА）· 通用 pre-/while-/post-reading 阅读教学模式 · russian-triple-practice 输入→内化→输出闭环<br>
+  资源导航（点查用，不搬原文）：gramota.ru（重音/拼写）· morpher.ru（变位/接格）· pushkininstitute.ru（РКИ 课程）· speecher.org/zh/russian/reading（分级阅读）· ru.wiktionary.org · Linguee/Reverso（搭配）<br>
+  <b>核验说明</b>：本次通过 Morpher 官方 addstressmarks 服务核实了 18 个词形重音（三处修正：се́лят 由误写 селя́т 修正、душевы́е 由 душе́вые 修正、граждани́н 由 гражда́нин 修正；复数二格 гражда́н 保留）；Wiktionary 连接失败未能交叉核对，其余重音与词义仍以教材词表 + 黄颖《新编俄语语法》规则为准。Morpher 给出 «микроволно́вые / микрово́лновые» 两解并存，教材取前者；«заселя́ть» 未按在线核验，按 -ять 类不定式常规标重音。三处课文辨识存疑见 S2 脚注，均待核；词表 посетить 中文串排已纠。<br>
+  黑粉母版 · 单文件可打印 · 35 词分档 25+8+2 · 6 组猜词（8 词） · 3 理解题 · 3 仿写 · 5 填空
+</div>
+
+</div>
+</body>
+</html>

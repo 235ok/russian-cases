@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>两种「看见」· 中俄思维差异与汉译俄</title>
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --card:#14141b;
+    --card2:#1a1a24;
+    --line:#2a2a38;
+    --pink:#ff5fa2;
+    --pink-soft:rgba(255,95,162,.12);
+    --txt:#e8e8ef;
+    --body:#cfcfdb;
+    --dim:#9a9aae;
+    --dim2:#6e6e82;
+    --green:#3fbf8f;
+    --gold:#f2c464;
+    --blue:#7aa2ff;
+    --teal:#4dd0c1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--body);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+    line-height:1.95;
+    padding:0 24px 90px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .ru{font-family:"Pt Serif","Times New Roman",Georgia,serif;font-style:italic;color:var(--teal)}
+  b,strong{color:var(--txt);font-weight:700}
+
+  /* 顶部进度条 */
+  #bar{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--pink),#ff8fc0);
+    z-index:99;transition:width .1s linear;
+  }
+
+  .layout{max-width:1100px;margin:0 auto;display:flex;gap:44px;align-items:flex-start}
+
+  /* 侧边目录 */
+  aside{
+    position:sticky;top:34px;width:214px;flex:0 0 214px;
+    padding-top:56px;font-size:13px;
+  }
+  aside .toc-title{
+    font-size:11px;letter-spacing:.16em;color:var(--dim2);
+    margin-bottom:12px;padding-left:12px;
+  }
+  aside a{
+    display:block;color:var(--dim2);text-decoration:none;
+    padding:6px 12px;border-left:2px solid transparent;
+    line-height:1.5;transition:all .18s;margin-bottom:2px;
+  }
+  aside a:hover{color:var(--txt)}
+  aside a.on{color:var(--pink);border-left-color:var(--pink);background:var(--pink-soft)}
+
+  main{flex:1;min-width:0;max-width:800px;padding-top:56px}
+
+  /* 头图区 */
+  header.hero{margin-bottom:44px}
+  .kicker{
+    display:inline-block;font-size:11.5px;letter-spacing:.18em;
+    color:var(--pink);border:1px solid rgba(255,95,162,.35);
+    background:var(--pink-soft);border-radius:999px;
+    padding:4px 14px;margin-bottom:20px;
+  }
+  h1{
+    font-size:38px;font-weight:800;letter-spacing:-.8px;
+    line-height:1.35;margin-bottom:16px;color:var(--txt);
+  }
+  h1 em{font-style:normal;color:var(--pink)}
+  .lead{font-size:15.5px;color:var(--dim);max-width:680px;margin-bottom:22px}
+  .lead .ru{font-style:normal}
+
+  .honest{
+    background:var(--card);border:1px dashed var(--line);border-radius:10px;
+    padding:14px 18px;font-size:13px;color:var(--dim);line-height:1.85;
+  }
+  .honest b{color:var(--pink)}
+
+  /* 章节 */
+  section{margin-bottom:56px;scroll-margin-top:28px}
+  .sec-num{
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:12px;color:var(--pink);letter-spacing:.1em;
+    margin-bottom:6px;
+  }
+  h2{
+    font-size:25px;font-weight:800;color:var(--txt);
+    letter-spacing:-.3px;line-height:1.5;margin-bottom:8px;
+  }
+  h2 .sub{display:block;font-size:13.5px;font-weight:400;color:var(--dim2);margin-top:6px;letter-spacing:0}
+  .rule{height:1px;background:linear-gradient(90deg,var(--pink),transparent 70%);margin:14px 0 24px;opacity:.5}
+
+  h3{
+    font-size:17.5px;font-weight:700;color:var(--txt);
+    margin:34px 0 12px;padding-left:12px;
+    border-left:3px solid rgba(255,95,162,.6);line-height:1.6;
+  }
+  p{margin-bottom:15px;font-size:15.5px}
+  p.note{font-size:13.5px;color:var(--dim)}
+
+  ul,ol{margin:0 0 16px 0;padding-left:22px}
+  li{font-size:15.5px;margin-bottom:9px}
+  li::marker{color:var(--pink)}
+
+  /* 故事场景卡 */
+  .story{
+    background:linear-gradient(160deg,rgba(255,95,162,.07),rgba(20,20,27,.6) 55%);
+    border:1px solid rgba(255,95,162,.25);
+    border-radius:14px;padding:26px 28px;margin:22px 0 28px;
+  }
+  .story .st-title{
+    font-size:12px;letter-spacing:.14em;color:var(--pink);
+    margin-bottom:14px;font-weight:700;
+  }
+  .story p{font-size:15px;margin-bottom:13px}
+  .story p:last-child{margin-bottom:0}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  .split .box{
+    background:var(--card2);border:1px solid var(--line);
+    border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.8;
+  }
+  .split .box .who{
+    font-size:11.5px;letter-spacing:.1em;color:var(--dim2);
+    display:block;margin-bottom:6px;
+  }
+  .split .box.cn{border-left:2px solid var(--pink)}
+  .split .box.ru-side{border-left:2px solid var(--teal)}
+  .split .box.cn .who{color:var(--pink)}
+  .split .box.ru-side .who{color:var(--teal)}
+
+  /* 引用 / 要点回调 */
+  .callout{
+    background:rgba(255,95,162,.055);
+    border-left:3px solid var(--pink);
+    border-radius:0 10px 10px 0;
+    padding:15px 20px;margin:20px 0;
+    font-size:14.5px;line-height:1.9;color:#d8d8e4;
+  }
+  .callout .lb{
+    display:block;font-size:11.5px;letter-spacing:.12em;
+    color:var(--pink);font-weight:700;margin-bottom:6px;
+  }
+  .callout b{color:var(--txt)}
+  .callout .ru{font-style:italic}
+
+  blockquote{
+    border-left:2px solid var(--line);
+    padding:4px 0 4px 18px;margin:18px 0;
+    color:var(--dim);font-size:14.5px;
+  }
+
+  /* 表格 */
+  .tw{overflow-x:auto;margin:20px 0 26px}
+  table{
+    width:100%;border-collapse:collapse;font-size:13.5px;
+    background:var(--card);border-radius:10px;overflow:hidden;
+  }
+  th{
+    background:var(--card2);color:var(--pink);
+    font-size:12px;font-weight:700;letter-spacing:.05em;
+    text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  td{
+    padding:11px 14px;border-bottom:1px solid rgba(42,42,56,.6);
+    color:var(--body);vertical-align:top;line-height:1.75;
+  }
+  tr:last-child td{border-bottom:none}
+  td.num{font-family:"SF Mono",Consolas,monospace;color:var(--pink);white-space:nowrap}
+  td .ru{font-style:italic}
+  .hl{background:rgba(255,95,162,.07)}
+
+  /* 对译卡 */
+  .scene{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:0;margin:26px 0;overflow:hidden;
+  }
+  .scene-head{
+    display:flex;align-items:center;gap:12px;
+    padding:15px 22px;background:var(--card2);
+    border-bottom:1px solid var(--line);
+  }
+  .scene-no{
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:12px;color:var(--pink);font-weight:700;
+    border:1px solid rgba(255,95,162,.4);background:var(--pink-soft);
+    border-radius:6px;padding:1px 8px;
+  }
+  .scene-head .st{font-size:16px;font-weight:700;color:var(--txt)}
+  .scene-body{padding:20px 22px 22px}
+  .cn-line{
+    font-size:15.5px;color:var(--txt);margin-bottom:18px;
+    padding-left:12px;border-left:2px solid var(--pink);
+  }
+  .cn-line small{display:block;font-size:11.5px;color:var(--dim2);letter-spacing:.1em;margin-bottom:3px}
+  .bad,.good{
+    border-radius:9px;padding:13px 16px;margin-bottom:12px;
+    font-size:14px;line-height:1.85;
+  }
+  .bad{background:rgba(224,82,99,.07);border:1px solid rgba(224,82,99,.28)}
+  .good{background:rgba(63,191,143,.07);border:1px solid rgba(63,191,143,.28)}
+  .bad .mark{color:#e05263;font-weight:700;font-size:12px;letter-spacing:.08em;display:block;margin-bottom:5px}
+  .good .mark{color:var(--green);font-weight:700;font-size:12px;letter-spacing:.08em;display:block;margin-bottom:5px}
+  .bad .ru{color:#f0a8b2;font-style:italic}
+  .good .ru{color:#9fe3c8;font-style:italic}
+  .why{font-size:13px;color:var(--dim);margin:4px 0 0 0}
+  .law{
+    margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);
+    font-size:14px;color:#d8d8e4;
+  }
+  .law b{color:var(--pink)}
+
+  /* 动作步骤 */
+  .steps{counter-reset:st;margin:22px 0}
+  .step{
+    position:relative;padding:0 0 0 46px;margin-bottom:26px;
+  }
+  .step::before{
+    counter-increment:st;content:counter(st);
+    position:absolute;left:0;top:2px;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--pink-soft);border:1px solid rgba(255,95,162,.4);
+    color:var(--pink);font-size:14px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .step h4{
+    font-size:16px;color:var(--txt);margin-bottom:7px;font-weight:700;
+  }
+  .step p{font-size:14.5px;margin-bottom:8px}
+
+  /* 自检表 */
+  .checklist{
+    background:linear-gradient(160deg,rgba(255,95,162,.07),transparent 60%);
+    border:1px solid rgba(255,95,162,.3);
+    border-radius:14px;padding:26px 28px;margin:24px 0;
+  }
+  .checklist ol{padding-left:0;list-style:none;counter-reset:ck;margin-bottom:0}
+  .checklist li{
+    counter-increment:ck;position:relative;padding-left:38px;
+    font-size:14.5px;margin-bottom:13px;color:#d8d8e4;
+  }
+  .checklist li::before{
+    content:counter(ck);position:absolute;left:0;top:3px;
+    width:23px;height:23px;border-radius:50%;
+    background:var(--pink-soft);border:1px solid rgba(255,95,162,.35);
+    color:var(--pink);font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .checklist li b{color:var(--txt)}
+
+  .ending{
+    background:linear-gradient(135deg,rgba(255,95,162,.1),rgba(20,20,27,.5) 65%);
+    border:1px solid rgba(255,95,162,.35);
+    border-radius:16px;padding:30px 32px;margin:34px 0;
+  }
+  .ending p{font-size:15.5px;color:#dfdde8}
+  .ending p:last-child{margin-bottom:0}
+  .ending .big{
+    font-size:19px;font-weight:800;color:var(--pink);
+    line-height:1.7;margin-bottom:14px;letter-spacing:-.2px;
+  }
+
+  .refs{font-size:12.5px;color:var(--dim2);line-height:1.9}
+  .refs b{color:var(--dim);font-weight:600}
+
+  footer{
+    margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--dim2);text-align:center;line-height:2;
+  }
+  footer a{color:var(--dim);text-decoration:none;border-bottom:1px dotted var(--line)}
+  footer a:hover{color:var(--pink)}
+
+  @media(max-width:900px){
+    aside{display:none}
+    main{max-width:100%}
+    body{padding:0 18px 70px}
+    h1{font-size:29px}
+    h2{font-size:21px}
+    .split{grid-template-columns:1fr}
+    .story,.checklist,.ending{padding:20px 20px}
+    .scene-body{padding:18px 18px}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="layout">
+
+  <aside>
+    <div class="toc-title">目录</div>
+    <a href="#s0" class="on">00 开场 · 一句「再研究研究」</a>
+    <a href="#s1">01 视频里的四个观点</a>
+    <a href="#s2">02 数据：不是感觉</a>
+    <a href="#s3">03 四条差异轴</a>
+    <a href="#s4">04 四个场景对译</a>
+    <a href="#s5">05 五个操作动作</a>
+    <a href="#s6">06 自检表与结语</a>
+  </aside>
+
+  <main>
+
+    <header class="hero">
+      <span class="kicker">РУССКИЙ ЯЗЫК · 教学长文</span>
+      <h1>两种「看见」<br><em>中俄思维差异，与它在汉译俄里留下的指纹</em></h1>
+      <p class="lead">从马斯洛夫的四条访谈观点、赵秋野的联想实验数据，到四个真实场景的十六句对译 —— 不谈玄学，只谈明天就能用上的东西。</p>
+      <div class="honest">
+        <b>先交代清楚：</b>你打不开的那几个视频，我也没有逐帧看完（B 站播放页是脚本渲染的，抓不到内容）。下文视频部分依据 <b>马斯洛夫访谈的公开文字稿</b>（腾讯新闻 2026 年 8 月、9 月、10 月三篇）整理，能核实的标注来源，不能核实的我会说明。学术部分的数据均出自可查文献。这一点先讲明白，免得你把整理稿当成视频原话。
+      </div>
+    </header>
+
+    <!-- ================= 00 ================= -->
+    <section id="s0">
+      <div class="sec-num">00 / 开场</div>
+      <h2>一句「再研究研究」，两个人都觉得自己被辜负了</h2>
+      <div class="rule"></div>
+
+      <p>先讲一个能在任何中俄合资项目里复现的场景。</p>
+
+      <div class="story">
+        <div class="st-title">某中俄合资项目 · 周三下午四点 · 会议室</div>
+        <p>项目例会快结束时，中方项目经理对俄罗斯同事说：「这个方案，我们再研究研究。」</p>
+        <p>中方这边的意思是清楚的：<b>不否决，但也别当真，往后放一放。</b>这是中文职场里最标准的缓冲垫 —— 它同时保住了对方的面子、自己的退路，以及会议的和气。</p>
+        <p>俄方项目经理听到的是另一个东西：<b>他们需要时间研究，之后会给我答复。</b></p>
+        <p>于是当晚十一点，他发了一封邮件，列出三个具体问题：研究什么？需要哪些数据？什么时候给结论？抄送了双方领导。</p>
+        <p>第二天，中方觉得「这人怎么这么不懂事，追得这么紧」；俄方觉得「你们答应了又不认，太不专业」。</p>
+      </div>
+
+      <div class="split">
+        <div class="box cn">
+          <span class="who">中方心里的话</span>
+          我说「研究研究」，意思就是「先放着」。他居然连夜写信追问，还抄领导 —— 这是逼我表态，太不给面子了。
+        </div>
+        <div class="box ru-side">
+          <span class="who">俄方心里的话</span>
+          你说了要研究，那就是一个承诺。承诺需要时间表。你不给时间表，说明你在敷衍我。
+        </div>
+      </div>
+
+      <p>两个人都没错。<b>中文的模糊是体贴，俄语的模糊是失约。</b>一句语法完全正确的话，在两种思维系统里落地成了两个完全相反的行为预期。</p>
+
+      <p>这篇文章要处理的，就是这类错位：它不在单词表里，不在语法书里，但它决定了你说的俄语，是「对」还是「像」。</p>
+    </section>
+
+    <!-- ================= 01 ================= -->
+    <section id="s1">
+      <div class="sec-num">01 / 材料</div>
+      <h2>那些视频里到底说了什么<span class="sub">四条访谈观点、五个关键词、一条关于微笑的规律</span></h2>
+      <div class="rule"></div>
+
+      <h3>1.1　马斯洛夫：俄罗斯人给痛苦「发工资」</h3>
+
+      <p>马斯洛夫（<span class="ru">Алексей Маслов</span>，莫斯科国立大学亚非学院院长）在那篇访谈里讲了四件事。我逐条拆开，每条后面跟一句它对汉译俄的意义。</p>
+
+      <div class="callout">
+        <span class="lb">观点一 · 苦难的自我证明</span>
+        俄罗斯文化里有一种<b>通过苦难完成自我证明</b>的传统：痛苦不仅是需要克服的经历，也可能被赋予精神价值。俄罗斯文学和历史里反复出现「人在困境中寻找意义、通过承受磨难塑造自身」的主题。
+      </div>
+
+      <p>对照之下，他认为中国传统文化更强调现实生活的协调与稳定：中国人不会主动追求痛苦，更关注怎样让生活保持秩序、方便和舒适。他甚至专门举了午休的例子 —— 在中国，员工、司机、店员下午休息一下，不被认为是懒，而是「符合身体和生活节奏的安排」。</p>
+
+      <div class="callout">
+        <span class="lb">→ 对翻译的意义</span>
+        中文说「辛苦了」，是<b>体恤</b>；俄语若直译成 <span class="ru">Ты устал</span>（你累了），对方听到的是<b>状态描述</b>，不是慰问。真正对等的是 <span class="ru">Спасибо за работу</span>（谢谢你的工作）—— 把「苦」翻成「被承认的付出」。<b>因为在他们的系统里，苦本身不值钱，苦换来的意义才值钱。</b>
+      </div>
+
+      <div class="callout">
+        <span class="lb">观点二 · 寻找终极意义</span>
+        俄罗斯文化有强烈的「寻找终极意义」倾向，人们容易思考苦难、牺牲、使命；而中国文化受儒道影响，更强调人与环境的平衡、现实世界里的稳定。
+      </div>
+
+      <p>这条解释了一个很具体的现象：中文会议上的「我们先解决眼前问题」，在俄语听起来常常<b>缺一个「为什么」</b>。俄罗斯同事不是要抬杠，他是在等你说这件事的<b>意义</b>。所以汉译俄时，如果原文全是操作性表述，往往需要在开头补半句「我们这么做是为了……」—— 这不是加戏，这是补齐对方语言习惯里的必需品。</p>
+
+      <div class="callout">
+        <span class="lb">观点三 · 时间与工作，他的观察在变</span>
+        2026 年 9 月他提到：大约十年前「996」在中国更容易被接受；如今一部分年轻人开始说「<b>最重要的财富是时间</b>」—— 不想过度工作，想把时间留给家庭、娱乐和健康的生活方式。他说这对俄罗斯人来说有点新鲜，因为「中国人特别勤劳」这个印象，长期和中国制造、经济高速增长绑在一起。
+      </div>
+
+      <p>这条最值得注意的地方不是结论，而是<b>它提醒你：思维差异是会移动的</b>。拿二十年前的俄罗斯人印象去翻今天的中文，和拿十年前的中国人印象去翻今天的俄语，都会翻出过期的东西。</p>
+
+      <div class="callout">
+        <span class="lb">观点四 · 俄罗斯人有时比中国人更灵活</span>
+        2026 年 10 月的访谈里他说，在许多方面，俄罗斯人开始表现得<b>比中国人更加灵活</b>；双方都在调整自己的行为方式，学习理解合作伙伴的真实想法；而培养真正熟悉亚洲的人才，至少还需要十年。
+      </div>
+
+      <p>这条最反直觉，也最有用。我们习惯把「俄罗斯人硬、中国人活」当常识，但至少在谈判行为上，这个刻板印象正在被本人推翻。所以汉译俄时不要预设「对方一定吃硬的」，也不要因为对方让步就认为「他好说话」——<b>让步在俄语交际里常常是策略，不是软弱。</b></p>
+
+      <h3>1.2　五个关键词：俄罗斯人怎么描述自己</h3>
+
+      <p>B 站那类「N 个关键词读懂俄罗斯人」的视频，具体选了哪五个词我没法确认（标题里只写了「5 个关键词」）。但俄语文化关键词研究中，通行清单基本是下面这几个。我按这个讲，并且只讲我能讲准的部分。</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>关键词</th><th>字面</th><th>它真正指的东西</th><th>汉语里最接近的词</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ru">душа</span></td><td>灵魂</td><td>一个人内在的、不可计算的部分；说一个人「有灵魂」是最高评价</td><td>「心气」「人情味」</td></tr>
+            <tr><td><span class="ru">судьба</span></td><td>命运</td><td>不由人安排的那部分人生；也是接受现实的理由</td><td>「命」「缘分」</td></tr>
+            <tr><td><span class="ru">тоска</span></td><td>愁</td><td>没有具体对象的、说不清的郁结；不是抑郁，是一种存在性的空</td><td>「心里堵得慌」</td></tr>
+            <tr><td><span class="ru">воля</span></td><td>自由</td><td>不受约束的那种自由（不是政治自由 <span class="ru">свобода</span>），带一点野</td><td>「自在」「撒欢」</td></tr>
+            <tr><td><span class="ru">авось</span></td><td>兴许</td><td>抱着「也许能成」的侥幸去行动；俄罗斯式冒险的精神支点</td><td>「碰碰运气」</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这五个词有一个共同点：<b>它们描述的都是「人不能完全掌控的那部分」。</b>而汉语里对应的词（心气、命、堵得慌、自在、碰运气）也都是边缘词、口语词，不是体系词 —— 这本身就是个信号：<b>两种语言给「不可控」留的位置不一样大。</b></p>
+
+      <h3>1.3　那个讲「俄罗斯人为什么不微笑」的账号</h3>
+
+      <p>bhnn- 那期视频的核心论点，一句话能说完：<b>在俄罗斯，微笑是熟人之间的专属信号。</b></p>
+
+      <p>对陌生人微笑，在俄语文化里不等于礼貌，而等于轻浮、甚至可疑 —— 售货员不对顾客笑，不是态度差，是「我们还没熟到那个程度」。俄语里甚至有谚语：<span class="ru">Смех без причины — признак дурачины</span>（无缘无故地笑，是犯傻的标志）。</p>
+
+      <div class="callout">
+        <span class="lb">→ 对翻译的意义 · 最容易忽略的一条</span>
+        它决定了你怎么处理中文里那些「陪笑」性质的词 —— 「他笑着说」「她笑着摆手」「笑着打圆场」。直译 <span class="ru">сказал с улыбкой</span>，在俄语读者脑子里画出来的不是「和气」，而是「这人有毛病」或者「他在讽刺」。这类地方要么改成中性的 <span class="ru">сказал</span>，要么补一句 <span class="ru">иронично</span>（带讽刺地），<b>把笑的性质写明</b>。
+      </div>
+
+      <h3>1.4　三个来源，同一个底层</h3>
+
+      <p>把上面三块拼起来，会发现它们指向同一条底层逻辑：</p>
+
+      <div class="callout">
+        <span class="lb">核心命题</span>
+        <b>俄罗斯人的解释习惯向外，中国人的解释习惯向内。</b>
+      </div>
+
+      <ul>
+        <li>痛苦有意义 → 所以苦不是「我没做好」，是「我在承受一件值得的事」——<b>归因给意义</b>。</li>
+        <li>命运、兴许 → 所以事不由人，成败有天意 ——<b>归因给外部</b>。</li>
+        <li>不笑 → 所以表情不由场合决定，由关系决定 ——<b>归因给关系</b>。</li>
+      </ul>
+
+      <p>而中国人的默认设置是向内调适：我调整姿态、我克服困难、我「不好意思」、我「多担待」。<b>耻感文化的核心，是把评判权交给别人的目光；罪感文化的核心，是把评判权交给自己的良心。</b>这一条，国内学者讲得比视频清楚得多 —— 所以我们进入下一章。</p>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section id="s2">
+      <div class="sec-num">02 / 实证</div>
+      <h2>不是感觉，是数据<span class="sub">赵秋野的联想实验、朱达秋的耻感/罪感、关键词缺位、实义切分</span></h2>
+      <div class="rule"></div>
+
+      <h3>2.1　赵秋野的实验：中国学生「挑同类」，俄罗斯学生「搭搭配」</h3>
+
+      <p>哈尔滨师范大学赵秋野教授的团队，从 1996 年到 2012 年做了十几年的自由联想实验。方法很朴素：给受试者一个刺激词，15 秒内写下脑子里蹦出来的第一个词，然后统计这些反应词属于什么关系。</p>
+
+      <p>她做过一轮专门针对<b>形容词</b>的实验：9 个刺激词（<span class="ru">белый</span> 白、<span class="ru">большой</span> 大、<span class="ru">зелёный</span> 绿、<span class="ru">красный</span> 红、<span class="ru">маленький</span> 小、<span class="ru">плохой</span> 坏、<span class="ru">старый</span> 旧、<span class="ru">хороший</span> 好、<span class="ru">чёрный</span> 黑），国内五所高校俄语专业二、三年级学生，回收有效问卷 390 份，用 SPSS 统计。</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>刺激词</th><th>最高频反应</th><th>次数</th><th>占比</th><th>关系类型</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ru">большой</span>（大）</td><td><span class="ru">маленький</span>（小）</td><td class="num">131</td><td class="num">33.6%</td><td><b>聚合</b>（反义）</td></tr>
+            <tr><td><span class="ru">маленький</span>（小）</td><td><span class="ru">большой</span>（大）</td><td class="num">101</td><td class="num">25.9%</td><td><b>聚合</b>（反义）</td></tr>
+            <tr class="hl"><td><span class="ru">белый</span>（白）</td><td><span class="ru">чёрный</span>（黑）</td><td class="num">158</td><td class="num">40.5%</td><td><b>聚合</b>（反义）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>而俄语母语者的词典数据里，同一个刺激词 <span class="ru">большой</span> 的高频反应是 <span class="ru">дом</span>（房子）<b>31 次</b>、<span class="ru">комната</span>（房间）<b>12 次</b> —— 这是<b>组合</b>关系：不换词，往外搭。</p>
+
+      <p>用大白话说清这两个术语：</p>
+
+      <div class="split">
+        <div class="box cn">
+          <span class="who">聚合关系 · 同一个槽位里换词</span>
+          大 ↔ 小、白 ↔ 黑、好 ↔ 坏。<br>像衣柜里同一格抽屉，挑另一件同类的。
+        </div>
+        <div class="box ru-side">
+          <span class="who">组合关系 · 同一个句子里接词</span>
+          大 → 房子、大 → 房间。<br>像把一件衣服穿出去，配上裤子。
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="lb">实验结论</span>
+        <b>在词汇联想实验中，中国大学生以聚合关系反应为主，俄罗斯学生以组合关系反应为主。</b>这个结论后来被高慧敏（2007）、孟雪峰（2007）、张辉（2011）等多个独立实验反复验证，刺激词换成名词、动词，结果一样。
+      </div>
+
+      <p>还有个细节，我认为是整篇论文里最锋利的一刀：实验中出现了「评价反应」，比如 <span class="ru">большой</span>（大）→ <span class="ru">хороший</span>（好）、<span class="ru">много</span>（多）。论文对此的解读是：</p>
+
+      <blockquote>中国人的民族心理认为事物越「多」越好 ——「多多益善」「得道多助」；俄罗斯民族则认为「大」的事物好。</blockquote>
+
+      <p><b>中国人比「多」，俄罗斯人比「大」。</b>一个重数量，一个重体量。这句话你要是记住了，很多翻译里的「语气不对」就有了解释。</p>
+
+      <p>再看一个汉语侧的对撞实验，更能说明问题。有人做过汉语「圆」和俄语 <span class="ru">круглый</span> 的联想场对比：中国大学生的反应是<b>圆满、团圆、圆滑、圆月、月饼、汤圆</b> —— 全是文化联想、价值联想；而俄语 <span class="ru">круглый</span> 的反应以组合为主：<span class="ru">круглый стол</span>（圆桌）、<span class="ru">круглый год</span>（整年）、<span class="ru">круглый дурак</span>（十足的傻瓜）。</p>
+
+      <p>同一轮月亮，中国人想到「团圆」，俄罗斯人想到「圆桌」和「整整一年」。<b>一个往里收，收进意义；一个往外搭，搭成搭配。</b></p>
+
+      <h3>2.2　朱达秋：耻感与罪感，两套不同的「内在法庭」</h3>
+
+      <p>四川外国语大学朱达秋在《中俄文化比较》里做的是八维度系统比较，其中最有解释力的一对是：<b>中国＝中庸哲学 + 耻感文化，俄罗斯＝宗教精神 + 罪感文化。</b></p>
+
+      <p>这两套东西的差别，不在于「要不要脸」，而在于<b>谁来审判</b>：</p>
+
+      <div class="split">
+        <div class="box cn">
+          <span class="who">耻感 · 审判席上坐着别人</span>
+          我怕的是「被看见」「被议论」「丢人」。所以行为的第一道工序是：<b>别人会怎么看？</b>
+        </div>
+        <div class="box ru-side">
+          <span class="who">罪感 · 审判席上坐着自己</span>
+          我怕的是「我对不起」「我心里过不去」。所以行为的第一道工序是：<b>我良心过得去吗？</b>
+        </div>
+      </div>
+
+      <p>这条差异在语言里的痕迹，密得惊人。中文的「不好意思」「麻烦你了」「让您费心了」，全是<b>在别人的目光下调整姿态</b>的句式；而俄语里真正高频的，是 <span class="ru">мне стыдно</span>（我羞耻）、<span class="ru">совесть не позволяет</span>（良心不允许）、<span class="ru">есть грех</span>（确实有点过分）。</p>
+
+      <p>所以中文里那一大堆「客气垫话」，翻成俄语时经常<b>无对应物</b> —— 不是译者水平不够，是俄语没有为「给别人添麻烦」这件事准备那么多专用词。硬译的结果，是俄罗斯人觉得你<b>话里有话</b>。</p>
+
+      <h3>2.3　关键词缺位：一个中文词，俄语要求你先想清楚是哪一种</h3>
+
+      <p>卡拉乌洛夫（<span class="ru">Ю.Н. Караулов</span>）在 1987 年那本书里提出「语言个性」的三层模型：<b>词汇层 → 概念层（<span class="ru">тезаурус</span>，也就是世界图景）→ 动机层（<span class="ru">прагматикон</span>）</b>。他的意思是，一个人只有走完三层，才算真正「成为」这门语言的使用者。</p>
+
+      <p>这个模型对翻译的启示很直接：<b>你卡住的地方，八成不在第一层。</b></p>
+
+      <p>澳大利亚学者 Wierzbicka 从另一个方向给出了证据：每门语言都有一批「关键词」承载文化核心价值，而这些词往往<b>在别的语言里没有对等物</b>。她最著名的例子是：俄语里有<b>六个词</b>对应英语的 friend ——</p>
+
+      <div class="callout">
+        <span class="lb">六个「朋友」</span>
+        <span class="ru">друг</span>（挚友）、<span class="ru">приятель</span>（泛泛之交）、<span class="ru">знакомый</span>（认识的人）、<span class="ru">товарищ</span>（同志/同伴）、<span class="ru">подруга</span>（女性朋友）、<span class="ru">коллега</span>（同事）。<br>
+        <b>没有一个，是美式 friend 那种轻飘飘的用法。</b>
+      </div>
+
+      <p>于是就有了那个著名的误判：中国人说「我们是朋友」，在他心里这是<b>社交礼貌</b>；俄罗斯人听到的是<b>过命的交情</b>。下一次你请他帮忙而他拒绝了，你觉得他「不够朋友」，他觉得你「不懂分寸」—— 两个人的字典里，这个词的重量差了十倍。</p>
+
+      <p>同样的缺口还有「关系」：</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>中文</th><th>俄语</th><th>差别在哪</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>中俄关系</td><td><span class="ru">российско-китайские отношения</span></td><td>国家/群体层面的状态，抽象、中性</td></tr>
+            <tr><td>找关系、有关系</td><td><span class="ru">связи</span></td><td>人脉，可数的资源</td></tr>
+            <tr><td>走关系、托关系</td><td><span class="ru">по блату</span></td><td>走后门，带明显贬义</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>一个「关系」，俄语拆成三个词，还各自带着不同的道德色彩。这就是「关键词缺位」——<b>中文一个词包住的东西，俄语要求你先想清楚是哪一种。</b>同理还有「意思」：<span class="ru">смысл</span>（意义）、<span class="ru">значение</span>（含义/数值）、<span class="ru">Что ты имеешь в виду?</span>（你指什么）——「你这是什么意思」这一句，俄语要看语境拆成完全不同的三种问法。</p>
+
+      <h3>2.4　实义切分：把思维差异钉在句法上的那根钉子</h3>
+
+      <p>最后一块拼图，是俄语句子结构里最容易被中文母语者忽略的东西：<b>实义切分（<span class="ru">актуальное членение</span>）</b> —— 句子分成「主题」（已知信息，叙述起点）和「述题」（新信息，叙述核心），而俄语的默认顺序是<b>主题在前、述题在后</b>，新信息落在句尾。</p>
+
+      <p>看这组经典对照：</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>俄语（斜线处切分）</th><th>汉语</th><th>焦点落在哪</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ru">Жилых домов на улице / было всего три.</span></td>
+              <td>街上的<b>住宅</b>总共只有三所。</td>
+              <td>「住宅」——强调是住宅而不是别的</td>
+            </tr>
+            <tr>
+              <td><span class="ru">На улице / было всего три жилых дома.</span></td>
+              <td><b>街上</b>总共只有三所住宅。</td>
+              <td>「街上」——强调地点</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>两句话的词汇完全一样，只是词序换了，<b>意思的重心就换了</b>。而汉语要表达同样的区别，靠的是<b>重音</b>和「是……的」句式，不是语序 ——「街上总共只有三所住宅」这句话，你重读「街上」还是重读「三所」，意思不一样，但字面一个字都不用改。</p>
+
+      <p>这就是为什么中文母语者翻俄语时，句子「语法全对，读起来就是不像」：因为<b>汉语把焦点交给重音，俄语把焦点交给位置</b>。你不挪位置，焦点就丢了。</p>
+
+      <p>更要命的是，汉语的语序还受句法限制，想挪也挪不动：</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>俄语四种语序</th><th>汉语能否对应</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="ru">Я завтра поеду в школу.</span></td><td>我明天去学校。✅</td></tr>
+            <tr><td><span class="ru">Завтра я поеду в школу.</span></td><td>明天我去学校。✅</td></tr>
+            <tr><td><span class="ru">В школу я завтра поеду.</span></td><td>学校我明天去。✅</td></tr>
+            <tr class="hl"><td><span class="ru">Я поеду в школу завтра.</span></td><td>我去学校明天。❌（汉语不允许）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>俄语四种语序全成立，汉语只有前三种能说。<b>俄语的词序是「语义工具」，汉语的词序是「语法工具」</b> —— 这就是为什么汉译俄时，你必须做一件中文里从不需要做的事：<b>主动设计信息顺序。</b></p>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section id="s3">
+      <div class="sec-num">03 / 归纳</div>
+      <h2>四条差异轴，一张查错清单<span class="sub">建议贴在显示器边上</span></h2>
+      <div class="rule"></div>
+
+      <p>把前两章的东西压成一张表。它不是理论，是你在译文里找毛病时用的对照单。</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:14%">轴</th><th style="width:26%">中国人的默认设置</th><th style="width:26%">俄罗斯人的默认设置</th><th style="width:34%">你翻译时会犯的错</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 联想方式</b></td>
+              <td>聚合：同范畴里挑（大→小，白→黑）</td>
+              <td>组合：往外搭搭配（大→房子，白→雪）</td>
+              <td>以为「意思对了就行」，结果搭配不成立，俄国人听着别扭但说不出哪里错</td>
+            </tr>
+            <tr>
+              <td><b>② 归因方向</b></td>
+              <td>向内：我调整、我克服、我不好意思</td>
+              <td>向外：命运、环境、事不由己</td>
+              <td>把「我不得不」直译成 <span class="ru">я должен</span>，把无奈译成决心</td>
+            </tr>
+            <tr>
+              <td><b>③ 评价来源</b></td>
+              <td>耻感：别人怎么看</td>
+              <td>罪感：良心/上帝怎么看</td>
+              <td>中文客气垫话硬译成道歉，显得心虚、像认错</td>
+            </tr>
+            <tr>
+              <td><b>④ 交际半径</b></td>
+              <td>关系先行，先垫话再办事</td>
+              <td>直接但重礼节形式，称呼先行</td>
+              <td>把「咱们是朋友」当筹码；把「小张」硬造成指小形式</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这四条轴不是并列的，它们有从属关系：<b>②和③是价值观，①和④是价值观在语言习惯上的投影。</b>所以你改译文的时候，从①和④入手最快（有具体形式可改），从②和③入手最根本（改的是句子的「立场」）。</p>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section id="s4">
+      <div class="sec-num">04 / 实战</div>
+      <h2>四个场景，四组对译<span class="sub">全是明天就能用上的东西</span></h2>
+      <div class="rule"></div>
+
+      <p>理论到此为止。下面每个场景给三样东西：中文原句、学生最常见的直译（以及它为什么错）、以及真正落地的译法。</p>
+
+      <!-- 场景 1 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">01</span>
+          <span class="st">会上说「再研究研究」</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>「这个方案我们再研究研究。」</div>
+
+          <div class="bad">
+            <span class="mark">✕ 学生常见译法</span>
+            <span class="ru">Мы ещё изучим этот план.</span>
+            <p class="why">语法没错，但 <span class="ru">изучим</span> 是完成体将来时，在俄语里是<b>承诺</b> —— 「我们一定会研究完」。你本想模糊，结果给了保证。而且没给时间，对方一定会追问。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道译法</span>
+            <span class="ru">Нам нужно это обсудить. Дайте нам пару дней — мы вернёмся с ответом.</span>
+            <p class="why">（我们需要内部讨论一下。给我们两天，我们会带答复回来。）</p>
+          </div>
+
+          <div class="law"><b>规律：</b>中文的模糊靠「不说死」，俄语的模糊靠「说清边界」。你要么给出时间，要么给出理由，两个都不给，等于失约。<b>这一条在中俄职场里制造的误会，比语法错误多十倍。</b></div>
+        </div>
+      </div>
+
+      <!-- 场景 2 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">02</span>
+          <span class="st">拒绝同事：「可能不太方便」</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>「这个可能不太方便。」</div>
+
+          <div class="bad">
+            <span class="mark">✕ 学生常见译法</span>
+            <span class="ru">Это, может быть, не очень удобно.</span>
+            <p class="why"><span class="ru">может быть</span>（也许）在俄语里是<b>留了口子</b>。对方听到的是「还有商量余地」，于是继续推 —— 然后你觉得他纠缠，他觉得你反复。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道译法</span>
+            <span class="ru">К сожалению, не получится.</span>（很遗憾，这事成不了。）<br>
+            <span class="ru">Боюсь, что не смогу.</span>（恐怕我去不了。）
+          </div>
+
+          <div class="law"><b>规律：</b>中文用<b>程度副词</b>软化否定（不太、有点、可能、稍微），俄语用<b>情感标记</b>软化否定（<span class="ru">к сожалению</span>、<span class="ru">боюсь</span>、<span class="ru">к несчастью</span>）。前者弱化事实，后者承认遗憾 —— <b>事实要硬，态度要软</b>，顺序跟中文刚好相反。</div>
+        </div>
+      </div>
+
+      <!-- 场景 3 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">03</span>
+          <span class="st">安慰人：「你别太难过」</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>「你别太难过，想开点。」</div>
+
+          <div class="bad">
+            <span class="mark">✕ 学生常见译法</span>
+            <span class="ru">Не будь слишком грустным, думай шире.</span>
+            <p class="why"><span class="ru">думай шире</span> 是「想得宽一点/格局大一点」，在俄语里更像<b>说教</b>；而「别太难过」直译成命令式，等于让对方<b>停止情绪</b> —— 这在他们看来是拒绝共情。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道译法</span>
+            <span class="ru">Не принимай близко к сердцу.</span>（别往心里去。）<br>
+            <span class="ru">Всё образуется.</span>（一切都会理顺的。）<br>
+            <span class="ru">Держись.</span>（撑住。）
+          </div>
+
+          <div class="law"><b>规律：</b>这里藏着整篇文章最漂亮的一个证据。中文的安慰是<b>劝解</b> —— 改变对方的认知（想开点、看淡点、别钻牛角尖）；俄语的安慰是<b>共担 + 宿命式乐观</b>。而 <span class="ru">Всё образуется</span> 这个动词是 <b>-ся</b> 形式，字面意思是「一切会自己形成」——<b>把主动权交给命运</b>。这正是第一章说的「归因向外」，落在一个动词的形态上。<br><br>你翻不出这句话的味道，不是因为词不认识，是因为你下意识想给它一个「主语」：谁会把它理顺？俄语说：不用谁，它自己会。</div>
+        </div>
+      </div>
+
+      <!-- 场景 4 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">04</span>
+          <span class="st">求人办事：「咱们这么多年朋友」</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>「咱们这么多年朋友了，你就帮我这个忙吧。」</div>
+
+          <div class="bad">
+            <span class="mark">✕ 学生常见译法</span>
+            <span class="ru">Мы столько лет друзья, помоги мне.</span>
+            <p class="why">这在俄语里是<b>施压</b>。把友谊摆上桌当筹码，等于说「你欠我的」—— 恰恰伤的是友谊本身。马斯洛夫那句「友谊中的竞争从来不会消失」，说的就是这个：<b>在俄罗斯，朋友不是无条件让步的对象，是平等谈判的对象。</b></p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道译法</span>
+            <span class="ru">У меня к тебе большая просьба… Если тебе не трудно, помоги, пожалуйста. Я буду очень благодарен.</span>
+            <p class="why">（我有个大忙要请你帮……如果不为难的话，帮帮我吧。我会非常感激。）</p>
+          </div>
+
+          <div class="law"><b>规律：</b>中文用<b>「关系」换「义务」</b>，俄语用<b>「请求」换「善意」</b>。前者激活的是人情账本，后者激活的是个人意愿。<b>翻错这一条，友谊真的会受损 —— 这不是修辞。</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section id="s5">
+      <div class="sec-num">05 / 方法</div>
+      <h2>五个动作，把「思维」翻译成「句子」<span class="sub">按顺序做，做完再检查</span></h2>
+      <div class="rule"></div>
+
+      <div class="steps">
+
+        <div class="step">
+          <h4>把「意合」拆成「形合」—— 先补连接词</h4>
+          <p>中文靠语序和语义自然衔接，逻辑关系可以完全省略；俄语要求逻辑显性化。所以动笔前先问自己：这两句之间是因果（<span class="ru">поэтому / потому что</span>）、转折（<span class="ru">однако / но</span>）、条件（<span class="ru">если… то</span>）还是目的（<span class="ru">чтобы</span>）？</p>
+          <p><b>中文里那个「不用说出口的所以」，俄语必须说出来。</b></p>
+        </div>
+
+        <div class="step">
+          <h4>定述题 —— 先找新信息，把它放句尾</h4>
+          <p>写完一句俄语，回头问：这句话要告诉对方的新东西是什么？如果是「三所」，那 <span class="ru">три</span> 要在句尾；如果是「住宅」，那 <span class="ru">жилых домов</span> 要在句尾。</p>
+          <p><b>汉语的焦点在重音上，俄语的焦点在位置上</b> —— 你在中文里根本没做过这个决定，所以在俄语里必须有意识地做一次。</p>
+        </div>
+
+        <div class="step">
+          <h4>换视角 —— 把「我」从主语的位置上请下来</h4>
+          <p>中文高频句式是「我 + 动词」：我有、我要、我不能、我不得不、我忘了。俄语大量使用<b>无人称/反身结构</b>，把「我」变成与格或宾格：</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th>中文</th><th>直译（生硬）</th><th>地道（换视角）</th></tr></thead>
+              <tbody>
+                <tr><td>我喜欢俄罗斯文学</td><td><span class="ru">Я люблю русскую литературу.</span></td><td><b><span class="ru">Мне нравится</span></b> <span class="ru">русская литература.</span></td></tr>
+                <tr><td>我不得不加班</td><td><span class="ru">Я должен работать сверхурочно.</span></td><td><b><span class="ru">Мне пришлось</span></b> <span class="ru">задержаться на работе.</span></td></tr>
+                <tr><td>我好不容易买到票</td><td><span class="ru">Я с трудом купил билет.</span></td><td><b><span class="ru">Мне с трудом удалось</span></b> <span class="ru">достать билет.</span></td></tr>
+                <tr><td>我不舒服</td><td><span class="ru">Я не здоров.</span></td><td><b><span class="ru">Мне нездоровится.</span></b></td></tr>
+                <tr class="hl"><td>我忘了</td><td><span class="ru">Я забыл.</span></td><td><b><span class="ru">Вылетело из головы.</span></b>（从脑袋里飞出去了）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>注意最后一行：中文的「我忘了」是<b>承认过失</b>（向内归因）；俄语的 <span class="ru">вылетело из головы</span> 是<b>描述事件</b>（向外归因）—— 记忆自己飞走了，不是我失职。<b>同一件事，两种「道德重量」。</b></p>
+        </div>
+
+        <div class="step">
+          <h4>选体 —— 别问「了没过」，问「过程还是结果」</h4>
+          <p>中文的「了/过/着」和俄语的完成体/未完成体不是一一对应。判断标准只有一个：<b>说话人关心的是这个过程本身，还是它导致的结果？</b></p>
+          <p>关心过程用未完成体（<span class="ru">я читал эту книгу</span>，我读过/读着），关心结果用完成体（<span class="ru">я прочитал эту книгу</span>，我读完了）。这一条要单独练，它比词序更容易翻车，因为它不写在句子表面。</p>
+        </div>
+
+        <div class="step">
+          <h4>补语气 —— 中文的「嘛、吧、呢、呀」，俄语靠语气词接</h4>
+          <p>中文的语气靠句末助词，俄语靠句中虚词。对应关系大致是：</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th>中文语气</th><th>俄语手段</th><th>例句</th></tr></thead>
+              <tbody>
+                <tr><td>嘛（本来如此）</td><td><b><span class="ru">ведь</span></b></td><td><span class="ru">Я ведь предупреждал.</span>（我早就提醒过嘛。）</td></tr>
+                <tr><td>呢（追问）</td><td><b><span class="ru">же / -то</span></b></td><td><span class="ru">А ты-то что думаешь?</span>（那你自己怎么想呢？）</td></tr>
+                <tr><td>吧（建议/缓和）</td><td><b><span class="ru">бы</span> + 过去时</b></td><td><span class="ru">Ты бы лёг пораньше.</span>（你早点睡吧。）</td></tr>
+                <tr><td>呀 / 啊（软化命令）</td><td><b><span class="ru">-ка</span></b></td><td><span class="ru">Дай-ка я посмотрю.</span>（让我看看啊。）</td></tr>
+                <tr><td>算了 / 得了</td><td><b><span class="ru">ну</span></b></td><td><span class="ru">Ну вот.</span>（得，就这样吧。）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>这五个语气词，是「像不像俄罗斯人说话」的分水岭。它们不承载命题意义，却承载<b>说话人站在什么位置</b> —— 这正是汉译俄最难、也最值钱的部分。</p>
+        </div>
+
+      </div>
+
+      <div class="callout">
+        <span class="lb">四五六之外 · 一个补充</span>
+        称呼是俄语交际的硬门槛，而且它属于语法：正式场合用「名字 + 父称」（<span class="ru">Иван Петрович</span>），书面开头用 <span class="ru">Уважаемый Иван Петрович!</span>；中文的「小张」「老李」不能直译 —— <span class="ru">Чжан-чик</span> 这种造词在俄语里不成立，只能改成名字 + 父称，或者直接姓。语体一旦定下（вы 还是 ты），全篇必须统一，中途切换等于社交事故。
+      </div>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section id="s6">
+      <div class="sec-num">06 / 收尾</div>
+      <h2>一张自检表，和一句实话<span class="sub">译完一段，对照八问过一遍</span></h2>
+      <div class="rule"></div>
+
+      <div class="checklist">
+        <ol>
+          <li><b>句子里的逻辑关系，我补出来了吗？</b>（形合）</li>
+          <li><b>每句的新信息，都在句尾吗？</b>（述题）</li>
+          <li><b>有没有该用无人称/反身结构，却硬用了「我 + 动词」的地方？</b>（视角）</li>
+          <li><b>每个动词的体，我能说清理由吗？</b>（过程 vs 结果）</li>
+          <li><b>中文的客气垫话，是不是被我硬译成了道歉？</b>（耻感陷阱）</li>
+          <li><b>「朋友」「关系」「意思」这类万能词，我拆对了吗？</b>（关键词缺位）</li>
+          <li><b>语气词（<span class="ru">же/ведь/-то/ну/бы</span>）用了吗，还是整段像公告？</b>（语体）</li>
+          <li><b>称呼和语体统一吗？</b>名字+父称，还是直呼其名；вы 还是 ты，全篇一致吗？</li>
+        </ol>
+      </div>
+
+      <p>最后说句实话。</p>
+
+      <p>我们习惯把翻译想成「把 A 语言换成 B 语言」，所以努力的方向是<b>扩大词汇量、背语法点</b>。但做完上面这些你会发现，真正卡住你的从来不是词不认识，而是<b>你在用中文的站位，说俄语的句子</b>。</p>
+
+      <p>赵秋野的实验说的其实是一件事：中国学生看到「大」，脑子里弹出来的是「小」——他在同一个抽屉里翻。俄罗斯人看到「大」，脑子里弹出来的是「房子」——他已经在往外搭了。<b>这不是知识差异，是注意力落点的差异。</b></p>
+
+      <p>所以「翻译得像」这件事，本质上是一次<b>视角的搬迁</b>：从「我怎么想这件事」，搬到「他怎么会这样想这件事」。搬过去之后，词序、体、语气词、无人称句，全都变成了自然选择，而不是规则背诵。</p>
+
+      <div class="ending">
+        <p class="big">词汇量决定你能说什么，<br>思维差异决定你说的像不像。</p>
+
+        <p>中文里那句「再研究研究」，如果你只想着怎么把「研究」翻准，你永远翻不对 —— 因为问题不在「研究」，在「这句话在这里是一个承诺，还是一个缓冲」。<b>先判断它在对方系统里是什么行为，再决定用什么句子去实现这个行为。</b></p>
+
+        <p>这就是全部方法。剩下的，是练。</p>
+      </div>
+
+      <div class="honest" style="margin-top:28px">
+        <b>材料与边界说明</b>
+        <ul style="margin:10px 0 0 0;font-size:12.5px;line-height:1.9;color:var(--dim)">
+          <li style="color:var(--dim);font-size:12.5px"><b>视频部分</b>：依据马斯洛夫访谈的公开文字稿（腾讯新闻 2026-08、2026-09、2026-10 三篇报道）整理，未逐帧观看视频；「5 个关键词」视频的具体选词无法确认，采用俄语文化关键词研究的通行清单（<span class="ru">душа / судьба / тоска / воля / авось</span>）。</li>
+          <li style="color:var(--dim);font-size:12.5px"><b>学术数据</b>：赵秋野形容词自由联想实验（390 份有效问卷、9 个刺激词、聚合反应占比 39.5%–61.8%）引自《中国俄语专业学生语言意识研究——基于俄语形容词自由联想实验》；中俄「自己的/他人的」联想场对比引自《外国语文》2015(5)；耻感/罪感框架引自朱达秋《中俄文化比较》；关键词理论引自 Wierzbicka（1997）；语言个性三层模型引自 Караулов（1987）；实义切分例句引自国内俄语教学界通行译例。</li>
+          <li style="color:var(--dim);font-size:12.5px"><b>例句说明</b>：第四章、第五章的俄语例句为教学示例，用于示范改写思路，非出自特定语料库；实际使用时请结合语境与语体调整。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      两种「看见」· 中俄思维差异与汉译俄 · 教学长文<br>
+      配套资料：<a href="汉译俄核心方法_教学页.html">《汉译俄核心方法》教学页</a> ·
+      <a href="中俄思维差异资源导航.html">中俄思维差异资源导航</a> ·
+      <a href="俄语学习UP主导航页.html">俄语学习 UP 主导航</a>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  var links = Array.prototype.slice.call(document.querySelectorAll('aside a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  function onScroll(){
+    var h = document.documentElement;
+    var sc = h.scrollTop || document.body.scrollTop;
+    var total = h.scrollHeight - h.clientHeight;
+    bar.style.width = (total > 0 ? (sc / total * 100) : 0) + '%';
+
+    var idx = 0;
+    for(var i = 0; i < secs.length; i++){
+      if(secs[i] && secs[i].getBoundingClientRect().top <= 120) idx = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

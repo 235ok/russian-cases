@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>俄语第二格（属格）· 用法·前置词·巩固练习</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --card:#14141b; --card2:#1b1b24; --line:#2a2a35;
+    --pink:#ff5fa2; --pink-soft:#ffa8cd; --pink-deep:#e0447e; --pink-dim:#7a3350;
+    --txt:#ece6ea; --muted:#9a93a0; --red:#e05263; --red-bg:#241218;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.78;font-size:15px}
+  .ru{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 20px 80px}
+  header.hero{border:1px solid var(--line);border-radius:16px;padding:28px 26px;
+    background:linear-gradient(135deg,#1a1020 0%,#14141b 60%);margin-bottom:14px}
+  header.hero h1{margin:0;font-size:26px;color:var(--pink);line-height:1.4}
+  header.hero p.sub{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;background:var(--pink);color:#fff;font-size:12px;
+    padding:2px 10px;border-radius:20px;margin-right:6px}
+  .tag.ghost{background:transparent;border:1px solid var(--pink);color:var(--pink)}
+  .legend{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);
+    border-radius:8px;padding:12px 16px;color:var(--muted);font-size:13px;margin:16px 0 30px}
+  h2{font-size:20px;color:var(--pink);margin:46px 0 6px;padding-bottom:8px;
+    border-bottom:1px solid var(--line)}
+  h3{font-size:16px;color:var(--pink-soft);margin:26px 0 8px}
+  h4{font-size:14.5px;color:var(--pink-soft);margin:18px 0 6px}
+  p{margin:10px 0}
+  .q{background:var(--card2);border-left:4px solid var(--pink);border-radius:6px;
+    padding:10px 14px;margin:16px 0;color:var(--pink-soft);font-size:14px}
+  .note{background:#16121a;border:1px dashed var(--pink-dim);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:13.5px;color:#d9c9d6}
+  .note b{color:var(--pink-soft)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin:14px 0}
+  .card .zh{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+  .card .ru{font-size:15.5px;line-height:2}
+  .card .ru .hl{color:var(--pink);font-weight:600}
+  table.grid{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  table.grid th{color:var(--pink);text-align:left;padding:8px 10px;border-bottom:1px solid var(--pink-dim);
+    font-weight:600;vertical-align:bottom}
+  table.grid td{padding:7px 10px;border-bottom:1px solid var(--line);color:#d8d2da;vertical-align:top}
+  table.grid td b{color:var(--pink-soft)}
+  table.grid tr:nth-child(even) td{background:#12121a}
+  code{background:#20121b;color:var(--pink-soft);padding:1px 6px;border-radius:5px;font-size:13px}
+  .wrong{background:var(--red-bg);border:1px solid #4a1a22;border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:#f0b9bf;font-size:14px}
+  .right{background:#20121b;border:1px solid var(--pink-dim);border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:var(--pink-soft);font-size:14px}
+  .lbl{font-size:12px;font-weight:700;letter-spacing:.5px}
+  .lbl.no{color:var(--red)} .lbl.yes{color:var(--pink)}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .flow div{flex:1 1 200px;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .flow div b{color:var(--pink);display:block;margin-bottom:4px}
+  /* 练习区 */
+  .sec-ex{margin:10px 0 4px}
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0}
+  .ex .num{display:inline-block;background:var(--pink-dim);color:#fff;font-size:12px;
+    border-radius:6px;padding:1px 9px;margin-right:8px;vertical-align:2px}
+  .ex .stem{font-size:15px;line-height:2}
+  .ex .cn-tip{color:var(--muted);font-size:12.5px;margin-top:4px}
+  .hint{color:var(--pink-deep);font-weight:600;font-size:13.5px}
+  .bl{border-bottom:1.5px solid var(--pink);padding:0 5px;color:var(--pink-soft);font-weight:600}
+  ol.opts{margin:8px 0 0;padding-left:26px;font-size:14.5px;line-height:1.95}
+  ol.opts li{margin:2px 0}
+  details.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  details.ans summary{cursor:pointer;color:var(--pink);font-size:13px;font-weight:700;
+    list-style:none;outline:none;user-select:none}
+  details.ans summary::-webkit-details-marker{display:none}
+  details.ans summary::before{content:"▸ 答案与解析"}
+  details.ans[open] summary::before{content:"▾ 答案与解析"}
+  details.ans .body{margin-top:8px;font-size:13.5px;color:#d9c9d6;line-height:1.85}
+  details.ans .body .key{color:var(--pink);font-weight:700}
+  details.ans .body .why{color:var(--muted)}
+  .btn{background:var(--pink);color:#fff;border:none;border-radius:8px;
+    padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--pink-deep)}
+  .foot{margin-top:50px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.9}
+  @media print{
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    .btn{display:none}
+    header.hero,.card,.ex,.note,.q,.legend{background:#fff!important;border-color:#bbb!important}
+    h2,h3,h4,header.hero h1{color:#111!important}
+    .card .zh,.cn-tip,.legend,.why{color:#555!important}
+    table.grid td{color:#111!important}
+    details.ans summary{color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="tag">A1–A2 入门</span><span class="tag ghost">语法专题</span><span class="tag ghost">15 道练习</span>
+  <h1>俄语第二格（属格）：一个格，包下中文的“的·没·多少·从”</h1>
+  <p class="sub">родíтельный паде́ж · 无前置词六大用法 · 二十个常用前置词（按语义分八组）· 词尾变化 · 填空/完形/阅读</p>
+</header>
+
+<div class="legend">
+  这是《汉译俄核心方法》第 3b 节那张六格表里 <b>属格 Gen</b> 一行的完整展开。
+  重音 <b>´</b> 标在重读元音上；<span style="color:var(--pink)">粉色</span> = 本篇要记的形式；
+  每题答案默认收起，点开可对照，也可点下方按钮一次全开。
+</div>
+
+<!-- ============ 0 ============ -->
+<h2>0. 先想一个问题：中文的“的”，俄语凭什么要用“变形”来干？</h2>
+<p>看这三句中文：</p>
+<p>· <b>哥哥的</b>书 &nbsp;· 我<b>没有</b>时间 &nbsp;· <b>从</b>中国来</p>
+<p>中文里“的/没有/从”是三个完全不同的<b>词</b>，摆在那儿不动，谁都能用。俄语不这么干——它把这三个关系<b>焊在名词词尾上</b>，同一个格，一套变化：</p>
+<div class="card">
+  <div class="ru">Э́то кни́га <span class="hl">бра́та</span>.　←　哥哥<b>的</b>书<br>
+  У меня́ нет <span class="hl">вре́мени</span>.　←　我<b>没有</b>时间<br>
+  Я прие́хал из <span class="hl">Кита́я</span>.　←　我<b>从</b>中国来</div>
+</div>
+<p>这就是属格（第二格，<span class="ru">роди́тельный паде́ж</span>）。它回答四个问题：<b>谁的？没有什么？多少？从哪儿？</b>凡是要“挂靠、缺失、计数、离开”，俄语第一反应就是它。</p>
+<div class="q">🧠 想一想：中文说“我的书”，俄语为什么<b>不</b>能说 <span class="ru">кни́га меня́</span>？先记下你的理由，读完第 3 节“五个坑”再回来对答案——这个坑，是入门阶段最高频的错误，没有之一。</div>
+
+<!-- ============ 1 ============ -->
+<h2>1. 无前置词：属格自己就能干的六件事</h2>
+<p>先说清一件很多人没意识到的事：属格<b>不需要前置词</b>也能单独工作。这六种用法占了日常俄语属格的绝大多数。</p>
+
+<h3>① 所属、领属（谁的？）</h3>
+<p>这是最容易理解的一类：<b>被拥有的东西在前（第一格），拥有者在后（第二格）</b>。顺序和中文“X 的 Y”正好相反——中文是“拥有者 + 的 + 物”，俄语是“物 + 拥有者（变格）”。</p>
+<div class="card">
+  <div class="ru">Э́то дом <span class="hl">моего́ отца́</span>.　我父亲的房子<br>
+  Кни́га <span class="hl">бра́та</span> лежи́т на столе́.　哥哥的书在桌上<br>
+  Мы чита́ем стихи́ <span class="hl">Пу́шкина</span>.　我们在读普希金的诗</div>
+</div>
+<div class="note">💡 <b>为什么语序反过来？</b>因为俄语的“核心词在前、修饰在后”是默认节奏。中文“普希金的诗”是修饰语压在前面，俄语把核心词 <code>стихи</code> 先摆出来，再把来源挂到后面——这也解释了为什么俄语长句总爱往后长，中文总爱往前堆。</div>
+
+<h3>② 否定存在：<span class="ru">нет</span> + 属格（没有什么？）</h3>
+<p>这条必须背成条件反射：<b>现在时 <span class="ru">нет</span> 后面，永远跟属格。</b>不是宾格，不是第一格。</p>
+<div class="card">
+  <div class="ru">У меня́ нет <span class="hl">вре́мени</span>.　我没时间<br>
+  В магази́не нет <span class="hl">хле́ба</span>.　店里没有面包<br>
+  У нас нет <span class="hl">маши́ны</span>.　我们没有车</div>
+</div>
+<p>过去时和将来时换了形式，但<b>格不变</b>：</p>
+<div class="card">
+  <div class="ru">Вчера́ у нас <span class="hl">не́ было</span> уро́ка.　昨天我们没课<br>
+  За́втра <span class="hl">не бу́дет</span> дождя́.　明天不会下雨</div>
+</div>
+<div class="note">⚠️ <b>一个反直觉点</b>：<span class="ru">не́ было</span> 里的 <span class="ru">было</span> 是中性单数形式，<b>不随后面的名词变</b>。不管没有的是一个东西还是一百个东西，都是 <span class="ru">не́ было</span>。</div>
+
+<h3>③ 数量：数词后面的“格链条”</h3>
+<p>这是属格的第二大地盘，也是入门最容易乱的地方。规则按数字分三档：</p>
+<table class="grid">
+  <tr><th>数字</th><th>后面跟什么</th><th>例</th></tr>
+  <tr><td><b>1</b>（оди́н/одна́/одно́）</td><td>同第一格，数词自己变</td><td>одна́ кни́га, оди́н час</td></tr>
+  <tr><td><b>2 / 3 / 4</b></td><td>名词用<b>单数属格</b></td><td>два часа́, три кни́ги, четы́ре окна́</td></tr>
+  <tr><td><b>5 – 20</b></td><td>名词用<b>复数属格</b></td><td>пять часо́в, шесть книг</td></tr>
+  <tr><td><b>мно́го / ма́ло / не́сколько / ско́лько</b></td><td>可数用复数属格；不可数用单数属格</td><td>мно́го книг, мно́го рабо́ты, ма́ло де́нег</td></tr>
+</table>
+<div class="note">💡 <b>为什么 2–4 用单数？</b>语言史上，2/3/4 原本是“双数/集合”的残留，它们后面跟的其实是“一对、一组”的单数属格——“两个（一组的）小时”。记不住规则就记现象：<b>2、3、4 后面长得像单数，5 以后才变复数。</b></div>
+
+<h3>④ 量词、“一点”（部分属格）</h3>
+<p>中文说“一杯水”“一块面包”“一点茶”，俄语的结构是<b>容器/数量词 + 属格</b>：</p>
+<div class="card">
+  <div class="ru">стака́н <span class="hl">воды́</span>　一杯水<br>
+  буты́лка <span class="hl">молока́</span>　一瓶牛奶<br>
+  кусо́к <span class="hl">хле́ба</span>　一块面包<br>
+  ча́шка <span class="hl">ча́ю</span>　一杯茶</div>
+</div>
+<p>还有一类更微妙的：<b>只取一部分</b>时也用属格，而不是宾格。对比一下：</p>
+<div class="card">
+  <div class="ru"><span class="hl">Вы́пей</span> <span class="hl">воды́</span>.　喝点水（一部分）<br>
+  <span class="hl">Вы́пей</span> <span class="hl">во́ду</span>.　把这水喝了（全部，宾格）</div>
+</div>
+<div class="note">💡 中文“喝点水”和“把水喝了”差在“点/把”，俄语靠<b>格</b>来区分。入门阶段先记住这个语感：<b>属格 = 取一部分，宾格 = 整份拿走。</b></div>
+
+<h3>⑤ 比较级后面（比谁？）</h3>
+<div class="card">
+  <div class="ru">Он ста́рше <span class="hl">меня́</span>.　他比我大<br>
+  Сего́дня тепле́е, чем <span class="hl">вчера́</span>.　今天比昨天暖和<br>
+  Я зна́ю его́ лу́чше <span class="hl">тебя́</span>.　我比你了解他</div>
+</div>
+<p>口语里最常用这一套。如果想说得更书面、更清楚，也可换成 <code>чем + 第一格</code>：<span class="ru">Он ста́рше, чем я.</span> 两种都对，属格版更短更快。</p>
+
+<h3>⑥ 日期与特征</h3>
+<div class="card">
+  <div class="ru">Я прие́ду <span class="hl">пе́рвого</span> <span class="hl">января́</span>.　我 1 月 1 日到<br>
+  Сего́дня <span class="hl">пе́рвое</span> <span class="hl">января́</span>.　今天是 1 月 1 日</div>
+</div>
+<div class="note">⚠️ <b>这里有个精确到“一格之差”的坑</b>：日期作<b>时间状语</b>（“在几月几日做某事”）用属格 <span class="ru">пе́рвого января́</span>；作<b>句子谓语</b>（“今天是几号”）用第一格 <span class="ru">пе́рвое января́</span>。月份名永远属格不变。另外 <span class="ru">челове́к высо́кого ро́ста</span>（高个子的人）这类“特征描述”也用属格。</div>
+
+<!-- ============ 2 ============ -->
+<h2>2. 带前置词：属格的二十个常用搭档，按语义分八组</h2>
+<p>现在进入你问的重点。属格是六格里跟前置词搭配最多的格之一，但别死背清单——<b>把前置词按“语义方向”分组</b>，一组一个画面，记起来快得多。下面这 20 个词，是入门到初级阶段真正高频的全部。</p>
+
+<h3>2.1 来处组：<span class="ru">из / с / от</span>（从哪儿来？）</h3>
+<p>中文一个“从”字打天下，俄语要分三种“从”，区别在于<b>起点是什么形状</b>：</p>
+<div class="flow">
+  <div><b>из + 属格</b>从“里面”出来<br>起点是容器、空间：<br><span class="ru">из магази́на</span>（从商店里）<br><span class="ru">из Кита́я</span>（从中国）<br><span class="ru">из ко́мнаты</span></div>
+  <div><b>с + 属格</b>从“表面/活动”下来<br>起点是平面、事件、活动：<br><span class="ru">с рабо́ты</span>（下班）<br><span class="ru">с уро́ка</span>（下课）<br><span class="ru">со стола́</span>（从桌上）</div>
+  <div><b>от + 属格</b>从“某人那儿/离某物”<br>起点是人或距离：<br><span class="ru">от врача́</span>（从医生那儿）<br><span class="ru">от дру́га</span>（朋友那儿来的）<br><span class="ru">недалеко́ от це́нтра</span>（离市中心不远）</div>
+</div>
+<div class="note">🔑 <b>一条口诀顶三个词</b>：<code>в → из</code>、<code>на → с</code>、<code>к → от</code>。
+在哪儿用 <span class="ru">в магази́не</span>，从那儿出来就是 <span class="ru">из магази́на</span>；
+在哪儿用 <span class="ru">на рабо́те</span>，从那儿走就是 <span class="ru">с рабо́ты</span>；
+去谁那儿用 <span class="ru">к врачу́</span>，从谁那儿回来就是 <span class="ru">от врача́</span>。
+<b>去和来，永远是成对的。</b></div>
+<div class="card">
+  <div class="ru">Я прие́хал <span class="hl">из Кита́я</span>.　我从中国来<br>
+  Он верну́лся <span class="hl">с рабо́ты</span> по́здно.　他下班回来得很晚<br>
+  Э́то письмо́ <span class="hl">от дру́га</span>.　这是朋友的来信</div>
+</div>
+<div class="note">⚠️ 拼写细节：<span class="ru">с</span> 遇到 <b>с/з/ш/ж/щ</b> 开头或难发音的组合时，要加 <b>о</b>：<span class="ru">со стола́</span>、<span class="ru">со сцены</span>、<span class="ru">со мной</span>（工具格）。别写成 <span class="ru">с стола</span>。</div>
+
+<h3>2.2 归属组：<span class="ru">у + 属格</span>（谁有？在谁那儿？）</h3>
+<p>俄语表达“我有…”<b>不用</b> <span class="ru">я име́ю</span>，而用 <span class="ru">У меня́ есть…</span>——直译是“在我这儿存在着”。这个 <span class="ru">у</span> 后面永远属格：</p>
+<div class="card">
+  <div class="ru">У <span class="hl">меня́</span> есть брат.　我有个哥哥<br>
+  У <span class="hl">врача́</span> мно́го пацие́нтов.　医生有很多病人<br>
+  Я живу́ у <span class="hl">метро́</span>.　我住在地铁站旁边</div>
+</div>
+<p>注意最后一句：<span class="ru">у</span> 干两件事——<b>“某人有”</b>和<b>“在某人/某物旁边”</b>。同一个词，两个画面，都接属格。</p>
+<div class="q">🧠 想一想：中文“我有一本书”和“我的书”都带“我”，为什么俄语一个是 <span class="ru">У меня́ есть кни́га</span>，另一个是 <span class="ru">моя́ кни́га</span>，都不是 <span class="ru">кни́га меня́</span>？这两句的“我”，在句子里的<b>角色</b>其实不一样——一个是“所在地”，一个是“标签”。想通这一层，属格的一大半就通了。</div>
+
+<h3>2.3 缺失组：<span class="ru">без + 属格</span>（没有、不带）</h3>
+<div class="card">
+  <div class="ru">чай <span class="hl">без са́хара</span>　不加糖的茶<br>
+  ко́фе <span class="hl">без молока́</span>　不加奶的咖啡<br>
+  Я не могу́ жить <span class="hl">без тебя́</span>.　我没法没有你</div>
+</div>
+<div class="note">💡 <b><span class="ru">без</span> 和 <span class="ru">нет</span> 的分工</b>：<span class="ru">нет</span> 是“这里根本没有”（否定存在的<b>句子</b>）；<span class="ru">без</span> 是“带着这种缺失状态”（修饰名词的<b>短语</b>）。点单时说 <span class="ru">без са́хара</span>，找东西时说 <span class="ru">нет са́хара</span>——一个描述特征，一个报告事实。</div>
+
+<h3>2.4 目的组：<span class="ru">для + 属格</span>（为了、供…用）</h3>
+<div class="card">
+  <div class="ru">Э́то пода́рок <span class="hl">для ма́мы</span>.　这是给妈妈的礼物<br>
+  Э́та ко́мната <span class="hl">для рабо́ты</span>.　这房间用来工作<br>
+  Вре́мя <span class="hl">для отдыха</span>　休息时间</div>
+</div>
+<div class="note">⚠️ 别和 <span class="ru">за</span> 混：<span class="ru">для</span> 是“为某人/供某用途”（中性、无交换意味），<span class="ru">за</span> 接宾格或工具格，是“为…而（付出）、换取、在后面”。入门阶段：<b>“给谁的/干什么用的” → <span class="ru">для</span> + 属格。</b></div>
+
+<h3>2.5 时间组：<span class="ru">до / по́сле / с … до …</span></h3>
+<div class="card">
+  <div class="ru"><span class="hl">до</span> обе́да　午饭前<br>
+  <span class="hl">по́сле</span> рабо́ты　下班后<br>
+  <span class="hl">с</span> утра́ <span class="hl">до</span> ве́чера　从早到晚<br>
+  <span class="hl">во вре́мя</span> обе́да　午饭期间</div>
+</div>
+<div class="note">⚠️ <b>三个常被记错的</b>：<span class="ru">во вре́мя</span>（在…期间）接<b>属格</b>；但 <span class="ru">благодаря́</span>（多亏）和 <span class="ru">согла́сно</span>（根据）接<b>第三格</b>，不接属格——<span class="ru">благодаря́ друзья́м</span>、<span class="ru">согла́сно зако́ну</span>。这两个是入门阶段最常见的“看起来像属格但其实是三格”的陷阱。</div>
+
+<h3>2.6 位置与距离组：<span class="ru">о́коло / напро́тив / вокру́г / среди́ / ми́мо / про́тив / вдоль</span></h3>
+<table class="grid">
+  <tr><th>前置词</th><th>意思</th><th>例</th></tr>
+  <tr><td><b>о́коло</b></td><td>在…附近、大约</td><td><span class="ru">о́коло до́ма</span>（房子附近）、<span class="ru">о́коло ча́са</span>（大约一小时）</td></tr>
+  <tr><td><b>напро́тив</b></td><td>在…对面</td><td><span class="ru">напро́тив ба́нка</span></td></tr>
+  <tr><td><b>вокру́г</b></td><td>在…周围</td><td><span class="ru">вокру́г стола́</span></td></tr>
+  <tr><td><b>среди́</b></td><td>在…之中</td><td><span class="ru">среди́ студе́нтов</span></td></tr>
+  <tr><td><b>ми́мо</b></td><td>从…旁边经过</td><td><span class="ru">ми́мо окна́</span></td></tr>
+  <tr><td><b>про́тив</b></td><td>在…对面 / 反对</td><td><span class="ru">про́тив до́ма</span></td></tr>
+  <tr><td><b>вдоль</b></td><td>沿着</td><td><span class="ru">вдоль у́лицы</span></td></tr>
+</table>
+
+<h3>2.7 原因组：<span class="ru">из-за / от / с</span>（因为…）</h3>
+<p>中文一个“因为”，俄语分三种“因果的味道”：</p>
+<div class="card">
+  <div class="ru"><span class="hl">Из-за</span> дождя́ мы не пошли́ гуля́ть.　因为下雨我们没去散步<br>
+  Он запла́кал <span class="hl">от ра́дости</span>.　他高兴得哭了<br>
+  <span class="hl">С го́лоду</span> он мно́го ел.　他饿得吃了很多</div>
+</div>
+<div class="note">🔑 <b>三者分工</b>：<span class="ru">из-за</span> 多是<b>外部障碍、负面原因</b>（下雨、堵车、你）；<span class="ru">от</span> 是<b>生理/心理的自然反应</b>（高兴、疼、冷）；<span class="ru">с</span> 是<b>口语化的状态原因</b>（饿、累、无聊），固定搭配居多。选择困难时，先问自己：这个原因是“外面的障碍”还是“里面的反应”？</div>
+
+<h3>2.8 替代与排除组：<span class="ru">вме́сто / кро́ме / насчёт</span></h3>
+<div class="card">
+  <div class="ru"><span class="hl">Вме́сто</span> ча́я я вы́пил ко́фе.　我没喝茶，喝了咖啡<br>
+  <span class="hl">Кро́ме</span> тебя́, здесь никого́ нет.　除了你，这儿没人<br>
+  Мы говори́ли <span class="hl">насчёт рабо́ты</span>.　我们谈了谈工作的事</div>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2>3. 词尾怎么变：一张表管住入门需求</h2>
+<p>属格的形式看起来多，但入门真正要用的就下面这些。注意<b>阳性</b>和<b>中性</b>几乎同形（-а / -я），这是最好记的一块。</p>
+<table class="grid">
+  <tr><th>性别</th><th>第一格</th><th>属格单数</th><th>记忆点</th></tr>
+  <tr><td rowspan="4"><b>阳性</b></td><td>студе́нт</td><td>студе́нта</td><td>硬辅音结尾 → <b>-а</b></td></tr>
+  <tr><td>музе́й</td><td>музе́я</td><td>-й 结尾 → <b>-я</b></td></tr>
+  <tr><td>слова́рь</td><td>словаря́</td><td>软音符号 -ь → <b>-я</b></td></tr>
+  <tr><td>брат / челове́к</td><td>бра́та / челове́ка</td><td>最常用，直接记</td></tr>
+  <tr><td rowspan="4"><b>阴性</b></td><td>кни́га / рабо́та</td><td>кни́ги / рабо́ты</td><td>-а → <b>-ы</b>（г/к/х 后变 <b>-и</b>）</td></tr>
+  <tr><td>неде́ля</td><td>неде́ли</td><td>-я → <b>-и</b></td></tr>
+  <tr><td>тетра́дь</td><td>тетра́ди</td><td>-ь → <b>-и</b></td></tr>
+  <tr><td>сестра́</td><td>сестры́</td><td>重音移位，记住</td></tr>
+  <tr><td rowspan="2"><b>中性</b></td><td>окно́</td><td>окна́</td><td>-о → <b>-а</b></td></tr>
+  <tr><td>мо́ре</td><td>мо́ря</td><td>-е → <b>-я</b></td></tr>
+  <tr><td rowspan="2"><b>特殊</b></td><td>вре́мя</td><td>вре́мени</td><td>-мя 类必背</td></tr>
+  <tr><td>мать / дочь</td><td>ма́тери / до́чери</td><td>加 -ер-</td></tr>
+  <tr><td colspan="2"><b>复数属格</b></td><td colspan="2">阳性加 <b>-ов/-ев/-ей</b>（студе́нтов, музе́ев, тетра́дей）；阴性多<b>去掉词尾</b>（книг, студе́нок）；<span class="ru">де́ньги → де́нег</span>、<span class="ru">лю́ди → люде́й</span></td></tr>
+</table>
+<div class="note">💡 <b>阴性复数“光秃秃”是重点</b>：中文母语者最容易写成 <span class="ru">пять кни́гов</span>。错。阴性名词复数属格通常是<b>零词尾</b>：<span class="ru">пять книг</span>、<span class="ru">мно́го студе́нок</span>。看到“5 个以上的阴性名词”，先做减法。</div>
+
+<!-- ============ 4 ============ -->
+<h2>4. 五个坑：入门阶段 90% 的错都在这</h2>
+
+<h3>坑 1：中文的“的”≠ 属格</h3>
+<p>这是最大的一个。中文“的”能挂几乎任何关系，俄语属格<b>只挂名词与名词之间</b>。形容词、物主代词、关系从句都不用属格。</p>
+<div class="wrong"><span class="lbl no">❌</span> <span class="ru">кни́га меня́</span>（我的书）→ <span class="lbl yes">✅</span> <span class="ru">моя́ кни́га</span>（物主代词，跟名词一致）</div>
+<div class="wrong"><span class="lbl no">❌</span> <span class="ru">я́блоко кра́сного</span>（红苹果）→ <span class="lbl yes">✅</span> <span class="ru">кра́сное я́блоко</span>（形容词，同格同性别）</div>
+<p>只有“<b>名词 + 的 + 名词</b>”才落到属格：<span class="ru">кни́га бра́та</span>、<span class="ru">дом отца́</span>、<span class="ru">стихи́ Пу́шкина</span>。判断方法很简单：<b>“的”后面那个词，是不是一个具体的人/物？</b>是 → 属格；是形容词性的描述 → 不用属格。</p>
+
+<h3>坑 2：<span class="ru">нет</span> 后面永远属格，不要“看意思选格”</h3>
+<div class="wrong"><span class="lbl no">❌</span> <span class="ru">У меня́ нет вре́мя.</span>（用了第一格）</div>
+<div class="wrong"><span class="lbl no">❌</span> <span class="ru">У меня́ нет кни́гу.</span>（用了宾格，因为“想”到的是宾语）</div>
+<div class="right"><span class="lbl yes">✅</span> <span class="ru">У меня́ нет вре́мени. / У меня́ нет кни́ги.</span></div>
+<p>逻辑上要转过一个弯：<span class="ru">нет</span> 后面<b>东西根本不存在</b>，所以谈不上“被动作作用”（宾格），只能用属格这种“从属/缺席”的格。中文母语者常因为“没有书”里“书”像宾语而误用宾格——这是思路问题，不是记性问题。</p>
+
+<h3>坑 3：2–4 和 5 以上，别用同一个形式</h3>
+<div class="wrong"><span class="lbl no">❌</span> <span class="ru">два часо́в / пять часа́</span></div>
+<div class="right"><span class="lbl yes">✅</span> <span class="ru">два часа́ / пять часо́в</span></div>
+<p>规律其实很整齐：<b>2/3/4 用单数属格，5 以上用复数属格。</b>“два часа”里的 <span class="ru">часа́</span> 是单数属格（一个小时的“份”），不是复数。别被中文“两个小时”的复数感带跑。</p>
+
+<h3>坑 4：<span class="ru">из / с / от</span> 随便挑一个</h3>
+<p>回到 2.1 的配对口诀：<code>в → из</code>、<code>на → с</code>、<code>к → от</code>。<b>先想“本来在哪儿/去哪儿”，再定“从哪儿来”。</b>想不出配对时，问自己三个问题：起点是<b>里面</b>吗？是<b>表面或活动</b>吗？是<b>人或距离</b>吗？</p>
+
+<h3>坑 5：<span class="ru">благодаря́ / согла́сно</span> 是三格</h3>
+<div class="wrong"><span class="lbl no">❌</span> <span class="ru">благодаря́ друзе́й / согла́сно зако́на</span></div>
+<div class="right"><span class="lbl yes">✅</span> <span class="ru">благодаря́ друзья́м / согла́сно зако́ну</span></div>
+<p>这两个词长得“像属格搭档”，实际接第三格。入门阶段先把它们单独拎出来记，别混进属格清单。</p>
+
+<!-- ============ 5 填空 ============ -->
+<h2>5. 练习一 · 填空题（5 题）</h2>
+<p class="sec-ex">把括号里的词变成<b>第二格</b>。注意有的空前面有前置词，有的没有。</p>
+
+<div class="ex">
+  <div class="stem"><span class="num">1</span>У меня́ совсе́м нет <span class="bl">________</span> <span class="hint">(вре́мя)</span>.</div>
+  <div class="cn-tip">我完全没有时间。</div>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：вре́мени</span><br>
+    <span class="why">解析：<span class="ru">нет</span> 后面必须属格；<span class="ru">вре́мя</span> 是 -мя 类特殊名词，属格为 <span class="ru">вре́мени</span>（不是 время 或 времни）。这一题同时考“нет + 属格”和“特殊变化”两个点。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">2</span>Э́то кни́га моего́ <span class="bl">________</span> <span class="hint">(брат)</span>.</div>
+  <div class="cn-tip">这是我哥哥的书。</div>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：бра́та</span><br>
+    <span class="why">解析：典型“名词 + 名词”所属关系，拥有者用属格。<span class="ru">брат</span> 硬辅音结尾 → <span class="ru">бра́та</span>。旁边的 <span class="ru">моего́</span> 已经变成属格了，可以当提示——<b>物主代词和后面的名词要同格</b>，这是一致关系的免费线索。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">3</span>Я прие́хал <span class="bl">________</span> <span class="hint">(Кита́й)</span>.</div>
+  <div class="cn-tip">我从中国来。</div>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：из Кита́я</span><br>
+    <span class="why">解析：<span class="ru">Кита́й</span> 是“国家/空间”，起点在“里面”，所以用 <span class="ru">из</span>，不用 <span class="ru">с</span> 或 <span class="ru">от</span>。<span class="ru">Кита́й</span> → <span class="ru">Кита́я</span>（-й → -я）。经典搭配：<span class="ru">прие́хать из Кита́я</span>。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">4</span>Да́йте мне, пожа́луйста, стака́н <span class="bl">________</span> <span class="hint">(вода́)</span>.</div>
+  <div class="cn-tip">请给我一杯水。</div>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：воды́</span><br>
+    <span class="why">解析：<span class="ru">стака́н</span>（一杯）是容器量词，后面接属格。<span class="ru">вода́</span> → <span class="ru">воды́</span>（-а → -ы，重音后移）。别写成 <span class="ru">во́ду</span>（宾格）——<b>量词后面的名词不作宾语，作“被量的东西”</b>，用属格。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">5</span>Мой брат ста́рше <span class="bl">________</span> <span class="hint">(я)</span>.</div>
+  <div class="cn-tip">我哥哥比我大。</div>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：меня́</span><br>
+    <span class="why">解析：比较级 <span class="ru">ста́рше</span> 后面接属格。<span class="ru">я</span> 的属格是 <span class="ru">меня́</span>（不规则，必须硬记）。等价说法：<span class="ru">ста́рше, чем я</span>（чем 后接第一格）。</span>
+  </div></details>
+</div>
+
+<!-- ============ 6 完形 ============ -->
+<h2>6. 练习二 · 完形填空（5 题）</h2>
+<p class="sec-ex">读下面这段短文，为 5 个空各选一个正确答案。短文里一共用到了 5 种不同的属格结构。</p>
+
+<div class="card">
+  <div class="ru">Меня́ зову́т Аня. Я живу́ в Петербу́рге, недалеко́ <b class="bl">(1) ____</b> це́нтра. Я рабо́таю в ма́леньком о́фисе. Ве́чером я возвраща́юсь <b class="bl">(2) ____</b> рабо́ты пешко́м. В о́фисе у меня́ никогда́ нет <b class="bl">(3) ____</b>, поэ́тому до́ма я про́сто отдыха́ю. По доро́ге домо́й я захожу́ в магази́н и покупа́ю буты́лку <b class="bl">(4) ____</b> и хлеб. До́ма меня́ ждёт кот Ма́рсик. Э́то кот мо́его́ <b class="bl">(5) ____</b>, но сейча́с брат живёт в Москве́.</div>
+  <div class="cn-tip">参考译文：我叫阿尼亚，住在彼得堡，离市中心不远。我在一个小办公室工作。傍晚我步行下班回家。在办公室我从来没有时间，所以在家就是休息。回家路上我会进商店，买一瓶水和面包。家里有只猫马尔西克在等我。它是我哥哥的猫，不过哥哥现在住在莫斯科。</div>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">(1)</span>недалеко́ ____ це́нтра</div>
+  <ol class="opts"><li>из</li><li>от</li><li>с</li></ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：2) от</span><br>
+    <span class="why">解析：<span class="ru">недалеко́ от + 属格</span> 是固定搭配，表示“离…不远”。这里不是“从里面出来”（из），也不是“从平面/活动离开”（с），而是<b>距离关系</b>，所以只能 <span class="ru">от</span>。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">(2)</span>я возвраща́юсь ____ рабо́ты пешко́м</div>
+  <ol class="opts"><li>из</li><li>с</li><li>от</li></ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：2) с</span><br>
+    <span class="why">解析：在单位说 <span class="ru">на рабо́те</span>（用 на，不因为它是“平面”，而是固定搭配“在上班/在工作单位”），所以“下班、从单位回来”必须是 <span class="ru">с рабо́ты</span>。正好对应口诀 <code>на → с</code>。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">(3)</span>у меня́ никогда́ нет ____</div>
+  <ol class="opts"><li>вре́мя</li><li>вре́мени</li><li>вре́менем</li></ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：2) вре́мени</span><br>
+    <span class="why">解析：<span class="ru">нет</span> 后面接属格，<span class="ru">вре́мя → вре́мени</span>。选项 1 是第一格（语法错），选项 3 是工具格（那是“用时间”，语义不通）。注意：<b>句型里已经有 <span class="ru">у меня́</span>，所以不需要再加“我的”</b>，俄语不说 <span class="ru">у меня́ нет моего́ вре́мени</span>。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">(4)</span>покупа́ю буты́лку ____ и хлеб</div>
+  <ol class="opts"><li>вода́</li><li>во́ду</li><li>воды́</li></ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：3) воды́</span><br>
+    <span class="why">解析：<span class="ru">буты́лка</span>（一瓶）是量词，后面接属格 <span class="ru">воды́</span>。选项 2 是宾格，容易误选，因为“买”的宾语好像是水——但<b>真正的宾语是“一瓶”</b>，水只是被量的内容。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">(5)</span>Э́то кот мо́его́ ____</div>
+  <ol class="opts"><li>брат</li><li>бра́та</li><li>бра́ту</li></ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：2) бра́та</span><br>
+    <span class="why">解析：所属关系“哥哥的猫”，拥有者用属格。<span class="ru">мо́его́</span> 已经变属格，后面的名词必须跟着一致 → <span class="ru">бра́та</span>。选项 3 是第三格（“给哥哥”），选项 1 是第一格，都不符合“谁的猫”。</span>
+  </div></details>
+</div>
+
+<!-- ============ 7 阅读 ============ -->
+<h2>7. 练习三 · 阅读理解（5 题）</h2>
+<p class="sec-ex">读短文，回答问题。文中出现的大量属格结构，是理解细节的关键。</p>
+
+<div class="card">
+  <div class="ru">Э́то расска́з о мое́й подру́ге И́ре. И́ра живёт в Москве́, в до́ме у метро́. У неё нет маши́ны, поэ́тому она́ е́здит на рабо́ту на метро́. Рабо́тает она́ в библиоте́ке недалеко́ от це́нтра. И́ра о́чень лю́бит кни́ги. До́ма у неё мно́го книг: кни́ги ру́сских писа́телей, кни́ги о живо́писи и три словаря́. Ка́ждый ве́чер она́ пьёт чай без са́хара и чита́ет. Вчера́ она́ верну́лась с рабо́ты по́здно, потому́ что бы́ло мно́го рабо́ты. Сейча́с у неё нет вре́мени для теа́тра, но в суббо́ту она́ идёт в теа́тр с подру́гой.</div>
+  <div class="cn-tip">参考译文：这是关于我朋友伊拉的故事。伊拉住在莫斯科，在地铁站旁边的楼里。她没有车，所以坐地铁上班。她在离市中心不远的一家图书馆工作。伊拉很喜欢书。她家里有很多书：俄国作家的书、关于绘画的书，还有三本词典。每天晚上她喝不加糖的茶、看书。昨天她下班回来得很晚，因为工作很多。现在她没有时间去看戏，不过周六她要和朋友一起去剧院。</div>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">1</span>Где живёт И́ра?　<span class="cn-tip" style="display:inline;margin:0">（伊拉住在哪儿？）</span></div>
+  <ol class="opts">
+    <li>В до́ме у метро́.</li>
+    <li>Недалеко́ от це́нтра.</li>
+    <li>В библиоте́ке.</li>
+  </ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：1</span><br>
+    <span class="why">解析：原文 <span class="ru">живёт в Москве́, в до́ме у метро́</span>，住址是“地铁站旁的楼”。选项 2 是<b>工作地点</b>的修饰（<span class="ru">библиоте́ка недалеко́ от це́нтра</span>），这是典型的“信息错位”干扰项——两个 <span class="ru">у</span> / <span class="ru">от</span> 结构都在文中，但修饰的对象不同。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">2</span>Почему́ И́ра е́здит на рабо́ту на метро́?　<span class="cn-tip" style="display:inline;margin:0">（她为什么坐地铁上班？）</span></div>
+  <ol class="opts">
+    <li>Она́ лю́бит метро́.</li>
+    <li>У неё нет маши́ны.</li>
+    <li>Метро́ нахо́дится до́ма.</li>
+  </ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：2</span><br>
+    <span class="why">解析：原文 <span class="ru">У неё нет маши́ны, поэ́тому…</span>——<span class="ru">нет + 属格</span> 直接给出原因。选项 1 文中没有依据；选项 3 把 <span class="ru">у метро́</span>（在地铁旁）曲解成“地铁在家里”，属于故意设的错读。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">3</span>Ско́лько словаре́й у И́ры?　<span class="cn-tip" style="display:inline;margin:0">（伊拉有几本词典？）</span></div>
+  <ol class="opts">
+    <li>Два.</li>
+    <li>Три.</li>
+    <li>Мно́го.</li>
+  </ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：2（три）</span><br>
+    <span class="why">解析：原文 <span class="ru">три словаря́</span>。注意这里的语法：<b>3 后面接单数属格</b>，<span class="ru">слова́рь → словаря́</span>，不是复数 <span class="ru">словаре́й</span>。选项 3 的 <span class="ru">мно́го</span> 修饰的是“书”的总量，不是词典数量——考的是“<span class="ru">мно́го книг: …</span>”后面那串是列举，别把它读成“很多词典”。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">4</span>Что она́ пьёт ка́ждый ве́чер?　<span class="cn-tip" style="display:inline;margin:0">（她每天晚上喝什么？）</span></div>
+  <ol class="opts">
+    <li>Чай с са́харом.</li>
+    <li>Чай без са́хара.</li>
+    <li>Ко́фе с молоко́м.</li>
+  </ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：2</span><br>
+    <span class="why">解析：原文 <span class="ru">пьёт чай без са́хара</span>。<span class="ru">без + 属格</span> 表“不带、没有”。选项 1 正好相反（<span class="ru">с</span> 在这里接工具格，是“加糖”），是最近距离的反义干扰项；选项 3 文中完全没提。</span>
+  </div></details>
+</div>
+
+<div class="ex">
+  <div class="stem"><span class="num">5</span>Почему́ она́ верну́лась домо́й по́здно?　<span class="cn-tip" style="display:inline;margin:0">（她为什么很晚才回家？）</span></div>
+  <ol class="opts">
+    <li>Она́ была́ в теа́тре.</li>
+    <li>У неё нет вре́мени.</li>
+    <li>Бы́ло мно́го рабо́ты.</li>
+  </ol>
+  <details class="ans"><summary></summary><div class="body">
+    <span class="key">答案：3</span><br>
+    <span class="why">解析：原文 <span class="ru">верну́лась с рабо́ты по́здно, потому́ что бы́ло мно́го рабо́ты</span>。原因句里 <span class="ru">мно́го + 属格（рабо́ты）</span>。选项 1 是<b>周六的计划</b>，不是昨天晚归的原因——时态和事件都不同，这是最容易踩的“时间错位”干扰项；选项 2 说的是“现在没时间看戏”，与晚归无关。</span>
+  </div></details>
+</div>
+
+<p style="margin-top:18px"><button class="btn" id="showAll">显示 / 隐藏全部答案</button></p>
+
+<!-- ============ 8 ============ -->
+<h2>8. 带走三句话</h2>
+<p><b>1. 属格是“关系格”。</b>中文用“的/没有/多少/从”四个词干的事，俄语一个格全包——所以别逐字找对应词，先判断这句话在表达<b>挂靠、缺失、计数还是离开</b>。</p>
+<p><b>2. 两条轨，不要混。</b>无前置词六大用法（所属 / нет / 数量 / 量词 / 比较级 / 日期）；带前置词按语义组记（来处 из-с-от / 归属 у / 缺失 без / 目的 для / 时间 до-после / 位置 около-у / 原因 из-за-от-с / 替代 вместо-кроме）。</p>
+<p><b>3. 最大的坑不是变格，是“中文的‘的’”。</b>只有“名词 + 名词”才用属格；形容词、物主代词、关系从句一律不用。</p>
+
+<div class="q">🧠 最后留一个问题：中文里“我家”“我们学校”“你那边”这类说法，很多都不带“的”，俄语却照样得用属格或物主代词。那反过来想——<b>如果一句中文里“的”字消失了，你是不是就更容易漏掉属格？</b>下次翻译前，先把隐形的“的/没有/多少/从”一个个显形出来，属格一半的错误会自己消失。</div>
+
+<div class="foot">
+  俄语第二格（属格）教学页 · 单文件 · 可打印<br>
+  依据《汉译俄核心方法》第 3b 节六格系统与 3c 虚词对应表展开编写<br>
+  重音标注 ´ 位于重读元音；例句为入门至初级（A1–A2）难度
+</div>
+
+</div>
+<script>
+(function(){
+  var b=document.getElementById('showAll');
+  if(b){b.addEventListener('click',function(){
+    var all=document.querySelectorAll('details.ans');
+    var anyClosed=false;
+    for(var i=0;i<all.length;i++){ if(!all[i].open){anyClosed=true;break;} }
+    for(var j=0;j<all.length;j++){ all[j].open=anyClosed; }
+  });}
+  window.addEventListener('beforeprint',function(){
+    var all=document.querySelectorAll('details.ans');
+    for(var i=0;i<all.length;i++){all[i].open=true;}
+  });
+})();
+</script>
+</body>
+</html>

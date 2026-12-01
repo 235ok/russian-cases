@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中俄思维差异 · 优质资源导航</title>
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --card:#14141b;
+    --card2:#1a1a24;
+    --line:#2a2a38;
+    --pink:#ff5fa2;
+    --pink-soft:rgba(255,95,162,.12);
+    --txt:#e8e8ef;
+    --dim:#9a9aae;
+    --dim2:#6e6e82;
+    --green:#3fbf8f;
+    --gold:#f2c464;
+    --blue:#7aa2ff;
+    --teal:#4dd0c1;
+    --purple:#b58cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+    line-height:1.75;
+    padding:48px 24px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1020px;margin:0 auto}
+
+  /* ---------- 头部 ---------- */
+  header{margin-bottom:30px}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.18em;
+    color:var(--pink);border:1px solid rgba(255,95,162,.35);
+    background:var(--pink-soft);border-radius:999px;
+    padding:4px 14px;margin-bottom:18px;
+  }
+  h1{font-size:34px;font-weight:700;letter-spacing:-.5px;margin-bottom:14px}
+  h1 em{font-style:normal;color:var(--pink)}
+  .sub{color:var(--dim);font-size:15px;max-width:760px}
+
+  .reality{
+    margin-top:22px;padding:16px 20px;
+    background:var(--card);border:1px solid var(--line);
+    border-left:3px solid var(--pink);border-radius:0 10px 10px 0;
+    font-size:14px;color:var(--dim);
+  }
+  .reality b{color:var(--txt)}
+  .reality .ru{color:var(--pink);font-weight:600}
+
+  /* ---------- 工具栏 ---------- */
+  .toolbar{
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    margin:30px 0 14px;
+  }
+  #q{
+    flex:1;min-width:240px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--txt);border-radius:10px;
+    padding:11px 16px;font-size:14px;outline:none;
+    transition:border-color .2s;
+  }
+  #q:focus{border-color:var(--pink)}
+  #q::placeholder{color:var(--dim2)}
+  .count{font-size:13px;color:var(--dim2);white-space:nowrap}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+  .chips .clabel{font-size:12px;color:var(--dim2);margin-right:2px}
+  .chip{
+    font-size:12.5px;padding:5px 14px;border-radius:999px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);color:var(--dim);
+    transition:all .18s;font-family:inherit;
+  }
+  .chip:hover{border-color:rgba(255,95,162,.5);color:var(--txt)}
+  .chip.on{
+    background:var(--pink-soft);border-color:rgba(255,95,162,.55);
+    color:var(--pink);font-weight:600;
+  }
+
+  /* ---------- 分类 ---------- */
+  section{margin-bottom:38px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:12px;
+    margin-bottom:6px;padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .sec-num{
+    font-size:13px;color:var(--pink);font-weight:700;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .sec-title{font-size:19px;font-weight:700}
+  .sec-why{font-size:13px;color:var(--dim2);margin-left:auto;text-align:right}
+  .sec-desc{font-size:14px;color:var(--dim);margin:10px 0 16px}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:20px 22px;margin-bottom:14px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:rgba(255,95,162,.45);transform:translateY(-1px)}
+  .card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .name{font-size:17px;font-weight:700}
+  .tag{
+    font-size:11px;padding:2px 9px;border-radius:999px;
+    border:1px solid var(--line);color:var(--dim);white-space:nowrap;
+  }
+  .tag.star{color:var(--gold);border-color:rgba(242,196,100,.4);background:rgba(242,196,100,.08)}
+  .tag.pink{color:var(--pink);border-color:rgba(255,95,162,.4);background:var(--pink-soft)}
+  .tag.green{color:var(--green);border-color:rgba(63,191,143,.35);background:rgba(63,191,143,.08)}
+  .tag.blue{color:var(--blue);border-color:rgba(122,162,255,.35);background:rgba(122,162,255,.08)}
+  .tag.teal{color:var(--teal);border-color:rgba(77,208,193,.3);background:rgba(77,208,193,.07)}
+  .tag.purple{color:var(--purple);border-color:rgba(181,140,255,.35);background:rgba(181,140,255,.08)}
+  .meta{font-size:12.5px;color:var(--dim2);margin-bottom:10px}
+  .meta b{color:var(--dim);font-weight:600}
+  .card p.desc{font-size:14px;color:var(--dim);margin-bottom:14px}
+  .card p.desc b{color:var(--txt);font-weight:600}
+  .insight{
+    background:rgba(255,95,162,.055);
+    border-left:3px solid var(--pink);
+    border-radius:0 8px 8px 0;
+    padding:12px 16px;margin-bottom:14px;
+    font-size:13.5px;color:#d6d6e2;
+  }
+  .insight .il{color:var(--pink);font-weight:700;font-size:12px;letter-spacing:.08em;display:block;margin-bottom:3px}
+  .insight .ru{color:var(--teal)}
+
+  .links{display:flex;flex-direction:column;gap:8px}
+  .link-row{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card2);border:1px solid var(--line);
+    border-radius:8px;padding:9px 12px;
+  }
+  .link-row .lt{font-size:13px;color:var(--txt);flex:1;min-width:0}
+  .link-row .lt small{color:var(--dim2);display:block;font-size:11.5px;margin-top:1px}
+  .btn{
+    font-size:12px;text-decoration:none;white-space:nowrap;
+    padding:5px 13px;border-radius:6px;
+    border:1px solid rgba(255,95,162,.45);
+    color:var(--pink);background:var(--pink-soft);
+    transition:background .2s;cursor:pointer;font-family:inherit;
+  }
+  .btn:hover{background:rgba(255,95,162,.25)}
+  .btn.ghost{border-color:var(--line);color:var(--dim);background:transparent}
+  .btn.ghost:hover{border-color:var(--pink);color:var(--pink)}
+
+  .empty{
+    display:none;text-align:center;color:var(--dim2);
+    font-size:14px;padding:40px 0;
+  }
+
+  /* ---------- 推荐路径 ---------- */
+  .combo{
+    background:linear-gradient(135deg,rgba(255,95,162,.07),transparent 60%);
+    border:1px solid rgba(255,95,162,.3);
+    border-radius:14px;padding:26px 28px;margin-top:44px;
+  }
+  .combo h2{font-size:20px;margin-bottom:16px}
+  .combo h2 em{font-style:normal;color:var(--pink)}
+  .combo ol{list-style:none;counter-reset:c}
+  .combo li{
+    counter-increment:c;position:relative;padding-left:38px;
+    margin-bottom:14px;font-size:14px;color:var(--dim);
+  }
+  .combo li::before{
+    content:counter(c);position:absolute;left:0;top:2px;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--pink-soft);border:1px solid rgba(255,95,162,.4);
+    color:var(--pink);font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .combo li b{color:var(--txt)}
+
+  .tips{
+    margin-top:22px;padding:16px 20px;
+    background:var(--card);border:1px dashed var(--line);border-radius:10px;
+    font-size:13.5px;color:var(--dim);
+  }
+  .tips b{color:var(--pink)}
+  .tips + .tips{margin-top:12px}
+
+  footer{
+    margin-top:46px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--dim2);text-align:center;
+  }
+  .hidden{display:none!important}
+  @media(max-width:640px){
+    body{padding:32px 16px 60px}
+    h1{font-size:26px}
+    .sec-why{display:none}
+    .link-row{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">RUSSICANA · RESOURCE MAP</span>
+    <h1>中俄思维差异 · 优质资源导航<br><em>从段子到数据的四个阶梯</em></h1>
+    <p class="sub">配合《汉译俄核心方法》使用。共 17 项资源、5 大分类、26 条直链 —— 全部要求「结构完整、逻辑清晰、有深度」，零散片段已过滤。</p>
+
+    <div class="reality">
+      <b>先说全部资源里最硬的一条结论：</b>哈尔滨师范大学赵秋野教授团队用十余年自由联想实验证明 —— 中国大学生以<b style="color:var(--pink)">聚合关系</b>联想为主（看到"大"想反义词"小"），俄罗斯学生以<b style="color:var(--pink)">组合关系</b>联想为主（看到"大"想"大房子"）。<b>中国人认为事物"越多越好"，俄罗斯人认为"大的才好"。</b>这不是玄学，是 SPSS 统计出来的 —— 它也是词序差异的实验级证据。
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="q" type="text" placeholder="搜索：联想实验 / 朋友 / 苦难 / 微笑 / MOOC / 耻感 …（按 / 快速聚焦）">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="chips" id="tierChips">
+    <span class="clabel">分类</span>
+    <button class="chip on" data-tier="all">全部</button>
+    <button class="chip" data-tier="academic">学术硬核</button>
+    <button class="chip" data-tier="books">中文专著</button>
+    <button class="chip" data-tier="course">公开课</button>
+    <button class="chip" data-tier="video">B 站弹药</button>
+    <button class="chip" data-tier="tool">工具书</button>
+  </div>
+  <div class="chips" id="stageChips">
+    <span class="clabel">阶段</span>
+    <button class="chip on" data-stage="all">全部阶段</button>
+    <button class="chip" data-stage="A2+">A2+</button>
+    <button class="chip" data-stage="B1+">B1+</button>
+    <button class="chip" data-stage="B2+">B2+</button>
+    <button class="chip" data-stage="C1+">C1+</button>
+  </div>
+
+  <div class="empty" id="empty">没有匹配的资源 —— 换个关键词，或点「全部」重置筛选。</div>
+
+  <!-- ============ 1 · 学术硬核 ============ -->
+  <section data-tier="academic">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">学术硬核</span>
+      <span class="sec-why">有体系、有实验数据的思维差异研究</span>
+    </div>
+    <p class="sec-desc">这一梯队的共同点：结论可验证、可引用。读完之后你再听任何「俄罗斯人真直接」的段子，都能一笑置之。</p>
+
+    <div class="card" data-tier="academic" data-stage="B2+" data-kw="赵秋野 联想实验 语言意识 聚合 组合 哈尔滨师范大学 社科基金">
+      <div class="card-top">
+        <span class="name">赵秋野「语言意识 / 联想实验」系列</span>
+        <span class="tag star">⭐ 最对口</span>
+        <span class="tag pink">实证数据</span>
+        <span class="tag">B2+ / 专业向</span>
+      </div>
+      <p class="meta"><b>赵秋野</b> · 哈尔滨师范大学斯拉夫语学院教授、博导，国家社科基金 12BYY143 主持人 ｜ <b>平台</b>：学术期刊 + 微信公众号</p>
+      <p class="desc">用俄罗斯心理语言学的<b>自由联想实验法</b>，对中俄两国大学生做了历时十余年的对比实验：给受试者看刺激词（большой、белый、свой、мир），15 秒内写下第一反应，再统计联想场结构差异。</p>
+      <div class="insight">
+        <span class="il">核心观点 · 全部资源里最值钱的一条</span>
+        词汇联想实验中，<b>中国大学生以「聚合关系」联想反应为主，俄罗斯学生以「组合关系」联想反应为主</b>。翻译成人话：看到"大"，中国人立刻想到反义词"小"（同一个范畴里挑），俄罗斯人想到的是"大房子""大房间"（往外搭搭配）。中国人认为事物"越多越好"（多多益善、得道多助），俄罗斯人认为"大的才好"—— 这直接解释了你教学页里「词序调整」的根子。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">中俄大学生「自己的 / 他人的」语言意识联想场折射出的语言哲学观<small>《外国语文》2015 · 赵秋野、黄天德</small></span>
+          <a class="btn" href="https://search.napstic.cn/literature/periodical/010scwyxyxb201505012" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">从语言意识核心词 мир 看俄罗斯人的世界图景<small>《外国语言文学》2024(3) · 赵秋野、张译文</small></span>
+          <a class="btn" href="http://mp.weixin.qq.com/s/__biz=Mzg3MjU4NTIyNA==&mid=2247486157&idx=1&sn=4beedadabe0af8c62aaa530c6166a163" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">中国俄语专业学生语言意识研究——基于俄语形容词自由联想实验<small>微信公众号全文转载</small></span>
+          <a class="btn" href="http://mp.weixin.qq.com/s/__biz=MzA5MzE1MDE4NA==&mid=205915359&idx=4&sn=bab9bbe0a3bb17fc546a651a9858a41d" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">《从 свой-чужой 的语言意识内容和结构看俄罗斯人的语言哲学观》<small>《外语学刊》2013 · 纸刊文献，检索标题即可获取</small></span>
+          <a class="btn ghost" href="https://search.napstic.cn/literature?q=%E4%BB%8E%20%D1%81%D0%B2%D0%BE%D0%B9-%D1%87%D1%83%D0%B6%D0%BE%D0%B9%20%E7%9A%84%E8%AF%AD%E8%A8%80%E6%84%8F%E8%AF%86" target="_blank" rel="noopener">检索</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="academic" data-stage="B1+" data-kw="马斯洛夫 莫斯科大学 亚非学院 远东研究所 知华 访谈 中文字幕 苦难 终极意义">
+      <div class="card-top">
+        <span class="name">阿列克谢·马斯洛夫（Алексей Маслов）</span>
+        <span class="tag star">⭐ 有中文字幕</span>
+        <span class="tag pink">俄罗斯人自述</span>
+        <span class="tag">B1+（1.5 倍速刚好）</span>
+      </div>
+      <p class="meta"><b>Алексей Маслов</b> · 莫斯科国立大学亚非学院院长、俄科院远东研究所前代理所长，「俄罗斯最知华的学术头牌」 ｜ <b>平台</b>：B 站（搬运 + 中文字幕）、腾讯新闻</p>
+      <p class="desc">访谈与专题对谈，专讲中俄思维差异。B1 就能看懂 —— 有中文字幕，且他讲的就是「俄罗斯人自己怎么看自己」。</p>
+      <div class="insight">
+        <span class="il">核心观点 · 俄罗斯人的自我诊断</span>
+        俄罗斯文化有<b>「通过苦难完成自我证明」的传统</b>，痛苦本身被赋予精神价值；中国人不追求痛苦，追求的是生活秩序、方便、舒适（午休不是懒，是符合身体节奏）。俄罗斯人有强烈「寻找终极意义」倾向，中国文化（儒道）强调人与环境的平衡、现实稳定。中俄都在说「平等伙伴」，但<b>俄罗斯人在意「平等」的形式，中国人更务实</b>。中国人的「朋友」不等于无条件让步 —— <b>友谊中的竞争从来不会消失</b>。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">中国和俄罗斯——关于两国未来和现在的对话<small>B 站 · 中文字幕</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV1Bb421h7YP" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">俄罗斯专家看中国<small>B 站 · 中文字幕</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV1Cm421s7tx" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">为什么中国的发展与西方不同<small>B 站 · 中文字幕</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV14f421U75P" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">中国是如何成为超级大国的<small>B 站 · 中文字幕</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV1xx4y1B7Nt" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">俄知识分子对华刻板印象合集<small>B 站 · 中文字幕</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV1bT42197tV" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">访谈文字稿：「崇尚痛苦」那一篇<small>腾讯新闻 · 无视频，纯文字，适合精读</small></span>
+          <a class="btn" href="https://view.inews.qq.com/wxn/20260811A0C2YL00" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="academic" data-stage="C1+" data-kw="Wierzbicka 自然语义元语言 NSM 关键词 friend друг приятель знакомый товарищ">
+      <div class="card-top">
+        <span class="name">Anna Wierzbicka《Understanding Cultures Through Their Key Words》</span>
+        <span class="tag pink">理论巅峰</span>
+        <span class="tag">C1+ / 学术向</span>
+      </div>
+      <p class="meta"><b>Anna Wierzbicka</b> · 澳大利亚国立大学语言学教授 ｜ <b>平台</b>：Oxford University Press, 1997（英文，Google Books 可预览）</p>
+      <p class="desc">用<b>自然语义元语言（NSM）</b>解剖文化：每门语言都有一批「关键词」承载文化核心价值，而且可以用可验证的、非臆测的方式分析 —— 文化研究从此有了实证工具。</p>
+      <div class="insight">
+        <span class="il">核心观点 · 对俄汉对比最精彩的一条</span>
+        俄语里有<b>六个词</b>对应英语 friend（<span class="ru">друг、приятель、знакомый、товарищ、подруга、коллега</span>），没有一个像美式 friend 那样轻飘飘的用法。所以中国人说「我们是朋友」，俄罗斯人听到的是「过命的交情」—— 这就是大量中俄合作误判的源头。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">Understanding Cultures Through Their Key Words<small>Oxford University Press · Google Books 预览</small></span>
+          <a class="btn" href="https://books.google.com/books?id=6YJjY9qBv9kC" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="academic" data-stage="C1+" data-kw="Караулов 卡拉乌洛夫 语言个性 三层模型 世界图景 概念层 动机层">
+      <div class="card-top">
+        <span class="name">卡拉乌洛夫《Русский язык и языковая личность》</span>
+        <span class="tag pink">奠基之作</span>
+        <span class="tag">C1+</span>
+      </div>
+      <p class="meta"><b>Ю.Н. Караулов</b> · 莫斯科，1987 ｜ <b>平台</b>：俄文原著（网络可读）</p>
+      <p class="desc">提出「语言个性」三层模型：<b>词汇层 → 概念层（тезаурус，世界图景）→ 动机层（прагматикон）</b>。他认为只有走完三层，才真正「成为」一个俄语使用者。这也是赵秋野整个学派的理论源头。</p>
+      <div class="insight">
+        <span class="il">核心观点 · 语言不是工具，是人的影子</span>
+        你的词汇层只是冰山尖，概念层和动机层才决定你怎么看世界。学俄语如果只堆词汇层，等于攒了一堆钥匙却从没打开过门 —— 这也解释了为什么「词都认识，话说不像」。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">Русский язык и языковая личность（1987）<small>俄文原著 · welib 可读</small></span>
+          <a class="btn" href="https://nl.welib.org/md5/269934f9387a980964cfdf9ea6867563" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · 中文专著 ============ -->
+  <section data-tier="books">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">中文专著</span>
+      <span class="sec-why">系统、可读性好，适合建立整体框架</span>
+    </div>
+    <p class="sec-desc">国内学者写的系统比较著作。无直链，每张卡片附豆瓣检索入口（书名 + 作者即可定位）。</p>
+
+    <div class="card" data-tier="books" data-stage="B2+" data-kw="朱达秋 中俄文化比较 中庸 耻感 罪感 川外">
+      <div class="card-top">
+        <span class="name">《中俄文化比较》</span>
+        <span class="tag blue">系统比较</span>
+        <span class="tag">B2+</span>
+      </div>
+      <p class="meta"><b>朱达秋</b> · 四川外国语大学 ｜ <b>平台</b>：纸质书 / 豆瓣</p>
+      <p class="desc">八维度系统比较两大文明，是国内俄语界「中俄文化比较」方向的代表教材之一，结构最完整。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        <b>中国＝中庸哲学 + 耻感文化，俄罗斯＝宗教精神 + 罪感文化。</b>一个靠「别人怎么看」调节行为，一个靠「上帝怎么看」—— 这条轴能解释一大半中俄交际摩擦。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">去豆瓣搜索《中俄文化比较》<small>朱达秋 · 四川外国语大学</small></span>
+          <a class="btn ghost" href="https://search.douban.com/book/subject_search?search_text=%E4%B8%AD%E4%BF%84%E6%96%87%E5%8C%96%E6%AF%94%E8%BE%83" target="_blank" rel="noopener">去豆瓣</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="books" data-stage="C1+" data-kw="中俄文化对话 论文集 北外 孟霞 句子生成机制 思维 民族差异">
+      <div class="card-top">
+        <span class="name">《中俄文化对话》论文集</span>
+        <span class="tag blue">论文集</span>
+        <span class="tag">C1+</span>
+      </div>
+      <p class="meta"><b>北京外国语大学跨文化对话研讨会</b> · 2008 ｜ <b>平台</b>：纸质书 / 豆瓣</p>
+      <p class="desc">北外研讨会论文结集，篇篇直击中俄语言文化对接的具体问题。</p>
+      <div class="insight">
+        <span class="il">最该读的一篇</span>
+        孟霞《句子的生成机制与思维的民族差异》—— 直接讲「句子怎么生成」背后的思维差异，<b>和汉译俄的词序问题正面对上</b>。另有赵秋野《从语言意识看民族的文化心理》讲联想实验法。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">去豆瓣搜索《中俄文化对话》<small>北外研讨会论文集</small></span>
+          <a class="btn ghost" href="https://search.douban.com/book/subject_search?search_text=%E4%B8%AD%E4%BF%84%E6%96%87%E5%8C%96%E5%AF%B9%E8%AF%9D" target="_blank" rel="noopener">去豆瓣</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="books" data-stage="B2+" data-kw="刘亚丁 透视双头鹰 文艺 历史道路 俄罗斯民族心理 四川大学">
+      <div class="card-top">
+        <span class="name">《透视双头鹰：从文艺看俄罗斯的历史道路》</span>
+        <span class="tag blue">文学切入</span>
+        <span class="tag">B2+</span>
+      </div>
+      <p class="meta"><b>刘亚丁</b> · 四川大学，2024 ｜ <b>平台</b>：纸质书 / 豆瓣（同名通识课将上线中国大学 MOOC）</p>
+      <p class="desc">从文学艺术读俄罗斯民族心理，专章讲「俄罗斯人的思维特点」。不啃理论，用托尔斯泰、陀思妥耶夫斯基、列宾讲思维。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        俄罗斯的「双头鹰」心态（同时看东西方）不是政治姿态，而是<b>思维基因</b> —— 理解这一点，才能理解俄语句子里那种「两头都想要」的纠结，以及俄罗斯人对西方的又爱又恨。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">去豆瓣搜索《透视双头鹰》<small>刘亚丁 · 四川大学</small></span>
+          <a class="btn ghost" href="https://search.douban.com/book/subject_search?search_text=%E9%80%8F%E8%A7%86%E5%8F%8C%E5%A4%B4%E9%B9%B0" target="_blank" rel="noopener">去豆瓣</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="books" data-stage="B1+" data-kw="大国文化心态 俄罗斯卷 民族性格 打交道 实操">
+      <div class="card-top">
+        <span class="name">《大国文化心态 · 俄罗斯卷》</span>
+        <span class="tag blue">入门友好</span>
+        <span class="tag">B1+</span>
+      </div>
+      <p class="meta"><b>多人合著</b> ｜ <b>平台</b>：纸质书 / 豆瓣</p>
+      <p class="desc">专设一章「中俄民族精神及其民族性格之比较」，另有《怎样与俄罗斯人打交道》实操章。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        少有的把「比较」和「实操」放进同一本书：<b>先告诉你俄罗斯人怎么想，再告诉你该怎么打交道</b>。B1 阶段唯一不会有挫败感的一本。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">去豆瓣搜索《大国文化心态 · 俄罗斯卷》<small>多人合著</small></span>
+          <a class="btn ghost" href="https://search.douban.com/book/subject_search?search_text=%E5%A4%A7%E5%9B%BD%E6%96%87%E5%8C%96%E5%BF%83%E6%80%81%20%E4%BF%84%E7%BD%97%E6%96%AF" target="_blank" rel="noopener">去豆瓣</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="books" data-stage="C1+" data-kw="别尔嘉耶夫 俄罗斯思想 俄罗斯的命运 哲学 丘特切夫 理性">
+      <div class="card-top">
+        <span class="name">别尔嘉耶夫《俄罗斯思想》《俄罗斯的命运》</span>
+        <span class="tag blue">哲学钥匙</span>
+        <span class="tag">C1+</span>
+      </div>
+      <p class="meta"><b>Н.А. Бердяев</b> · 1995 年即有中译本 ｜ <b>平台</b>：纸质书 / 豆瓣</p>
+      <p class="desc">理解俄罗斯民族性的哲学经典。俄罗斯白银时代思想集大成，几乎所有后来者的「俄罗斯性」讨论都绕不开他。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        「用理性不能了解俄罗斯，用一般的尺度无法衡量她」（丘特切夫）—— <b>别尔嘉耶夫整本书都在解释这句话为什么是对的</b>。读他，你会对俄语里那些「不合逻辑却理所当然」的表达脱敏。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">去豆瓣搜索《俄罗斯思想》<small>别尔嘉耶夫</small></span>
+          <a class="btn ghost" href="https://search.douban.com/book/subject_search?search_text=%E4%BF%84%E7%BD%97%E6%96%AF%E6%80%9D%E6%83%B3%20%E5%88%AB%E5%B0%94%E5%98%89%E8%80%B6%E5%A4%AB" target="_blank" rel="noopener">去豆瓣</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">去豆瓣搜索《俄罗斯的命运》<small>别尔嘉耶夫</small></span>
+          <a class="btn ghost" href="https://search.douban.com/book/subject_search?search_text=%E4%BF%84%E7%BD%97%E6%96%AF%E7%9A%84%E5%91%BD%E8%BF%90%20%E5%88%AB%E5%B0%94%E5%98%89%E8%80%B6%E5%A4%AB" target="_blank" rel="noopener">去豆瓣</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · 公开课 ============ -->
+  <section data-tier="course">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">公开课</span>
+      <span class="sec-why">结构化、能跟完、有证书压力最好</span>
+    </div>
+    <p class="sec-desc">按周推进的视频课，适合不喜欢零散阅读的人。全部免费或可免费观看。</p>
+
+    <div class="card" data-tier="course" data-stage="B1+" data-kw="北师大 俄罗斯概况 MOOC 刘溪 张晓东 马亮 民族性格 极端性 战斗民族 艺术国度">
+      <div class="card-top">
+        <span class="name">北京师范大学《俄罗斯概况》MOOC</span>
+        <span class="tag star">⭐ 最推荐</span>
+        <span class="tag green">结构化</span>
+        <span class="tag">B1+（无俄语基础要求）</span>
+      </div>
+      <p class="meta"><b>刘溪、张晓东、马亮</b> · 北京师范大学 ｜ <b>平台</b>：中国大学 MOOC（icourse163）</p>
+      <p class="desc"><b>第一章直接就叫「俄罗斯的民族性格——极端性 / 非理性」「徘徊于东西方之间的历史进程」「战斗民族」「艺术国度」</b> —— 这就是成体系的思维差异课，不是段子集。</p>
+      <div class="insight">
+        <span class="il">为什么排第一</span>
+        它把「俄罗斯人为什么这样」拆成可讲授的模块（历史、宗教、地理、文学四股力拧成民族性格），<b>先给你地图，再让你看细节</b>。其他资源都是先细节。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">俄罗斯概况 · 北京师范大学<small>icourse163.org/learn/BNU-1471986168</small></span>
+          <a class="btn" href="https://www.icourse163.org/learn/BNU-1471986168" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="course" data-stage="B1+" data-kw="厦大 厦门大学 俄罗斯文化之旅 徐琪 17周 红场 文化休克 礼仪 饮食">
+      <div class="card-top">
+        <span class="name">厦门大学《俄罗斯文化之旅》</span>
+        <span class="tag green">结构化</span>
+        <span class="tag">B1+</span>
+      </div>
+      <p class="meta"><b>徐琪</b> · 厦门大学 ｜ <b>平台</b>：智慧树 / 高教社课程平台</p>
+      <p class="desc">17 周课程，从红场出发一站一站讲政体、历史、文学、礼仪、饮食。明确对标「<b>避免跨文化交际中的文化碰撞与文化休克</b>」—— 教学目标就是冲着差异来的。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        用「旅行动线」组织文化知识点，天然适合建立空间记忆。<b>礼仪和饮食那几周对口语交际最实用</b> —— 餐桌俄语和见面礼节的讲究全在里面。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">俄罗斯文化之旅 · 厦门大学<small>higher.smistedu.cn/course/63eeb0d7af1f1b5d3ecfb311</small></span>
+          <a class="btn" href="https://higher.smistedu.cn/course/63eeb0d7af1f1b5d3ecfb311" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="course" data-stage="B1+" data-kw="北师大 俄国通史三十讲 张建华 历史 丘特切夫 B站 字幕">
+      <div class="card-top">
+        <span class="name">北京师范大学《俄国通史三十讲》</span>
+        <span class="tag green">历史纵深</span>
+        <span class="tag">B1+</span>
+      </div>
+      <p class="meta"><b>张建华</b> · 北京师范大学 ｜ <b>平台</b>：B 站专栏（字幕版）</p>
+      <p class="desc">张建华主讲的通史系列。导论即引丘特切夫那句名言，用三十讲的体量补齐「俄罗斯人不信任西方」的心理来路 —— 思维差异的历史账。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        思维差异不是民族天性，是<b>历史层累的产物</b>。听完三十讲你会明白：俄式「自我保护式的怀疑」从哪来 —— 这比记住一百条文化标签都扎实。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">俄国通史三十讲 · B 站专栏<small>www.bilibili.com/read/cv16218960</small></span>
+          <a class="btn" href="https://www.bilibili.com/read/cv16218960/" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="course" data-stage="B2+" data-kw="网课清单 杨仕章 文化翻译说 钱琴 汉俄翻译教程 孙秋花 李静 跨文化交际 索引">
+      <div class="card-top">
+        <span class="name">翻译 / 文化向网课全索引（一篇就够）</span>
+        <span class="tag green">超全索引</span>
+        <span class="tag">B2+</span>
+      </div>
+      <p class="meta"><b>俄语圈公众号整理</b> ｜ <b>平台</b>：微信公众号</p>
+      <p class="desc">一篇文章索引全网俄语文化 / 翻译类慕课：上外杨仕章《文化翻译说 · 学理篇 / 具象篇》、上外钱琴《理解当代中国：汉俄翻译教程》、黑大孙秋花《理解当代中国：高级汉俄翻译教程》、南大杨正 / 川大马文颖《俄罗斯社会与文化》、山外李静《俄语跨文化交际》等。</p>
+      <div class="insight">
+        <span class="il">最贴你教学页的一门</span>
+        杨仕章《文化翻译说》—— <b>专门讲文化词怎么翻</b>，和《汉译俄核心方法》的「语法结构对应」正好互补：一个管文化词，一个管句法骨架。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">俄语翻译 / 文化类慕课索引<small>微信公众号文章</small></span>
+          <a class="btn" href="http://mp.weixin.qq.com/s/__biz=MzkzMTY5MzMxMQ==&mid=2247491691&idx=1&sn=6aa0c4dbf4f899cc1453783caf34db1c" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · B 站弹药 ============ -->
+  <section data-tier="video">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">B 站弹药</span>
+      <span class="sec-why">不成体系，但当「验证器」用</span>
+    </div>
+    <p class="sec-desc">这一梯队的用法：先读书上课建立框架，再用这些视频验证你读到的结论 —— 而不是从视频里学结论。</p>
+
+    <div class="card" data-tier="video" data-stage="B1+" data-kw="读懂俄罗斯 俄罗斯灵魂 关键词 双语字幕 系列">
+      <div class="card-top">
+        <span class="name">「读懂俄罗斯 · 文化系列」</span>
+        <span class="tag teal">成系列</span>
+        <span class="tag">B1+</span>
+      </div>
+      <p class="meta"><b>UP 主：读懂俄罗斯</b> ｜ <b>平台</b>：B 站 合集</p>
+      <p class="desc">《什么是「俄罗斯灵魂」？5 个关键词读懂俄罗斯人》中俄双语字幕，且是成系列的合集 —— 在 B 站零散内容里少见地「有结构」。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        用<b>关键词法</b>讲文化（正好是 Wierzbicka 那本书的通俗视频版）。看完再回去读原著，会发现「哦，原来她说的是这个」。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">文化系列合集 ·《什么是「俄罗斯灵魂」？5 个关键词读懂俄罗斯人》<small>space.bilibili.com/1662428908</small></span>
+          <a class="btn" href="https://space.bilibili.com/1662428908/channel/collectiondetail" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="video" data-stage="B1+" data-kw="bhnn 俄罗斯人为什么从来不微笑 微笑 文化逻辑 37万粉">
+      <div class="card-top">
+        <span class="name">bhnn-</span>
+        <span class="tag teal">挖文化逻辑</span>
+        <span class="tag">B1+</span>
+      </div>
+      <p class="meta"><b>UP 主：bhnn-</b> · 37 万粉 ｜ <b>平台</b>：B 站</p>
+      <p class="desc">《俄罗斯人为什么从来不微笑?》系列，专挖俄式文化逻辑 —— 为什么不当众微笑、为什么商店售货员不笑、为什么夸人有时等于骂人。</p>
+      <div class="insight">
+        <span class="il">独特视角 · 一条能改掉交际误判的结论</span>
+        俄罗斯人的微笑是<b>熟人专属信号</b>：对陌生人微笑等于轻浮。所以俄语对话里「对方没笑」不代表冷漠 —— 这一条能直接改掉你对人物语气和表情的误判。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">B 站搜索「bhnn」<small>UP 主投稿页 ·《俄罗斯人为什么从来不微笑?》系列</small></span>
+          <a class="btn ghost" href="https://search.bilibili.com/all?keyword=bhnn" target="_blank" rel="noopener">去搜索</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" data-tier="video" data-stage="A2+" data-kw="俄罗斯弗拉德 非正式会谈 圣彼得堡 Q&A 俄语吐槽 中文好">
+      <div class="card-top">
+        <span class="name">俄罗斯弗拉德（Влад）</span>
+        <span class="tag teal">俄罗斯人</span>
+        <span class="tag">A2+</span>
+      </div>
+      <p class="meta"><b>Влад</b> · 圣彼得堡人，《非正式会谈》俄罗斯代表 ｜ <b>平台</b>：B 站</p>
+      <p class="desc">《全俄语 Q&A》《俄语吐槽》系列，讲中俄文化差异特别地道。中文极好，几乎没有理解门槛 —— A2 就能看。</p>
+      <div class="insight">
+        <span class="il">独特视角</span>
+        他不是学者，是<b>在中俄两国长期生活的「双文化翻译器」</b> —— 同一个现象，他能同时告诉你俄罗斯人怎么感受、中国人怎么感受。这种视角学者给不了。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">相关主页入口（间接）<small>space.bilibili.com/3493291997792526 · 未拿到其个人直链，也可直接搜「俄罗斯弗拉德」</small></span>
+          <a class="btn ghost" href="https://space.bilibili.com/3493291997792526" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · 工具书 ============ -->
+  <section data-tier="tool">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">工具书</span>
+      <span class="sec-why">研究思维差异的实证数据库</span>
+    </div>
+
+    <div class="card" data-tier="tool" data-stage="B2+" data-kw="俄语联想词典 斯拉夫语联想词典 俄罗斯科学院 自由联想 头脑地图">
+      <div class="card-top">
+        <span class="name">《俄语联想词典》+《斯拉夫语联想词典》</span>
+        <span class="tag purple">实证数据库</span>
+        <span class="tag">B2+</span>
+      </div>
+      <p class="meta"><b>俄罗斯科学院</b> · 1994–1998 陆续出版 ｜ <b>平台</b>：纸质大部头 / 俄文网络版（赵秋野学派的方法论底料）</p>
+      <p class="desc">俄罗斯科学院用十几年联想实验编成的「俄罗斯人头脑地图」—— <b>查任意一个词，能看到几十万俄罗斯人对它的第一反应是什么</b>。</p>
+      <div class="insight">
+        <span class="il">为什么它是「工具」而不是「书」</span>
+        想验证「某个中文词在俄罗斯人脑子里是什么」，直接查词典 —— <b>比问十个俄罗斯人都准，且可重复验证</b>。赵秋野那套聚合 / 组合差异的结论，就是拿它当底料做出来的。
+      </div>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">去豆瓣搜索《俄语联想词典》<small>Русский ассоциативный словарь · 俄罗斯科学院</small></span>
+          <a class="btn ghost" href="https://search.douban.com/book/subject_search?search_text=%E4%BF%84%E8%AF%AD%E8%81%94%E6%83%B3%E8%AF%8D%E5%85%B8" target="_blank" rel="noopener">去豆瓣</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 推荐路径 ============ -->
+  <div class="combo">
+    <h2>怎么用？<em>四步走路径</em></h2>
+    <ol>
+      <li><b>立框架</b> —— 先刷北师大《俄罗斯概况》MOOC 第一章（民族性格那几节）。<b>先有地图，再看细节。</b></li>
+      <li><b>听自述</b> —— 马斯洛夫访谈 + 弗拉德，看俄罗斯人怎么描述自己。<b>学者讲结构，普通人讲体温。</b></li>
+      <li><b>看数据</b> —— 精读赵秋野的聚合 / 组合联想实验那几篇。这是唯一能用数据告诉你「为什么」的资源。</li>
+      <li><b>日常查证</b> —— 用 Wierzbicka 的「关键词法」和《俄语联想词典》做查证：遇到说不清的对不上号，去查，别猜。</li>
+    </ol>
+    <div class="tips">
+      <b>⚠️ 关于 TikTok / 抖音：</b>这两个平台<b>没有</b>你要的「系统讲解中俄思维差异」的内容，全是碎片化的「俄罗斯人在中国」生活记录，缺乏论证结构。真要利用，只关注两类：学者访谈切片（如马斯洛夫）、俄罗斯人在华长期账号 —— <b>用它们验证书里读到的结论，而不是从它们学结论。</b>
+    </div>
+    <div class="tips">
+      <b>💡 操作提示：</b>顶部搜索框支持全文检索（标题 / 作者 / 观点 / 关键词）；「分类」「阶段」两行筛选芯片可叠加使用；键盘按 <b>/</b> 快速聚焦搜索框。
+    </div>
+  </div>
+
+  <footer>
+    中俄思维差异 · 优质资源导航 · 黑粉配色 · 共 17 项资源 / 5 大分类<br>
+    配套资料：《汉译俄核心方法_教学页.html》 ·《俄语学习 UP 主导航.html》
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var tierChips = Array.prototype.slice.call(document.querySelectorAll('#tierChips .chip'));
+  var stageChips = Array.prototype.slice.call(document.querySelectorAll('#stageChips .chip'));
+  var total = cards.length;
+  var curTier = 'all', curStage = 'all', kw = '';
+
+  function update(){
+    var visible = 0;
+    cards.forEach(function(c){
+      var okT = curTier === 'all' || c.getAttribute('data-tier') === curTier;
+      var okS = curStage === 'all' || c.getAttribute('data-stage') === curStage;
+      var text = (c.textContent + ' ' + (c.getAttribute('data-kw') || '')).toLowerCase();
+      var okK = !kw || text.indexOf(kw) > -1;
+      var show = okT && okS && okK;
+      c.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    sections.forEach(function(s){
+      var any = Array.prototype.slice.call(s.querySelectorAll('.card'))
+        .some(function(c){ return !c.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !any);
+    });
+    empty.style.display = visible ? 'none' : 'block';
+    count.textContent = (kw || curTier !== 'all' || curStage !== 'all')
+      ? ('匹配 ' + visible + ' / ' + total + ' 项资源')
+      : ('共 ' + total + ' 项资源 · 5 大分类');
+  }
+
+  q.addEventListener('input', function(){ kw = q.value.trim().toLowerCase(); update(); });
+  tierChips.forEach(function(b){
+    b.addEventListener('click', function(){
+      tierChips.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); curTier = b.getAttribute('data-tier'); update();
+    });
+  });
+  stageChips.forEach(function(b){
+    b.addEventListener('click', function(){
+      stageChips.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); curStage = b.getAttribute('data-stage'); update();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== q){
+      e.preventDefault(); q.focus();
+    }
+  });
+  update();
+})();
+</script>
+</body>
+</html>

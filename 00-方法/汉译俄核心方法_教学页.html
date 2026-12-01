@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汉译俄核心方法 · 母语者视角系统讲解</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --card:#14141b; --card2:#1b1b24; --line:#2a2a35;
+    --pink:#ff5fa2; --pink-soft:#ffa8cd; --pink-deep:#e0447e; --pink-dim:#7a3350;
+    --txt:#ece6ea; --muted:#9a93a0; --red:#e05263; --red-bg:#241218;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.75;font-size:15px}
+  .ru{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 20px 80px}
+  header.hero{border:1px solid var(--line);border-radius:16px;padding:28px 26px;
+    background:linear-gradient(135deg,#1a1020 0%,#14141b 60%);margin-bottom:14px}
+  header.hero h1{margin:0;font-size:26px;color:var(--pink)}
+  header.hero p.sub{margin:8px 0 0;color:var(--muted)}
+  .tag{display:inline-block;background:var(--pink);color:#fff;font-size:12px;
+    padding:2px 10px;border-radius:20px;margin-right:6px}
+  .tag.ghost{background:transparent;border:1px solid var(--pink);color:var(--pink)}
+  .legend{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);
+    border-radius:8px;padding:12px 16px;color:var(--muted);font-size:13px;margin:16px 0 30px}
+  h2{font-size:20px;color:var(--pink);margin:44px 0 6px;padding-bottom:8px;
+    border-bottom:1px solid var(--line)}
+  h3{font-size:16px;color:var(--pink-soft);margin:26px 0 8px}
+  p{margin:10px 0}
+  .q{background:var(--card2);border-left:4px solid var(--pink);border-radius:6px;
+    padding:10px 14px;margin:14px 0;color:var(--pink-soft);font-size:14px}
+  .note{background:#16121a;border:1px dashed var(--pink-dim);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:13.5px;color:#d9c9d6}
+  .note b{color:var(--pink-soft)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;margin:14px 0}
+  .card .zh{color:var(--muted);font-size:13.5px;margin-bottom:8px}
+  .players{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .players .lab{font-size:12px;color:var(--pink-dim)}
+  audio{height:34px;filter:invert(0.9) hue-rotate(280deg) saturate(1.4)}
+  table.vs{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  table.vs td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.vs .no{color:var(--red);white-space:nowrap;width:70px}
+  table.vs .yes{color:var(--pink);white-space:nowrap;width:70px}
+  table.grid{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  table.grid th{color:var(--pink);text-align:left;padding:8px 10px;border-bottom:1px solid var(--pink-dim)}
+  table.grid td{padding:7px 10px;border-bottom:1px solid var(--line);color:#d8d2da}
+  table.grid td b{color:var(--pink-soft)}
+  .wrong{background:var(--red-bg);border:1px solid #4a1a22;border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:#f0b9bf}
+  .right{background:#20121b;border:1px solid var(--pink-dim);border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:var(--pink-soft)}
+  .lbl{font-size:12px;font-weight:700;letter-spacing:.5px}
+  .lbl.no{color:var(--red)} .lbl.yes{color:var(--pink)}
+  code{background:#20121b;color:var(--pink-soft);padding:1px 6px;border-radius:5px;font-size:13px}
+  .foot{margin-top:50px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="tag">母语者视角</span><span class="tag ghost">B1→B2</span><span class="tag ghost">系统长文</span>
+  <h1>汉译俄核心方法：像俄罗斯人那样说俄语</h1>
+  <p class="sub">词序 · 语态 · 语法结构对应 · 思维习惯 · 语言体系特征 —— 每句都配俄语母语者朗读</p>
+</header>
+
+<div class="legend">
+  🎧 播放器即俄语母语者朗读（女声 <b>ru-RU-SvetlanaNeural</b> / 男声 <b>ru-RU-DmitryNeural</b>）。
+  重音 <b>´</b> 标在重读元音上；<span style="color:var(--red)">❌ 红框 = 直译错误版</span>，<span style="color:var(--pink)">✅ 粉框 = 母语者地道版</span>。
+</div>
+
+<!-- ============ 0 开篇 ============ -->
+<h2>0. 开篇：为什么汉译俄不能“逐字对”</h2>
+<p>先记住一个判断：<b>中文是“意合”语言，俄语是“形合”语言。</b>这句话是整堂课的根。</p>
+<p>中文几乎没有词形变化——“我/你/他”都是一个样，“吃饭”不管昨天今天都不变形，靠<b>语序 + 虚词 + 语义逻辑</b>把意思串起来。俄语恰恰相反：名词有<b>六格</b>、动词要<b>变位</b>、形容词必须和名词<b>性数格一致</b>。所以汉译俄的核心不是“把中文词换成俄文词”，而是<b>按俄语规则把句子骨架重建一遍</b>。</p>
+<div class="card">
+  <div class="zh">我昨天在图书馆用她的书复习了考试。</div>
+  <div class="ru right"><span class="lbl yes">✅ 地道</span><br>Вчера́ я в библиоте́ке гото́вился к экза́мену по её кни́ге.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s01.mp3"></audio></div>
+</div>
+<p>看这一句里中文的虚词在俄语中全变成了<b>形态</b>：“在图书馆”→ <code>в библиотеке</code>（第六格），“用她的书复习”→ <code>готовился по её книге</code>（по + 第三格），“考试”→ <code>к экзамену</code>（к + 第三格）。逐字对译在这里必然崩溃。</p>
+<div class="q">🧠 想一想：中文“我打了他一拳”和“我一拳打了他”，意思一样、语序不同。如果俄语里也有两种合法说法，母语者会怎么选？带着这个问题往下看第 1 节。</div>
+
+<!-- ============ 1 词序 ============ -->
+<h2>1. 方法一 · 词序调整：中文“前置强调”，俄语“句尾重音”</h2>
+<p>这是最反直觉的一点。中文想强调什么，常把它<b>挪到句子前头</b>（话题前置）：</p>
+<p>· “饭，我吃完了。”（强调“吃完了”这个结果，但“饭”被提前）<br>· “这件事，我知道。”（把话题放最前）</p>
+<p>俄语也有相对灵活的语序，但规律相反——<b>已知信息（theme）放前面，新信息/语义重心（rheme）放句尾，句尾天然带重音。</b>想强调什么，就把它送到句子末尾。</p>
+<div class="card">
+  <div class="zh">这个人我见过。（对比：我见过这个人。）</div>
+  <div class="ru right"><span class="lbl yes">✅ 地道</span><br>Э́того челове́ка я ви́дела.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s02.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_examples/s02_slow.mp3"></audio></div>
+</div>
+<p>这里把 <code>Этого человека</code> 提前，句尾落在 <code>видела</code>（我见过）——重音在动词，正好对应中文想强调的“见过”。如果改成 <code>Я видела этого человека</code>，句尾重音就落到“人”，意思变成“我见过的是<b>这个人</b>”。<b>同一个事实，语序一换，强调点就变了。</b></p>
+<div class="note">💡 <b>翻译口诀</b>：中文把强调的部分往前挪，你翻译时要<b>往俄语句尾送</b>。中文“他法语说得很好”，俄语习惯把方式状语后置：<code>Он хорошо говорит по-французски.</code></div>
+
+<!-- ============ 2 语态 ============ -->
+<h2>2. 方法二 · 主语与语态：中文的“无主句/被字句”怎么落地</h2>
+<p>中文有海量<b>无主句</b>和<b>泛主语</b>：“问题解决了”“门没关”“需要努力”“据说…”。俄语句法上不兴随便省略主语，母语者有三大现成武器来接这些句子：</p>
+<h3>① 反被动/反身动词 -ся</h3>
+<div class="card">
+  <div class="zh">问题解决了。/ 房子正在建。</div>
+  <div class="ru right"><span class="lbl yes">✅ 地道</span><br>Пробле́ма реши́лась.<br>Дом стро́ится.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s03.mp3"></audio></div>
+</div>
+<p>中文的“被”字句，多数时候<b>不要</b>直译成俄语“被”字结构，而用 <code>-ся</code> 反身被动最自然：“书被借走了”→ <code>Книга была взята</code> 偏书面，口语更爱 <code>Книгу кто-то взял</code> 或换主动。</p>
+<h3>② 无人称句（俄语的大杀器）</h3>
+<div class="card">
+  <div class="zh">得加把劲。/ 据说会下雨。</div>
+  <div class="ru right"><span class="lbl yes">✅ 地道</span><br>На́до постара́ться.<br>Говоря́т, что бу́дет дождь.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s04.mp3"></audio></div>
+</div>
+<p><code>надо / нужно / можно / нельзя / мне кажется / мне холодно</code> 这套<b>无人称/无人主结构</b>，是俄语表达“该不该、能不能、我感觉”的默认方式。中文“人们认为/有人说”，俄语用 <code>считают / говорят</code> 不带具体主语，别硬塞 <code>люди</code>。</p>
+<div class="q">🧠 对比感受：“我很冷”——中文把“我”放前面；俄语母语者却说 <code>Мне холодно</code>（“对我来说冷”），把感受放在“我”之外。这背后是俄语爱把主观体验“客体化”的倾向，第 5 节会展开。</div>
+
+<!-- ============ 3 语法结构 ============ -->
+<h2>3. 方法三 · 语法结构对应（汉译俄真正的硬骨头）</h2>
+
+<h3>3a. 动词体（вид）——汉译俄第一难点</h3>
+<p>中文用<b>虚词</b>表时态体貌：了 / 过 / 正在 / 会 / 将。俄语没有这套虚词，而是把“体”<b>焊进动词形态</b>里：<b>完成体</b>（做完了、有结果、一次性）vs <b>未完成体</b>（在做、持续、重复、习惯）。你译每一个动词，都要先判断：这是“做完”还是“在做/常做”？</p>
+<div class="card">
+  <div class="zh">我写了一封信。（写完·结果）</div>
+  <div class="ru right"><span class="lbl yes">✅ 完成体</span><br>Я написа́л письмо́.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s05.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_examples/s05_slow.mp3"></audio></div>
+</div>
+<div class="card">
+  <div class="zh">我每天写信。（习惯·持续）</div>
+  <div class="ru right"><span class="lbl yes">✅ 未完成体</span><br>Я ка́ждый день пишу́ письма́.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s06.mp3"></audio></div>
+</div>
+<p>同样是“写”，<code>написать</code>（写完）和 <code>писать</code>（写/在写/常写）是两个词。中文一个“了”既能表“做完了”也能表“有过这经历”，译时必须拆开判断——这就是为什么“体”是汉译俄最容易翻车的地方。</p>
+<table class="grid">
+  <tr><th>中文线索</th><th>俄语选择</th><th>例</th></tr>
+  <tr><td>做了/做完/一下子</td><td><b>完成体</b></td><td>прочитал（读完了）、купил（买下了）</td></tr>
+  <tr><td>在做/每天/反复</td><td><b>未完成体</b></td><td>читаю（在读）、читаю каждый день</td></tr>
+  <tr><td>曾经/有过经验</td><td><b>未完成体过去时</b></td><td>Я был в Китае（我去过中国）</td></tr>
+</table>
+
+<h3>3b. 六格系统：中文靠介词，俄语靠“变形”</h3>
+<p>中文没有格，名词角色靠<b>介词 + 语序</b>：“把书给了朋友”“用钥匙开门”。俄语每个名词的身份，直接写在<b>词尾</b>上。翻译时先当“审片子”的——给每个成分定角色：</p>
+<table class="grid">
+  <tr><th>格</th><th>回答</th><th>典型作用</th><th>例</th></tr>
+  <tr><td><b>主格 Nom</b></td><td>谁？什么？</td><td>动作发出者</td><td>студе́нт чита́ет</td></tr>
+  <tr><td><b>属格 Gen</b></td><td>谁的？没有什么？</td><td>所属/否定/数量</td><td>нет вре́мени（没时间）</td></tr>
+  <tr><td><b>与格 Dat</b></td><td>给谁？</td><td>间接对象</td><td>дал кни́гу дру́гу</td></tr>
+  <tr><td><b>宾格 Acc</b></td><td>看见谁？</td><td>直接对象</td><td>ви́жу кни́гу</td></tr>
+  <tr><td><b>工具格 Instr</b></td><td>用什么？和谁？</td><td>工具/伴随</td><td>откры́л ключо́м</td></tr>
+  <tr><td><b>前置格 Prep</b></td><td>关于谁？在哪？</td><td>в/на/о 之后</td><td>в библиоте́ке</td></tr>
+</table>
+<div class="card">
+  <div class="zh">我把书给了朋友。</div>
+  <div class="ru right"><span class="lbl yes">✅</span><br>Я дал кни́гу дру́гу.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s07.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_examples/s07_slow.mp3"></audio></div>
+</div>
+<div class="card">
+  <div class="zh">我用钥匙开了门。</div>
+  <div class="ru right"><span class="lbl yes">✅</span><br>Я откры́л дверь ключо́м.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s08.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_examples/s08_slow.mp3"></audio></div>
+</div>
+<p>注意“书”从主格 <code>книга</code> 变成宾格 <code>книгу</code>，“朋友”从 <code>друг</code> 变成与格 <code>другу</code>，“钥匙”变成工具格 <code>ключом</code>。<b>中文一个字没变，俄语三个词全变形。</b>这就是“形合”的代价，也是它的精确。</p>
+
+<h3>3c. 虚词对应：中文“的、在、用、跟、关于”→ 俄语前置词 + 格</h3>
+<table class="grid">
+  <tr><th>中文</th><th>俄语</th><th>接格</th><th>例</th></tr>
+  <tr><td>在（地点）</td><td><b>в / на</b></td><td>前置格 Prep</td><td>в шко́ле, на рабо́те</td></tr>
+  <tr><td>在（时间点）</td><td><b>в</b></td><td>宾格 Acc</td><td>в пять часо́в</td></tr>
+  <tr><td>到（去某地）</td><td><b>в / на</b></td><td>宾格 Acc</td><td>иду́ в магази́н</td></tr>
+  <tr><td>从</td><td><b>из / с</b></td><td>属格 Gen</td><td>из Кита́я, с рабо́ты</td></tr>
+  <tr><td>用（工具）</td><td><b>（无前置词）</b></td><td>工具格 Instr</td><td>пишу́ ру́чкой</td></tr>
+  <tr><td>跟 / 和</td><td><b>с</b></td><td>工具格 Instr</td><td>с дру́гом</td></tr>
+  <tr><td>关于</td><td><b>о</b></td><td>前置格 Prep</td><td>о жи́зни</td></tr>
+</table>
+<div class="note">⚠️ 最大坑：中文一个“在”，俄语要分<b>在哪儿（в + 前置格）</b>和<b>到哪儿去（в + 宾格）</b>。“我在图书馆”= <code>в библиотеке</code>；“我去图书馆”= <code>в библиотеку</code>。方向决定格。</div>
+
+<!-- ============ 4 实战 ============ -->
+<h2>4. 实战对照：直译错误版 ❌ vs 母语者地道版 ✅</h2>
+<p>下面每组都是中国人最常踩的“翻译腔”。左边是脑子里直译出来的，右边是俄罗斯人真正会说的。</p>
+
+<div class="card">
+  <div class="zh">我饿了。</div>
+  <div class="wrong"><span class="lbl no">❌ 直译</span> Я голодный.（“我是个饥饿的人”——像在描述身份）</div>
+  <div class="right"><span class="lbl yes">✅ 地道</span> Я хочу́ есть. / Я проголода́лся.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s09.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_examples/s09_slow.mp3"></audio></div>
+</div>
+
+<div class="card">
+  <div class="zh">我渴了。</div>
+  <div class="wrong"><span class="lbl no">❌ 直译</span> Я хочу воду.（“我想要(这杯)水”，像点单）</div>
+  <div class="right"><span class="lbl yes">✅ 地道</span> Я хочу́ пить. / Мне хочется пить.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s10.mp3"></audio></div>
+</div>
+
+<div class="card">
+  <div class="zh">我爱你。</div>
+  <div class="right"><span class="lbl yes">✅ 地道</span> Я тебя́ лю́блю.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s11.mp3"></audio></div>
+  <p class="zh">两种写法都对：<code>Я люблю тебя</code> 平稳，<code>Я тебя люблю</code> 把 <code>люблю</code> 放句尾、感情更重。俄语靠<b>语序调情</b>，中文靠加“很/超”加重。</p>
+</div>
+
+<div class="card">
+  <div class="zh">我在学俄语。</div>
+  <div class="right"><span class="lbl yes">✅ 地道</span> Я учу́ ру́сский язы́к.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s12.mp3"></audio></div>
+</div>
+
+<div class="card">
+  <div class="zh">怎么办？ / 多少钱？ / 请坐。</div>
+  <div class="right"><span class="lbl yes">✅ 地道</span><br>
+    Что де́лать? &nbsp;·&nbsp; Ско́лько сто́ит? &nbsp;·&nbsp; Сади́тесь, пожа́луйста.</div>
+  <div class="players">
+    <audio controls preload="none" src="audio_examples/s13.mp3"></audio>
+    <audio controls preload="none" src="audio_examples/s14.mp3"></audio>
+    <audio controls preload="none" src="audio_examples/s15.mp3"></audio>
+  </div>
+  <p class="zh">“怎么办”是 <code>Что делать?</code>（不定式，不是 Как делать!）；“多少钱”是 <code>Сколько стоит?</code>（“它值多少”，主语是东西不是你）；“请坐”是 <code>Садитесь</code>（反身动词坐下，不是“保持坐”）。</p>
+</div>
+
+<div class="card">
+  <div class="zh">今天天气很好。/ 你怎么样？/ 我给你打电话。/ 很高兴认识你。</div>
+  <div class="right"><span class="lbl yes">✅ 地道</span><br>
+    Сего́дня отли́чная пого́да. · Как дела́? · Я позвоню́ тебе́. · О́чень прия́тно.</div>
+  <div class="players">
+    <audio controls preload="none" src="audio_examples/s16.mp3"></audio>
+    <audio controls preload="none" src="audio_examples/s18.mp3"></audio>
+    <audio controls preload="none" src="audio_examples/s19.mp3"></audio>
+    <audio controls preload="none" src="audio_examples/s20.mp3"></audio>
+  </div>
+  <p class="zh">“我给你打电话”俄语是 <code>Я позвоню тебе</code>（звонить 给某人打电话），<b>不需要</b>把“电话”当宾语译出来。</p>
+</div>
+
+<!-- ============ 5 思维习惯 ============ -->
+<h2>5. 俄罗斯人的思维与表达习惯</h2>
+<h3>① 把主观感受“摆到桌面上”</h3>
+<p>中文偏含蓄，俄语习惯把态度、评价、情绪明说：<code>мне нравится</code>（我喜欢）、<code>мне кажется</code>（我觉得）、<code>к сожалению</code>（遗憾的是）、<code>к счастью</code>（幸亏）。翻译时别把这些“软化词”吞掉，它们正是俄语的呼吸感。</p>
+
+<h3>② 指小表爱：把词“变软”来调节语气</h3>
+<p>俄语爱用指小表爱后缀拉近距离、缓和生硬：<code>укол → уколчик</code>（打个小针）、<code>минута → минуточка</code>（稍等一下）、<code>чай → чайку</code>（喝口茶）。上一轮牙医对话里医生说 <code>Сделаем уколчик</code> 就是这个道理——<b>词变小了，患者的恐惧也变小了。</b></p>
+
+<h3>③ 显性逻辑：中文“意会”，俄语“摆到明面”</h3>
+<p>中文可以靠语义把短句串起来，俄语偏爱把逻辑关系用连接词写清楚，并合成带 <code>который</code> 的长句：</p>
+<div class="card">
+  <div class="zh">我昨天买的那本书，很有意思。</div>
+  <div class="ru right"><span class="lbl yes">✅ 地道</span><br>Кни́га, кото́рую я купи́л вчера́, о́чень интере́сная.</div>
+  <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_examples/s17.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_examples/s17_slow.mp3"></audio></div>
+</div>
+<p>中文两个短句一拼，俄语要用 <code>которую</code> 把“我昨天买的”变成一个定语从句挂进主句。<b>汉译俄时，你要敢把中文的流水短句“缝合”成俄语的长句。</b></p>
+
+<h3>④ 委婉：不硬说“不”</h3>
+<p>俄罗斯人拒绝/缓冲时很少直愣愣说 <code>нет</code>，而用 <code>надо подумать</code>（得想想）、<code>как-то не очень</code>（不太行）、<code>придётся</code>（恐怕得…）、<code>может быть</code>（也许吧）。翻译请求、拒绝、建议类句子时，这套委婉 machinery 比准确更重要。</p>
+
+<!-- ============ 6 体系特征 ============ -->
+<h2>6. 俄语体系三大特征速览</h2>
+<h3>① 格系统（见 3b 表格）</h3>
+<p>俄语的“精确”来自格——每个名词在句子里是什么角色，一看词尾就知道。这也是汉译俄要反复“审角色”的原因。</p>
+<h3>② 体范畴（вид）</h3>
+<p>完成体 vs 未完成体，是俄语动词的“出厂设置”。中文用“了/过/在/会”表达的意思，俄语直接选不同的词（писать/написать）。选错体，意思就跑偏。</p>
+<h3>③ 语体：ты / вы 与正式 / 口语</h3>
+<p>俄语对“亲疏”极度敏感：对陌生人、长辈、上级必须用 <b>вы（您）</b>，且称呼“名 + 父称”（Елена Петровна）。朋友家人之间才用 <b>ты</b>。误用 ты 可能直接冒犯对方。书面语还偏爱被动、形动词、无人称结构；口语则大量省略、语气词、指小形式。<b>翻译时先定位语体，再选词。</b></p>
+<div class="q">🧠 反思：为什么俄语把“您/你”分得这么清，中文一个“你”却能通吃？这背后其实是俄语文化对“社会距离”的敏感。你觉得翻译“请坐”这类句子时，语体判断会不会比语法正误更影响地道度？</div>
+
+<!-- ============ 7 陷阱 ============ -->
+<h2>7. 翻译腔陷阱（кальки）：这些直译一看就是“中式俄语”</h2>
+<table class="vs">
+  <tr><td class="no">❌ 喝汤</td><td><span class="ru">пить суп</span> → <span style="color:var(--pink)">есть суп</span>（俄语“吃汤”，液体也用 есть）</td></tr>
+  <tr><td class="no">❌ 吃饭</td><td><span class="ru">есть еду</span> → <span style="color:var(--pink)">есть / обедать / кушать</span>（есть 本身=吃，别再带宾语）</td></tr>
+  <tr><td class="no">❌ 开电视</td><td><span class="ru">открыть телевизор</span> → <span style="color:var(--pink)">включить телевизор</span>（“打开电器”用 включить）</td></tr>
+  <tr><td class="no">❌ 关灯</td><td><span class="ru">закрыть свет</span> → <span style="color:var(--pink)">выключить свет</span></td></tr>
+  <tr><td class="no">❌ 晒太阳</td><td><span class="ru">смотреть на солнце</span> → <span style="color:var(--pink)">загорать</span> / <span class="ru">принимать солнечные ванны</span></td></tr>
+  <tr><td class="no">❌ 价钱很贵</td><td><span class="ru">цена дорогая</span> → <span style="color:var(--pink)">цена высокая</span> / <span class="ru">это до́рого</span>（“贵”说的是价高）</td></tr>
+  <tr><td class="no">❌ 身体很好</td><td><span class="ru">тело хорошее</span> → <span style="color:var(--pink)">я здоро́в(а)</span> / <span class="ru">чувствую себя хорошо</span></td></tr>
+  <tr><td class="no">❌ 我打他</td><td><span class="ru">я бью его</span> → <span style="color:var(--pink)">я удари́л его́</span>（一次性用完成体）</td></tr>
+</table>
+
+<!-- ============ 8 收尾 ============ -->
+<h2>8. 带走这三句话</h2>
+<p>1️⃣ 汉译俄不是换词，是<b>按俄语规则重建句子骨架</b>（形合 vs 意合）。<br>
+2️⃣ 三大抓手：<b>语序</b>（强调送句尾）、<b>语态</b>（-ся / 无人称句接中文无主句）、<b>语法对应</b>（动词体 + 六格 + 前置词）。<br>
+3️⃣ 想译得“像俄罗斯人”，比语法正确更重要的是<b>语体（ты/вы）、委婉、和把感受说明白</b>的习惯。</p>
+<div class="q">🧠 最后一道思考题：请把“我昨天用她的书在图书馆复习了考试”这句，试着不看原文译成俄语——你会把哪个成分放句尾？为什么？这就是本节课最想让你内化的“尾重”思维。</div>
+
+<div class="foot">汉译俄核心方法 · 母语者视角系统讲解 ｜ 俄语母语者音频由 ru-RU-SvetlanaNeural / ru-RU-DmitryNeural 生成 ｜ 配合同系列《牙医诊所影子跟读》使用</div>
+
+</div>
+</body>
+</html>

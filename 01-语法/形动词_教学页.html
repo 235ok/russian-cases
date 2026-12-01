@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>形动词（прича́стие）· 知识导图 · 专四练习</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --card:#14141b; --card2:#1b1b24; --line:#2a2a35;
+    --pink:#ff5fa2; --pink-soft:#ffa8cd; --pink-deep:#e0447e; --pink-dim:#7a3350;
+    --txt:#ece6ea; --muted:#9a93a0; --red:#e05263; --red-bg:#241218;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.78;font-size:15px}
+  .ru{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 20px 80px}
+  header.hero{border:1px solid var(--line);border-radius:16px;padding:28px 26px;
+    background:linear-gradient(135deg,#1a1020 0%,#14141b 60%);margin-bottom:14px}
+  header.hero h1{margin:0;font-size:26px;color:var(--pink);line-height:1.4}
+  header.hero p.sub{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;background:var(--pink);color:#fff;font-size:12px;
+    padding:2px 10px;border-radius:20px;margin-right:6px}
+  .tag.ghost{background:transparent;border:1px solid var(--pink);color:var(--pink)}
+  .legend{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pink);
+    border-radius:8px;padding:12px 16px;color:var(--muted);font-size:13px;margin:16px 0 30px}
+  h2{font-size:20px;color:var(--pink);margin:46px 0 6px;padding-bottom:8px;
+    border-bottom:1px solid var(--line)}
+  h3{font-size:16px;color:var(--pink-soft);margin:26px 0 8px}
+  p{margin:10px 0}
+  .note{background:#16121a;border:1px dashed var(--pink-dim);border-radius:8px;
+    padding:10px 14px;margin:12px 0;font-size:13.5px;color:#d9c9d6}
+  .note b{color:var(--pink-soft)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin:14px 0}
+  .card .zh{color:var(--muted);font-size:13.5px;margin-bottom:6px}
+  .card .ru{font-size:15.5px;line-height:2}
+  .card .ru .hl{color:var(--pink);font-weight:600}
+  table.grid{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  table.grid th{color:var(--pink);text-align:left;padding:8px 10px;border-bottom:1px solid var(--pink-dim);
+    font-weight:600;vertical-align:bottom}
+  table.grid td{padding:7px 10px;border-bottom:1px solid var(--line);color:#d8d2da;vertical-align:top}
+  table.grid td b{color:var(--pink-soft)}
+  table.grid tr:nth-child(even) td{background:#12121a}
+  code{background:#20121b;color:var(--pink-soft);padding:1px 6px;border-radius:5px;font-size:13px}
+  .wrong{background:var(--red-bg);border:1px solid #4a1a22;border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:#f0b9bf;font-size:14px}
+  .right{background:#20121b;border:1px solid var(--pink-dim);border-radius:8px;
+    padding:8px 12px;margin:6px 0;color:var(--pink-soft);font-size:14px}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .flow div{flex:1 1 200px;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .flow div b{color:var(--pink);display:block;margin-bottom:4px}
+  /* 知识导图（CSS 树） */
+  .mm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .mm ul{list-style:none;margin:4px 0 4px 12px;padding-left:22px;border-left:1px solid var(--pink-dim)}
+  .mm li{margin:7px 0;position:relative;padding-left:14px;font-size:14px}
+  .mm li::before{content:"";position:absolute;left:-23px;top:.95em;width:20px;height:1px;background:var(--pink-dim)}
+  .mm>.root{color:var(--pink);font-size:16px;font-weight:700;list-style:none}
+  .mm .b{color:var(--pink-soft);font-weight:600}
+  .mm .m{color:var(--muted);font-size:13px}
+  /* 练习区 */
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0}
+  .ex .num{display:inline-block;background:var(--pink-dim);color:#fff;font-size:12px;
+    border-radius:6px;padding:1px 9px;margin-right:8px;vertical-align:2px}
+  .ex .stem{font-size:15px;line-height:2}
+  .hint{color:var(--pink-deep);font-weight:600;font-size:13.5px}
+  .bl{border-bottom:1.5px solid var(--pink);padding:0 5px;color:var(--pink-soft);font-weight:600}
+  ol.opts{margin:8px 0 0;padding-left:26px;font-size:14.5px;line-height:1.95}
+  ol.opts li{margin:2px 0}
+  details.ans{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  details.ans summary{cursor:pointer;color:var(--pink);font-size:13px;font-weight:700;
+    list-style:none;outline:none;user-select:none}
+  details.ans summary::-webkit-details-marker{display:none}
+  details.ans summary::before{content:"▸ 答案与解析"}
+  details.ans[open] summary::before{content:"▾ 答案与解析"}
+  details.ans .body{margin-top:8px;font-size:13.5px;color:#d9c9d6;line-height:1.85}
+  details.ans .body .key{color:var(--pink);font-weight:700}
+  details.ans .body .why{color:var(--muted)}
+  details.ans .body .cn{color:#c9bfd0;margin-top:4px}
+  .btn{background:var(--pink);color:#fff;border:none;border-radius:8px;
+    padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--pink-deep)}
+  .foot{margin-top:50px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.9}
+  @media print{
+    body{background:#fff;color:#111}
+    .wrap{max-width:none;padding:0}
+    .btn{display:none}
+    header.hero,.card,.ex,.note,.mm,.legend{background:#fff!important;border-color:#bbb!important}
+    h2,h3,header.hero h1,.mm>.root,.mm .b{color:#111!important}
+    .card .zh,.mm .m,.legend,.why,.cn{color:#555!important}
+    table.grid td{color:#111!important}
+    details.ans summary{color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>形动词（прича́стие）<br>动词穿上形容词的工服</h1>
+  <p class="sub">прича́стие · 主动/被动 × 现在/过去 · 语域警告 · не 的连写分写 · 专四难度练习</p>
+  <p style="margin:10px 0 0">
+    <span class="tag">讲授模式第一期</span>
+    <span class="tag ghost">词法·第六章</span>
+    <span class="tag ghost">专四考点</span>
+    <span class="tag ghost">可打印</span>
+  </p>
+</header>
+
+<div class="legend">
+  这是讲授模式的固定版式：先看<b style="color:var(--pink-soft)">知识导图</b>（整棵树一屏读完）→ 分节讲透 → 末尾 <b style="color:var(--pink-soft)">9 道专四难度练习</b>，答案统一收在每题下方的折叠区，内附判断路径与中文翻译。打印时答案自动展开。
+</div>
+
+<h2>一、知识导图（整棵树）</h2>
+<div class="mm">
+  <ul class="root" style="border-left:none;margin:0;padding-left:0">
+    <li><span class="b">形动词 прича́стие —— 动词穿上形容词的工服</span>
+      <ul>
+        <li><span class="b">本质</span>：动词管动作内容，词尾管修饰哪个名词（随名词<span class="b">性·数·格</span>变，同长尾形容词）</li>
+        <li><span class="b">判断三步</span>（中文 → 四类）
+          <ul>
+            <li>① "的"字里有动词吗？→ 没有＝普通形容词；有＝形动词方向</li>
+            <li>② 谁发出动作？→ 名词自己＝<span class="b">主动</span>｜别人施加＝<span class="b">被动</span></li>
+            <li>③ 动作收尾了吗？→ 进行中＝<span class="b">现在</span>｜已结束＝<span class="b">过去</span></li>
+          </ul>
+        </li>
+        <li><span class="b">四类</span>
+          <ul>
+            <li>主动·现在　<span class="m">正在…的｜-ущ-/-ющ-, -ащ-/-ящ-</span> → <span class="ru">пи́шущий учени́к</span></li>
+            <li>主动·过去　<span class="m">曾经…过的｜-вш-/-ш-</span> → <span class="ru">чита́вший э́ту кни́гу</span></li>
+            <li>被动·现在　<span class="m">正/可被…的｜-ем-/-им-</span> → <span class="ru">люби́мый чита́телями поэ́т</span></li>
+            <li>被动·过去　<span class="m">已被…了的｜-нн-/-енн-/-т-</span> → <span class="ru">про́читанная кни́га</span></li>
+          </ul>
+        </li>
+        <li><span class="b">语域是第一警告</span>
+          <ul>
+            <li>书面工牌：新闻标题、合同、学术（中文同款："在建楼盘""已竣工项目"）</li>
+            <li>口语改用 <span class="ru">кото́рый</span> 从句：<span class="ru">дом, кото́рый постро́или в 2020</span></li>
+            <li>口语捷径：<span class="b">-ся</span> 动词＋主动现在形动词顶替被动 → <span class="ru">строя́щийся дом</span></li>
+          </ul>
+        </li>
+        <li><span class="b">短尾被动形动词</span>＝谓语岗的"当下判定"（同形容词短尾）
+          <ul>
+            <li><span class="ru">Зада́ча решена́. / Кни́га прочи́тана.</span> —— 判定结果，不是描述</li>
+            <li><span class="ru">Рабо́та сде́лана.</span> ✅｜单独的 <span class="ru">сде́ланная</span> ❌ 站不住</li>
+          </ul>
+        </li>
+        <li><span class="b">не 连写分写</span>（书内难点 p261）
+          <ul>
+            <li>身后没带词 → 连写：<span class="ru">непро́читанная кни́га</span></li>
+            <li>身后带说明语 → 分写：<span class="ru">не про́читанная мно́ю кни́га</span></li>
+            <li>短尾 → 一律分写：<span class="ru">Кни́га не прочи́тана.</span></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<h2>二、判断三步，走一遍</h2>
+<div class="flow">
+  <div><b>① 的里藏动词？</b>"正在写字的学生"——"写字"进了定语 → 形动词方向。"红色的裙子"——没动词 → 普通形容词。</div>
+  <div><b>② 谁干的？</b>学生自己在写字 → 主动（上排）；书"被人读" → 被动（下排）。</div>
+  <div><b>③ 完事了吗？</b>正在写 → 现在；已经读完 → 过去。注意：<span class="ru">обсуди́ть</span> 这类完成体动词没有现在时，"正在讨论"只能找未完成体 <span class="ru">обсужда́ть</span>。</div>
+</div>
+
+<h2>三、四类总表</h2>
+<table class="grid">
+  <tr><th>类</th><th>中文触发词</th><th>后缀</th><th>例句</th><th>汉译</th></tr>
+  <tr><td><b>主动·现在</b></td><td>正在…的</td><td><code>-ущ-/-ющ-；-ащ-/-ящ-</code></td><td class="ru"><span class="hl">пи́шущий</span> учени́к</td><td>正在写字的学生</td></tr>
+  <tr><td><b>主动·过去</b></td><td>（曾经）…过的</td><td><code>-вш-；-ш-</code></td><td class="ru">челове́к, <span class="hl">чита́вший</span> э́ту кни́гу</td><td>读过这本书的人</td></tr>
+  <tr><td><b>被动·现在</b></td><td>正/可被…的</td><td><code>-ем-；-им-</code></td><td class="ru"><span class="hl">люби́мый</span> чита́телями поэ́т</td><td>被读者喜爱的诗人</td></tr>
+  <tr><td><b>被动·过去</b></td><td>已被…了的 / …好的</td><td><code>-нн-；-енн-；-т-</code></td><td class="ru"><span class="hl">про́читанная</span> кни́га</td><td>已经读完的书</td></tr>
+</table>
+<div class="note"><b>行为者五格是被动形动词的签名</b>：看到 <span class="ru">мно́ю / на́ми / им</span>（被我/被我们/被他）跟在形动词后面，这词必定是被动形动词——主动形动词不带货主。</div>
+
+<h2>四、语域：什么时候敢用，什么时候收手</h2>
+<p>打开房产新闻："**在建楼盘**均价上涨""**已竣工项目**交付"——这就是中文的类形动词腔。俄语书面语（新闻、合同、学术）同理；而口语里俄国人多半改用 <span class="ru">кото́рый</span> 从句。</p>
+<div class="card"><div class="zh">书面 / 正式（新闻、合同、论文）</div>
+  <div class="ru">дом, <span class="hl">постро́енный</span> в 2020 году́</div></div>
+<div class="card"><div class="zh">口语 / 日常（聊天、微信）</div>
+  <div class="ru">дом, <span class="hl">кото́рый постро́или</span> в 2020 году́</div></div>
+<p>跟俄国人唠嗑全程用形动词，相当于在微信里说"兹就上述事宜通知如下"——技术上没错，听着像机器人。另外口语常用 <span class="b">-ся 动词的主动现在形动词</span>绕开生僻的被动形式：<span class="ru">строя́щийся дом</span>（在建的楼）远比 <span class="ru">строе́мый дом</span> 常见。</p>
+
+<h2>五、短尾被动形动词——接上次"短尾＝当下判定"</h2>
+<div class="card"><div class="zh">判定结果（谓语岗）</div>
+  <div class="ru"><span class="hl">Зада́ча решена́.</span>　<span class="hl">Кни́га прочи́тана.</span>　<span class="hl">Все поруче́ния вы́полнены.</span></div></div>
+<p>它跟形容词短尾同一个岗位：给事物<b>当场打分</b>（问题解决了/书读完了），不是<b>贴类别标签</b>。所以作谓语时永远短尾——<span class="ru">Рабо́та сде́лана.</span> ✅，单独的 <span class="ru">сде́ланная</span> ❌ 只能当定语站不住。</p>
+
+<h2>六、не 连写还是分写（书内难点 p261）</h2>
+<div class="right">身后没带词 → 连写：<span class="ru">непро́читанная кни́га</span></div>
+<div class="right">身后带说明语 → 分写：<span class="ru">не про́читанная мно́ю до конца́ кни́га</span></div>
+<div class="right">短尾谓语 → 一律分写：<span class="ru">Кни́га не прочи́тана.</span></div>
+<div class="note"><b>口诀</b>：分连写看"身后有没有跟着词"——形动词一旦带着自己的宾语或行为者（如 <span class="ru">мно́ю</span>），就成了独立小句，<span class="ru">не</span> 必须让位分写。</div>
+
+<h2>七、专四难度练习（9 题）</h2>
+<p style="color:var(--muted);font-size:13.5px">题型：选择（形式·时·态辨析）｜который 转换｜改错｜не 拼写｜短尾。答案在每题下方折叠区，内附判断路径与中文翻译。</p>
+
+<div class="ex"><span class="num">1</span><div class="stem ru">Студе́нты, <span class="bl">____</span> в э́той аудито́рии, гото́вятся к экза́мену.</div>
+<ol class="opts ru">
+<li>занима́ющиеся</li><li>занима́вшиеся</li><li>за́нятые</li><li>заня́вшиеся</li>
+</ol>
+<div class="hint">先问②谁干的，再问③完事了吗——主句谓语给了什么时间信号？</div>
+<details class="ans"><div class="body">
+<span class="key">答案：A（занима́ющиеся）</span><br>
+<span class="why">路径：学生们自己上课（主动）；主句 <span class="ru">гото́вятся</span> 是现在时 → 动作正在进行（现在）。未完成体 <span class="ru">занима́ться</span> → 主动现在 <span class="ru">-ющ-</span>。C 项 <span class="ru">за́нятые</span> 意思变成"被占用的/忙碌的"，句意不对。</span>
+<div class="cn">中文：正在这间教室里自习的学生们在准备考试。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">2</span><div class="stem ru">Кни́га, <span class="bl">____</span> мно́ю в де́тстве, потеря́лась при перее́зде.</div>
+<ol class="opts ru">
+<li>чита́емая</li><li>чита́ющая</li><li>про́читанная</li><li>прочита́вшая</li>
+</ol>
+<div class="hint">看到 <span class="ru">мно́ю</span> 先想什么？再定时间。</div>
+<details class="ans"><div class="body">
+<span class="key">答案：C（про́читанная）</span><br>
+<span class="why">路径：<span class="ru">мно́ю</span>（被我）是行为者五格 → 必是<b>被动</b>形动词；<span class="ru">в де́тстве</span> 阅读早已收尾 → <b>过去</b>。完成体 <span class="ru">прочита́ть</span> → 被动过去 <span class="ru">-нн-</span>。D 项是主动过去——书自己读自己，不通。</span>
+<div class="cn">中文：我小时候读过的那本书在搬家时弄丢了。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">3</span><div class="stem ru">Мы живём в до́ме, <span class="bl">____</span> в про́шлом ве́ке.</div>
+<ol class="opts ru">
+<li>постро́ив</li><li>стро́ившем</li><li>постро́енном</li><li>строя́щемся</li>
+</ol>
+<div class="hint">注意本题陷阱不在选形式，在选<b>格</b>。</div>
+<details class="ans"><div class="body">
+<span class="key">答案：C（постро́енном）</span><br>
+<span class="why">路径：房子"被建"（被动）＋ <span class="ru">в про́шлом ве́ке</span> 已竣工（过去）→ 被动过去 <span class="ru">постро́енный</span>。但它修饰的 <span class="ru">до́ме</span> 在介词 <span class="ru">в</span> 后是<b>第六格</b>，形动词必须跟着变到 <span class="ru">-ом</span> → <span class="ru">постро́енном</span>。A 项 <span class="ru">постро́ив</span> 是副动词（дееприя́стие），逗号后不能这样接名词；D 项"正在建的"与"上个世纪"矛盾。</span>
+<div class="cn">中文：我们住在上个世纪建造的房子里。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">4</span><div class="stem ru">Зада́ча, <span class="bl">____</span> вчера́, оказа́лась о́чень тру́дной.</div>
+<ol class="opts ru">
+<li>реша́емая</li><li>реша́ющая</li><li>решённая</li><li>реша́вшая</li>
+</ol>
+<div class="hint">вчера́ + 昨天的题现在还"在解"吗？</div>
+<details class="ans"><div class="body">
+<span class="key">答案：C（решённая）</span><br>
+<span class="why">路径：题"被解"（被动）＋ <span class="ru">вчера́</span> 已收尾（过去）→ 完成体 <span class="ru">реши́ть</span> 的过去被动 <span class="ru">решённый</span>（-ённ-，注意重音移到 о）。A 项被动现在是"正在被解的"，与"昨天"矛盾；B 项主动现在是"正在解题的（人/题）"，语义也不对。</span>
+<div class="cn">中文：昨天解出的那道题原来非常难。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">5</span><div class="stem">用形动词改写定语从句（保留句意）</div>
+<div class="stem ru">Дом, <span class="bl">кото́рый стро́ится</span> напро́тив, бу́дет шко́лой.</div>
+<details class="ans"><div class="body">
+<span class="key">答案：Дом, строя́щийся напро́тив, бу́дет шко́лой.</span><br>
+<span class="why">路径：<span class="ru">кото́рый</span> 是从句主语（主动位置），但语义是"被盖" → 用 <span class="b">-ся 动词的主动现在形动词</span>顶替被动：<span class="ru">строя́щийся</span>。这是口语和新闻的通行做法，比生僻的被动 <span class="ru">строе́мый</span> 自然得多。</span>
+<div class="cn">中文：对面正在盖的那座楼将是一所 <b>学校</b>。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">6</span><div class="stem">用形动词改写定语从句（⚠️ 本题陷阱在"一致"）</div>
+<div class="stem ru">Я встре́тил дру́га, <span class="bl">кото́рый неда́вно прие́хал</span> из Росси́и.</div>
+<details class="ans"><div class="body">
+<span class="key">答案：Я встре́тил дру́га, неда́вно прие́хавшего из Росси́и.</span><br>
+<span class="why">路径：动作"回来"是朋友自己发出的（主动）＋ 已收尾（<span class="ru">неда́вно…прие́хал</span>）→ 主动过去 <span class="ru">прие́хавший</span>。<b>陷阱</b>：<span class="ru">дру́га</span> 是动物名词处在<b>第四格</b>，形动词必须跟名词一起变格 → 四格＝二格形式 <span class="ru">прие́хавшего</span>，不是主格 <span class="ru">прие́хавший</span>。形动词的一致是"性·数·格"三者全跟，专四最爱考格。</span>
+<div class="cn">中文：我遇到了不久前从俄罗斯回来的朋友。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">7</span><div class="stem">改错：下面句子有一处形动词用错</div>
+<div class="stem ru"><s>Кни́га, чита́емая мно́ю вчера́, о́чень интере́сная.</s></div>
+<details class="ans"><div class="body">
+<span class="key">答案：чита́емая → про́читанная</span><br>
+<span class="why">路径：<span class="ru">вчера́</span> 是"动作已收尾"的时间信号，而 <span class="ru">чита́емая</span> 是被动<b>现在</b>（正在被读）——时·体互相矛盾。未完成体的阅读已在昨天完结 → 换完成体 <span class="ru">прочита́ть</span> 的过去被动 <span class="ru">про́читанная</span>。判断口诀：<b>时间信号词决定"现在/过去"格子，动词体的边框决定能不能进那个格子</b>。</span>
+<div class="cn">中文：昨天读完的这本书很有意思。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">8</span><div class="stem ru">Кни́га, <span class="bl">____</span> мно́ю до конца́, лежи́т на столе́.（непро́читанная / не про́читанная——选一个正确拼写）</div>
+<details class="ans"><div class="body">
+<span class="key">答案：не про́читанная（分写）</span><br>
+<span class="why">路径：形动词身后带着说明语（<span class="ru">мно́ю</span>、<span class="ru">до конца́</span>）→ 它已构成独立小句，<span class="ru">не</span> 必须分写。若只是光杆形动词（<span class="ru">непро́читанная кни́га</span>）才连写。短尾则无论如何都分写。</span>
+<div class="cn">中文：那本我没读完的书放在桌上。</div>
+</div></details></div>
+
+<div class="ex"><span class="num">9</span><div class="stem">填入正确的谓语形式</div>
+<div class="stem ru">Все поруче́ния уже́ <span class="bl">____</span>（вы́полненный）.</div>
+<details class="ans"><div class="body">
+<span class="key">答案：вы́полнены（短尾复数）</span><br>
+<span class="why">路径：此处"完成"是谓语岗的<b>结果判定</b>（同形容词短尾逻辑），不是描述性定语 → 必须短尾；主语 <span class="ru">поруче́ния</span> 是复数 → <span class="ru">вы́полнены</span>。单独的 <span class="ru">вы́полненные</span> 在这个位置站不住。</span>
+<div class="cn">中文：所有交办的事项都已经完成了。</div>
+</div></details></div>
+
+<h2>八、答案速查</h2>
+<table class="grid">
+  <tr><th>题</th><th>答案</th><th>一句话要点</th></tr>
+  <tr><td>1</td><td class="ru"><b>A · занима́ющиеся</b></td><td>主动＋现在（主句现在时给信号）</td></tr>
+  <tr><td>2</td><td class="ru"><b>C · про́читанная</b></td><td>мно́ю＝行为者五格→被动；童年已完结→过去</td></tr>
+  <tr><td>3</td><td class="ru"><b>C · постро́енном</b></td><td>被动过去＋跟名词变到第六格（-ом）</td></tr>
+  <tr><td>4</td><td class="ru"><b>C · решённая</b></td><td>完成体过去被动，-ённ- 重音移位</td></tr>
+  <tr><td>5</td><td class="ru"><b>строя́щийся</b></td><td>-ся 动词顶替被动的口语通行做法</td></tr>
+  <tr><td>6</td><td class="ru"><b>прие́хавшего</b></td><td>形动词跟名词变到第四格（动物＝二格形式）</td></tr>
+  <tr><td>7</td><td class="ru"><b>про́читанная</b></td><td>вчера́ 信号 → 不能用被动现在</td></tr>
+  <tr><td>8</td><td><b>не про́читанная</b></td><td>身后带说明语 → не 分写</td></tr>
+  <tr><td>9</td><td class="ru"><b>вы́полнены</b></td><td>谓语岗 → 短尾；主语复数 → -ены</td></tr>
+</table>
+
+<div class="note" style="margin-top:20px">
+  <b>这一页对应的书内定位</b>：第六章 动词·形动词 p245 起；не 与形动词连写分写为章末难点条目 p261。想看原书表格随时说一声，按页码渲染给你读。
+</div>
+
+<p style="margin-top:26px"><button class="btn" onclick="toggleAll()">展开 / 收起全部答案</button></p>
+
+<div class="foot">
+  讲授模式 · 第一期：形动词（прича́стие）<br>
+  知识导图 + 专四难度练习 + 答案判断路径与中文 · 黑粉母版 · 单文件可打印
+</div>
+
+</div>
+<script>
+function toggleAll(){
+  const ds=document.querySelectorAll('details.ans');
+  const anyClosed=Array.from(ds).some(d=>!d.open);
+  ds.forEach(d=>d.open=anyClosed);
+}
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details.ans').forEach(d=>d.open=true));
+</script>
+</body>
+</html>

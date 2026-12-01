@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赫列布尼科夫两首诗 · 配乐推荐设计单（v2 纯器乐版）</title>
+<style>
+  :root{
+    --bg:#0a0a0f; --panel:#12121b; --panel2:#171722; --line:#2a2732;
+    --main:#f5f1ec; --mut:#8b8794; --acc:#ff5fa2; --acc2:#7ad7c4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--main);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 28px 88px}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--acc);text-transform:uppercase}
+  h1{font-family:"Times New Roman",serif;font-size:42px;line-height:1.25;margin:14px 0 10px;font-weight:700}
+  .sub{color:var(--mut);font-size:15px;margin:0 0 26px}
+  .lead{border-left:3px solid var(--acc);background:var(--panel);
+    padding:18px 22px;border-radius:0 10px 10px 0;margin:0 0 30px;font-size:15px}
+  .lead b{color:var(--acc)}
+  h2{font-size:20px;margin:44px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h2 .n{color:var(--acc);font-family:"Times New Roman",serif;margin-right:10px}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:14px 18px;font-size:13.5px;color:var(--mut);margin:0 0 26px}
+  .note b{color:var(--main)}
+  .rev{margin:0 0 26px;border:1px solid #24453f;background:#141e1d;border-radius:10px;
+    padding:14px 18px;font-size:13.5px;color:#c9d8d5}
+  .rev b{color:var(--acc2)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:26px 28px;margin:0 0 26px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+  .card.b::before{background:var(--acc2)}
+  .poem{font-family:"Times New Roman",serif;font-size:27px;margin:0 0 4px;font-weight:700}
+  .meta{color:var(--mut);font-size:13px;margin:0 0 20px;letter-spacing:.04em}
+  .track{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;margin:0 0 20px}
+  .track .lbl{font-size:11px;letter-spacing:.2em;color:var(--acc);margin-bottom:6px}
+  .card.b .track .lbl{color:var(--acc2)}
+  .track .name{font-family:"Times New Roman",serif;font-size:20px;font-weight:700}
+  .track .by{color:var(--mut);font-size:13.5px;margin-top:3px}
+  .grid{display:grid;grid-template-columns:118px 1fr;gap:0}
+  .grid>div{padding:12px 0;border-top:1px solid var(--line)}
+  .grid .k{color:var(--mut);font-size:13px;padding-top:13px}
+  .grid .v{font-size:14px}
+  .grid .v ul{margin:0;padding-left:18px}
+  .grid .v li{margin:3px 0}
+  .tag{display:inline-block;background:#241c28;color:var(--acc);border:1px solid #3d2a36;
+    border-radius:4px;padding:1px 7px;font-size:11.5px;margin:0 4px 3px 0}
+  .card.b .tag{background:#162724;color:var(--acc2);border-color:#24453f}
+  .warn{margin-top:14px;background:#1c1620;border:1px dashed #49313e;border-radius:8px;
+    padding:12px 16px;font-size:13.5px;color:#d8cbd2}
+  .warn b{color:var(--acc)}
+  .card.b .warn{background:#141e1d;border-color:#2b4743;color:#c9d8d5}
+  .card.b .warn b{color:var(--acc2)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 12px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--mut);font-weight:500;white-space:nowrap}
+  td:first-child{color:var(--mut);white-space:nowrap;width:110px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .box h3{margin:0 0 10px;font-size:15px;color:var(--acc)}
+  .cols .box:last-child h3{color:var(--acc2)}
+  .box ol,.box ul{padding-left:20px;margin:0;font-size:13.5px;color:#d9d4dc}
+  .box li{margin:6px 0}
+  code{background:#211f2a;border-radius:4px;padding:1px 6px;color:#ffc4de;font-size:12.5px}
+  .end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--mut);font-size:13.5px}
+  .end b{color:var(--main)}
+  @media(max-width:720px){
+    .cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+    .grid .k{padding-bottom:0;border-top:1px solid var(--line)}
+    .grid .v{border-top:none;padding-top:2px}
+    h1{font-size:31px}.wrap{padding:34px 18px 60px}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .card,.box,.track,.note,.lead,.rev{background:#fff;border-color:#ccc;color:#111}
+    .card::before{background:#c2185b}.card.b::before{background:#00796b}
+    .poem,h1,h2{color:#111}.meta,.sub,.kicker,.grid .k,.end{color:#555}
+    th{background:#f3f3f3;color:#333}td,th{border-color:#ccc}
+    .tag{background:#f6eef2;color:#8a1852;border-color:#dcc3d0}
+    .warn{background:#faf6f8;border-color:#ccc;color:#333}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Music Direction · 2 poems / 2 cues · v2 纯器乐版</div>
+  <h1>给两首 заумь 诗配乐</h1>
+  <p class="sub">Велимир Хлебников（1885—1922）·《Заклятие смехом》与《Бобэоби пелись губы》· 1908—1909 · <b style="color:#7ad7c4">两首均为纯器乐，无任何演唱声部</b></p>
+
+  <div class="lead">
+    <b>先定一条原则：</b>这两首诗几乎没有"词义"可配——一首把 «смех»（笑）一个词根炸成几十个字典里没有的词，一首用五组纯元音给一张脸画像。
+    所以配乐不该去翻译"意思"，而要对着<b>声音的物理形状</b>和<b>1908 年前后的那口空气</b>来选：
+    一首是「时间里的连锁」，一首是「空间之外的静止」。下面所有起止、淡入淡出、音量参数，都是从这条原则推出来的。
+  </div>
+
+  <div class="rev">
+    <b>v2 修订：</b>按你的要求，配乐里<b>不能有人声</b>——连无词哼唱也不要。
+    A 曲《焰火》本来就是纯管弦乐，保持不变；问题只在 v1 的 B 曲 «Sirènes»（第三乐章带女声合唱）。
+    现在把 B 曲换成<b>同一部《夜曲》的第一乐章 «Nuages»（云）</b>：纯器乐、更冷、更静，反而比 v1 更贴末句 «Вне протяжения жило Лицо»。
+    顺带解决两个老问题：朗诵人声与哼唱在 200 Hz—4 kHz 抢共振峰、以及"无词女声"在曲库里不算纯音乐、检索授权都别扭。
+    <b>避坑：</b>同一部《夜曲》里 «Fêtes» 快且响、«Sirènes» 带合唱，两者都不能用，只认第一乐章。
+  </div>
+
+  <div class="note">
+    <b>资料盘点：</b>手上已有两首诗的俄文定本全文（含重音标注）、作者、1908—1909 年份、заумь／俄国未来主义标签，以及《Бобэоби》诗歌页里的创作与发表背景（1913 首次发表、1914 收入石印手工书《Те ли ле》、与马列维奇／罗扎诺娃同一前卫圈）。
+    本单补充核实了：两首均写于诗人 1908 年入彼得堡大学、奔忙于梵语与斯拉夫语之间时期；《Заклятие смехом》通篇由 «смех» 词根派生，兼有古词形、现代词形与生造词，追求「时间跳越」；《Бобэоби》被论者称作「诗的立体主义」，前五行声音／句法平行，末两行像数学证明的答案。
+    曲目信息核对自 IMSLP、Schott Music 作品页、MusicBrainz 录音条目与 IRCAM 曲目库。<b>缺的是执行参数，见文末。</b>
+  </div>
+
+  <h2><span class="n">01</span>按诗分条</h2>
+
+  <!-- ============ A ============ -->
+  <div class="card">
+    <div class="poem">Закля́тие сме́хом</div>
+    <p class="meta">《笑的咒语》· 1908—1909 · 基调：咒语式、诙谐里带一点不祥，不是"逗乐" · 核心意象：一个词根不断裂变、首尾重复的召唤</p>
+
+    <div class="track">
+      <div class="lbl">推荐曲目</div>
+      <div class="name">«Фейерверк» / Feu d'artifice, Op. 4（焰火）</div>
+      <div class="by">Игорь Стравинский（伊戈尔·斯特拉文斯基）· 1908 年创作，1909-02-06 彼得堡 Siloti 音乐会首演 · <b>纯管弦乐幻想曲，无人声</b>，约 4 分钟 · 结构：快板 — Lento 中段 — 快板回潮</div>
+    </div>
+
+    <div class="grid">
+      <div class="k">匹配理由</div>
+      <div class="v">
+        <ul>
+          <li><b>时代氛围</b>：与两首诗同年、同城。1908 年赫列布尼科夫到彼得堡，1909 年 2 月这首曲子在彼得堡首演，佳吉列夫正是在这场音乐会上注意到斯特拉文斯基，随后才有《火鸟》与俄国前卫艺术的爆发——未来主义前夜的同一口空气。</li>
+          <li><b>情绪色彩</b>：不要"欢快的笑"。诗是念咒、是 «надсмеяльных»（嘲笑），带点邪气；这首曲子的短促动机、双调性苗头、灿烂却不安的配器，是"爆裂"而不是"喜庆"。</li>
+          <li><b>节奏快慢</b>：短小动机层层叠置、节奏简洁（Schott 作品页原话：rhythmic conciseness），正对应 «смех» 词根越滚越密；中段 Lento 是天然的暴风眼，快—慢—快又对上诗首尾重复的 «О, рассмейтесь! / О, засмейтесь!»。</li>
+          <li><b>乐器音色</b>：短笛、三角铁、钟琴、钢片琴、2 竖琴、6 支圆号——全是点状金属亮色，没有一条抒情长旋律。俄文诗里 с / м / х / ч / щ 这些擦音爆破音，听感上就是"火花四溅"。</li>
+        </ul>
+        <span class="tag">1908 彼得堡</span><span class="tag">纯器乐·零人声</span><span class="tag">谐谑快板</span><span class="tag">打击＋金属亮色</span><span class="tag">约 4 min</span>
+      </div>
+
+      <div class="k">起止位置</div>
+      <div class="v">
+        <b>曲内：</b>从 0:00 第一组短笛／弦乐闪音起；<b>不要用 4:00 那个礼花式终止和弦</b>，在快板回潮的高潮之后、终止式之前收（约 3:20—3:40，随录音版本浮动，以"快—慢—快"三段定位为准）。<br>
+        <b>对齐诗句：</b>音乐比第一句 «О, рассме́йтесь, смехачи́!» 早 0.5 秒进；中段 Lento 对齐第 6 行 «О, иссме́йся…» 之后的换气（咒语突然抽空）；A′ 回潮对齐结尾两句重复的首句；末字之后让音乐再走 1.5—2 秒才淡出。<br>
+        <b>朗诵精简版：</b>只取 0:00—约 1:10（Lento 之前），或按实际朗诵长度裁到 50—80 秒；<b>视频完整版：</b>0:00—约 3:30。
+      </div>
+
+      <div class="k">淡入淡出</div>
+      <div class="v">
+        淡入 <b>150—300 ms</b> 短线性——别用 2 秒慢淡入，会把"咒语启动"那一下磨平；若有片头黑场，可 1 s 等功率淡入，并让第一个爆音精确对齐第一句。<br>
+        淡出 <b>2.5—3 s</b> 等功率（Equal Power），避开终止和弦；<b>全程禁止硬切</b>。
+      </div>
+
+      <div class="k">音量处理</div>
+      <div class="v">
+        人声为 0 dB 参考，垫底 <code>−22 ~ −26 dB</code>；无朗诵的纯音乐段可升到 <code>−10 ~ −12 dB</code>。<br>
+        人声进入时侧链压缩（Ducking）压 <code>8—10 dB</code>，Attack 20—30 ms／Release 500—700 ms；EQ 在 <code>1—4 kHz</code> 削 3—5 dB 给人声让路，高通 <code>100—120 Hz</code> 去掉大鼓与低音铜管的轰头。<br>
+        成片响度：视频平台约 <code>−14 LUFS</code>，播客／纯音频 <code>−16 LUFS</code>，峰值留 <code>−3 dBFS</code>。
+      </div>
+
+      <div class="k">适用场景</div>
+      <div class="v">
+        <b>最合适：</b>动态排版短视频（造词逐行弹出、音画同频）、朗诵比赛的视频衬底、现场演出的"起咒"开场（只放前 20 秒，人声一进即压到垫底）。<br>
+        <b>慎用：</b>纯朗诵全程铺——快板会抢词；建议只在开头／结尾用，中段留静场。<br>
+        <b>可检索替代描述：</b><code>instrumental only / 1900s Russian scherzo / piccolo + glockenspiel + celesta / fast clipped motifs, no lyrical melody / whole-tone or bitonal / playful but ominous / under 4 min</code>；中文曲库搜「纯音乐 短促拨奏 循环加速 无主音 金属打击 无旋律」。
+      </div>
+    </div>
+
+    <div class="warn">
+      <b>诚实说一处不完美：</b>这曲子本是写给里姆斯基-科萨科夫女儿的<b>婚礼礼物</b>，气质偏"喜庆烟花"，和诗的咒语／嘲讽并不天然一致。
+      补救办法就是上面那条裁切——砍掉胜利式收尾、只用前后两个快板、把 Lento 当换气口，把它从"放完了的烟花"改成"没念完的咒"。
+    </div>
+  </div>
+
+  <!-- ============ B ============ -->
+  <div class="card b">
+    <div class="poem">Бобэ́оби пе́лись гу́бы</div>
+    <p class="meta">1908—1909（1913 首次发表）· 基调：静观、悬置、非人、近乎几何 · 核心意象：五道笔触落在画布上，拼出一张「不在维度里」的大写 Лицо́</p>
+
+    <div class="track">
+      <div class="lbl">推荐曲目 · v2 已改为纯器乐</div>
+      <div class="name">«Nuages»（云），《夜曲》Nocturnes, CD 98 / L. 91 第一乐章</div>
+      <div class="by">Claude Debussy（克洛德·德彪西）· 1897-12—1899-12 创作，1900-12-09 与 «Fêtes» 同场首演 · <b>纯管弦乐，全曲无任何演唱声部</b>（女声合唱只用在第三乐章 «Sirènes»）· 速度 Modéré – Un peu animé – Tempo I – Plus lent – Encore plus lent · 常见录音 6:15—8:35</div>
+    </div>
+
+    <div class="grid">
+      <div class="k">匹配理由</div>
+      <div class="v">
+        <ul>
+          <li><b>时代氛围</b>：仍是 1897—99 巴黎那部《夜曲》，德彪西在总谱序言里说标题取的是"装饰性"含义，与惠斯勒的灰色夜景画互文，整套作品被称作"灰色的习作"；白银时代的俄国正大量吸收这脉象征主义，而《Бобэоби》1914 年收入配罗扎诺娃插图的石印手工书，也是"把画当音乐、把音乐当画"的同一套观念。<b>v1 的时代论据可以整段平移过来。</b></li>
+          <li><b>情绪色彩</b>：德彪西给《云》写的题解是"<b>天空不变的一面，云缓慢而庄严地移动，消融在略带白色调子的灰色里</b>"——几乎就是 «Вне протяжения жило Лицо» 的视觉版：一个不动、不占空间、慢慢淡掉的东西。它比 «Sirènes» 更冷、更非人，顺手把 v1 那个"塞壬太肉感"的偏差也修掉了。</li>
+          <li><b>节奏快慢</b>：回旋式（rotational）而非线性发展，动机循环出现、不做主题推进；速度一路 Modéré → Plus lent → Encore plus lent，越走越慢。没有脉搏、没有终点感，就是诗里"在延展之外"的听觉版；与 A 曲的明确快板完全反过来。</li>
+          <li><b>乐器音色</b>：分部弱音弦乐（divisi 震音／拨弦）、英国管一小段半音动机（第 5—10 小节）、单簧管与巴松的空五度、极轻的定音鼓与竖琴——全是雾状连绵织体，<b>零人声</b>。朗诵时不再有第二层元音和你的字音抢 200 Hz—4 kHz。</li>
+        </ul>
+        <span class="tag">1897–99 巴黎</span><span class="tag">纯器乐·零人声</span><span class="tag">弱音分部弦乐＋英国管</span><span class="tag">回旋式无脉搏</span><span class="tag">灰色·渐慢</span>
+      </div>
+
+      <div class="k">起止位置</div>
+      <div class="v">
+        <b>曲内：</b>从 0:00 起（分部弦乐的平行和弦一进来就是"画布"）；<b>避开中段 «Un peu animé» 推向的中央高潮（约 mm.64—79）</b>，在它之前收，总长约 2:30—3:30。朗诵偏长时，另取结尾 «Plus lent / Encore plus lent» 的消散段 60—90 秒作尾奏。<br>
+        <b>版本差异提醒：</b>Boulez／克利夫兰管弦版全曲 6:15，Barenboim／巴黎管弦版 8:35，同一段落时间码能差两分钟以上 → <b>一律以速度标记／小节定位，别照抄秒数。</b><br>
+        <b>对齐诗句：</b>0:00 起铺前五行五个造词（«Бобэ́оби / Вээо́ми / Пиээ́о / Лиэээ́й / Гзи-гзи-гзэ́о»）；英国管动机第一次回返处对齐第六行 «Так на холсте каких-то соответствий»（谜底开始揭开）；末句 «Вне протяжения жило Лицо» 落在一个长音或 «Encore plus lent» 的消散上，念完 3 秒后才开始收尾。
+      </div>
+
+      <div class="k">淡入淡出</div>
+      <div class="v">
+        淡入 <b>4—6 s</b> 等功率／指数慢起，要让人觉得"音乐一直都在，只是我们才听见"；淡出 <b>5—8 s</b>，尾巴与 «Лицо» 的余韵一起消失。<br>
+        这一首<b>尤其不能硬切</b>，也不能套 A 曲那种 150 ms 短淡入——那会立刻把静止感打破。
+      </div>
+
+      <div class="k">音量处理</div>
+      <div class="v">
+        垫底 <code>−18 ~ −22 dB</code>，无朗诵的纯音乐段 <code>−12 dB</code>，峰值保守到 <code>−6 dBFS</code>。<br>
+        <b>因为零人声，这里可以比 v1 宽松：</b><code>1—4 kHz</code> 只需轻削 1—2 dB、甚至不削，不必为躲另一层元音把中频挖空；<code>250—500 Hz</code> 轻削 2—3 dB 防糊即可。<br>
+        <b>不做强侧链</b>（一抽一吸会毁掉静止感）；<b>不要再叠混响</b>（原曲厅堂残响已很长）。<br>
+        现场扩声特别注意：《云》大量 pianissimo，别为了"让观众听见"把整体推高——<b>安静本身就是内容</b>。
+      </div>
+
+      <div class="k">适用场景</div>
+      <div class="v">
+        <b>最合适：</b>朗诵（对字音最友好的一首）、静帧／慢推镜视频、展陈与沉浸式现场（配灯光慢亮）、以及现有 2 页 PPT 的第 2 页——那页内嵌的 28 秒 «Вне протяжения» 原创 drone 就是同一思路，可叠用或沿用。<br>
+        <b>不适合：</b>需要节奏点、卡点剪辑、快切画面。<br>
+        <b>可检索替代描述：</b><code>pure orchestral / instrumental only, no vocals / muted divided strings + cor anglais / static rotational, no pulse / 50–60 BPM or free time / modal, whole-tone, open fifths / grey, cold, suspended / 2–4 min loop</code>；中文曲库搜「纯音乐 弱音弦乐 无鼓点 无旋律推进 灰色 静止 氛围铺底」。<b>检索务必带 <code>instrumental / no vocals</code></b>，否则很容易被推回带合唱的 «Sirènes» 版本。
+      </div>
+    </div>
+
+    <div class="warn">
+      <b>诚实说一处取舍：</b>换成纯器乐，丢掉的是 v1 "无词女声＝嘴唇在唱元音"那层最漂亮的字面同构，也少了一个能对齐第六行的明显声音事件；
+      换来的是"灰色画布、不动、消融"更贴末句，以及朗诵时零频谱冲突。<br>
+      另外《云》里英国管那个短小半音动机会周期性回来，是全曲唯一的"事件感"；<b>若嫌它太像在讲故事，就只取末尾 «Encore plus lent» 的消散段循环 60—90 秒</b>，几乎纯织体、无事件。
+    </div>
+  </div>
+
+  <h2><span class="n">02</span>两首怎么彼此区分</h2>
+  <p style="font-size:13.5px;color:var(--mut);margin:0 0 12px">前提：<b style="color:#7ad7c4">两首都是纯器乐、零人声</b>，区分靠时代、动静、音色，不靠"有没有唱"。</p>
+  <table>
+    <tr><th>维度</th><th>A ·《笑的咒语》／焰火</th><th>B ·《Бобэоби》／云</th></tr>
+    <tr><td>时代空气</td><td>1908—09 彼得堡，现代音乐晚会，未来主义前夜、佳吉列夫在场</td><td>1897—99 巴黎，象征主义／印象派尾声，"灰色的习作"</td></tr>
+    <tr><td>情绪</td><td>外向、爆裂、诙谐里带邪气（念咒，不是逗乐）</td><td>内向、悬置、冷观（看一张脸，不是抒情）</td></tr>
+    <tr><td>节奏</td><td>明确快板谐谑，短动机叠层，快—慢—快，约 4 min</td><td>Modéré → Plus lent → Encore plus lent，回旋式无脉搏，6—8.5 min 取一段</td></tr>
+    <tr><td>音色</td><td>点状金属亮色：短笛／三角铁／钟琴／钢片琴／6 圆号</td><td>连绵雾状：分部弱音弦乐／英国管／空五度木管／极轻定音鼓</td></tr>
+    <tr><td>结构对应</td><td>«смех» 词根裂变＝动机层叠；首尾重复＝A—A′ 回潮</td><td>五个造词＝五道笔触；"在延展之外"＝无节拍、无终止感</td></tr>
+    <tr><td>演唱声部</td><td>无 · 纯管弦乐，防爆音即可</td><td>无 · 纯器乐，频谱不撞，无需激进避让</td></tr>
+    <tr><td>一句话</td><td>时间里的连锁</td><td>空间之外的静止</td></tr>
+  </table>
+
+  <h2><span class="n">03</span>落地：版权这条最容易被忽略</h2>
+  <p style="font-size:14px;color:#d9d4dc;margin:0 0 16px">
+    大白话：<b>作曲公版 ≠ 录音公版</b>。德彪西 1918 年、斯特拉文斯基 1971 年去世，作曲层面在很多法域已进入公有领域（各法域保护期不同，欧盟比中国长）；
+    但你从 CD、流媒体扒下来的那<b>一张乐团录音</b>，是另一份受保护的作品。B 站、视频号、参赛提交上传时，平台识别的恰恰是那张录音——轻则静音，重则下架或影响商用授权。
+    改成纯器乐后还有一个实际好处：曲库里 <code>instrumental</code> 分类干净得多，不会再混进带合唱的版本。
+  </p>
+  <div class="cols">
+    <div class="box">
+      <h3>三条省事的路</h3>
+      <ol>
+        <li><b>找公共领域录音</b>：IMSLP、Musopen 等曲库里的历史／自制录音，或乐谱＋自录。注意选《夜曲》<b>第一乐章</b>，别下到第三乐章的合唱版。</li>
+        <li><b>按参数重做</b>：把上面两首当"审美参照"，请人／用合成器按同样的速度、配器与结构重录一版。你 PPT 里已有的 «Смеховорот»（24 s 全音阶拨奏由疏到密）与 «Вне протяжения»（28 s A1+E2 drone＋恰好 5 响钟声）<b>两段都是纯合成器音乐、零人声、零版权、已内嵌，直接拿来用就完全满足"纯音乐"</b>。</li>
+        <li><b>买曲库授权</b>：若用商业曲库，务必确认授权覆盖"古典曲目的改编录音"和公开传播／参赛／商用范围。</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>还需要你补充的信息</h3>
+      <ol>
+        <li><b>到底给哪个场景用</b>：朗诵／视频／现场／PPT？四者的裁切与音量完全不同，现在给的是"分场景两套参数"。</li>
+        <li><b>有没有定稿的人声</b>：时长、语速、俄文原诗还是中文译诗、哪里停顿。没有它，起止只能给"结构定位"，给不了精确秒数。</li>
+        <li><b>成片总时长与画面节点</b>：尤其造词瀑布、五个色点分别在第几秒出现。</li>
+        <li><b>发布渠道与版权边界</b>：校内朗诵／公开上传／参赛提交／商业演出。</li>
+        <li><b>播放设备</b>：手机外放、耳机还是剧场扩声，决定低频与动态余量（《云》尤其怕被推响）。</li>
+        <li><b>基调取向</b>：你希望《笑的咒语》是"欢快的笑"还是"咒语式的笑"？我按后者选曲；若按前者，得换成更轻快、带集市气的曲子。</li>
+        <li><b>是否替换 PPT 里那两段原创 WAV</b>：还是只在旁边加一层现成曲目——若坚持纯音乐，那两段天然合规。</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="end">
+    <b>最后留个问题给你：</b>如果《Заклятие смехом》不改任何字，只把配乐从「爆裂快板」换成「同样慢的 drone」，这首诗还像"笑"吗？
+    ——试一次你大概就能体会到：对 заумь 诗来说，<b>节奏不是伴奏，节奏本身就是词义</b>。<br>
+    反过来看这次修订也挺有意思：<b>去掉人声之后，B 曲反而更像那张"不在空间里的脸"了</b>——有时候少一层声音，意象反而更清楚。<br>
+    时间码均为常见录音版本的估算（《云》不同录音可差 2 分钟以上），请以速度标记／小节定位为准；曲名与作者信息核对自 IMSLP、Schott Music、MusicBrainz、IRCAM 曲目库。
+  </div>
+
+</div>
+</body>
+</html>

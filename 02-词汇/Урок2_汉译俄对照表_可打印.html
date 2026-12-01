@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Урок 2 · 汉译俄对照表（可打印）</title>
+<style>
+:root{
+  --bg:#0a0a0f;
+  --card:#14141b;
+  --card2:#1a1a24;
+  --line:#2a2a38;
+  --pink:#ff5fa2;
+  --pink-soft:rgba(255,95,162,.12);
+  --txt:#e8e8ef;
+  --body:#cfcfdb;
+  --dim:#9a9aae;
+  --dim2:#6e6e82;
+  --green:#3fbf8f;
+  --gold:#f2c464;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--body);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.6;font-size:15px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 70px}
+
+/* ---------- 工具条（打印时隐藏） ---------- */
+.toolbar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:16px 0 0;
+}
+button.print{
+  background:var(--pink-soft);border:1px solid var(--pink);color:var(--pink);
+  border-radius:8px;padding:9px 20px;font-size:14px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:.16s;
+}
+button.print:hover{background:rgba(255,95,162,.22)}
+.toolbar .hint{font-size:12.5px;color:var(--dim2)}
+
+/* ---------- 页眉 ---------- */
+header.hero{padding:30px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.kicker{
+  display:inline-block;font-size:11.5px;letter-spacing:.18em;color:var(--pink);
+  border:1px solid var(--pink);border-radius:99px;padding:3px 12px;margin-bottom:14px;
+}
+h1{font-size:29px;color:var(--txt);margin:0 0 6px;font-weight:700;line-height:1.35}
+.sub{font-size:14px;color:var(--dim);margin:0}
+.note{
+  margin:14px 0 0;font-size:13px;color:var(--dim2);
+  background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;
+}
+.note b{color:var(--gold);font-weight:600}
+
+/* ---------- 对照表 ---------- */
+table{width:100%;border-collapse:collapse;margin:0}
+thead th{
+  background:var(--card2);color:var(--txt);text-align:left;font-weight:600;
+  padding:10px 12px;border:1px solid var(--line);font-size:13px;letter-spacing:.04em;
+}
+tbody td{padding:10px 12px;border:1px solid var(--line);vertical-align:top;font-size:14px}
+tbody tr:nth-child(even){background:rgba(255,255,255,.017)}
+td.no{
+  width:38px;text-align:center;color:var(--pink);font-weight:700;
+  font-size:13px;font-variant-numeric:tabular-nums;
+}
+td.zh{width:31%;color:var(--body)}
+td.ru{
+  font-family:"Times New Roman",Georgia,serif;font-size:17px;line-height:1.65;
+  color:var(--txt);letter-spacing:.01em;
+}
+.alt{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:12.5px;color:var(--dim2);line-height:1.55;margin-top:5px;letter-spacing:0;
+}
+.alt em{font-style:normal;color:var(--dim)}
+mark{background:var(--pink-soft);color:var(--pink);padding:0 2px;border-radius:2px}
+
+/* ---------- 易错提示 ---------- */
+.pitfalls{
+  margin-top:26px;background:var(--card);border:1px solid var(--line);
+  border-left:3px solid var(--gold);border-radius:10px;padding:18px 22px;
+}
+.pitfalls h2{font-size:15.5px;color:var(--txt);margin:0 0 12px;font-weight:600}
+.pitfalls ol{margin:0;padding-left:20px;columns:2;column-gap:32px}
+.pitfalls li{font-size:13.5px;margin:0 0 8px;break-inside:avoid;line-height:1.6}
+.pitfalls li b{color:var(--gold);font-weight:600}
+.pitfalls .ru{font-family:"Times New Roman",Georgia,serif;color:var(--txt);font-size:14.5px}
+
+footer{
+  margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--dim2);line-height:1.9;
+}
+
+/* ================= 打印 ================= */
+@page{size:A4 portrait;margin:14mm 13mm 15mm}
+@media print{
+  html,body{background:#fff !important;color:#000 !important;font-size:10.5pt;line-height:1.45}
+  .wrap{max-width:none;padding:0}
+  .toolbar,.hint{display:none !important}
+  header.hero{padding:0 0 4mm;border-bottom:1.5pt solid #000;margin-bottom:4mm}
+  .kicker{border:1px solid #000;color:#000;padding:1px 8px;margin-bottom:2.5mm;font-size:8pt}
+  h1{color:#000;font-size:17pt;margin:0 0 1.5mm}
+  .sub{color:#333;font-size:9pt}
+  .note{background:#fff;border:1px solid #aaa;color:#333;font-size:8.5pt;padding:2mm 3mm;margin-top:2.5mm}
+  .note b{color:#000}
+  thead th{
+    background:#fff !important;color:#000 !important;
+    border:1px solid #888 !important;font-size:9pt;padding:1.6mm 2mm;
+  }
+  thead{display:table-header-group}
+  tbody td{border:1px solid #bbb !important;color:#000 !important;padding:1.6mm 2mm;font-size:10pt}
+  tbody tr:nth-child(even){background:#fff !important}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  td.no{color:#000 !important;width:8mm;font-size:9pt}
+  td.zh{width:31%}
+  td.ru{color:#000 !important;font-size:11.5pt;line-height:1.4}
+  .alt{color:#444 !important;font-size:8.5pt;margin-top:1mm}
+  .alt em{color:#444 !important}
+  mark{background:#fff !important;color:#000 !important;padding:0}
+  .pitfalls{
+    background:#fff !important;border:1px solid #888;border-left:2pt solid #000;
+    border-radius:0;padding:3mm 4mm;margin-top:5mm;break-inside:avoid;
+  }
+  .pitfalls h2{color:#000;font-size:10.5pt;margin:0 0 2mm}
+  .pitfalls ol{columns:2;column-gap:8mm;padding-left:5mm}
+  .pitfalls li{font-size:8.8pt;color:#000;margin-bottom:1.5mm}
+  .pitfalls li b,.pitfalls .ru{color:#000 !important}
+  footer{color:#444 !important;border-top:1px solid #aaa;margin-top:4mm;padding-top:2mm;font-size:8pt}
+}
+@media (max-width:720px){
+  .wrap{padding:0 14px 50px}
+  h1{font-size:23px}
+  td.ru{font-size:15.5px}
+  .pitfalls ol{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="toolbar">
+  <button class="print" onclick="window.print()">🖨 打印 / 另存为 PDF</button>
+  <span class="hint">A4 纵向 · 打印时自动切换为白底黑字，重音保留 · 共 29 条</span>
+</div>
+
+<header class="hero">
+  <span class="kicker">УРОК 2 · 汉译俄对照表</span>
+  <h1>29 条短语 / 句子 · 中俄对照</h1>
+  <p class="sub">用词对齐教材本课生词表（含 «на пе́рвый взгляд»、«полтора́»、«шёпотом»、«вряд ли»、«сообщи́ть» 等）</p>
+  <p class="note"><b>重音读法</b>：<span style="font-family:'Times New Roman',Georgia,serif;font-size:15px">´</span> 标在重读元音后，例如 <span style="font-family:'Times New Roman',Georgia,serif;font-size:15px">па́па</span>、<span style="font-family:'Times New Roman',Georgia,serif;font-size:15px">реше́ние</span>；<b>ё 永远重读，不另标</b>。单音节词（вряд、днях 等）不标。灰字小行为备选译法，不属于必背内容。</p>
+</header>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align:center">#</th>
+      <th>中文原文</th>
+      <th>俄语译文（带重音）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="no">1</td><td class="zh">像爸爸一样</td><td class="ru">как па́па<div class="alt"><em>部位像爸爸的</em>：как у па́пы　<em>长得像</em>：похо́ж на па́пу</div></td></tr>
+    <tr><td class="no">2</td><td class="zh">阴天（时）</td><td class="ru">в па́смурную пого́ду<div class="alt">或：па́смурным днём</div></td></tr>
+    <tr><td class="no">3</td><td class="zh">浓密的络腮胡</td><td class="ru">густа́я борода́<div class="alt">更形象：окла́дистая борода́</div></td></tr>
+    <tr><td class="no">4</td><td class="zh">爸爸（总是）一头短发。</td><td class="ru">У па́пы всегда́ коро́ткие во́лосы.<div class="alt"><em>不能写</em>：Па́па коро́ткие во́лосы</div></td></tr>
+    <tr><td class="no">5</td><td class="zh">爸爸的耳朵</td><td class="ru">па́пины у́ши<div class="alt">或：у́ши па́пы（偏书面）</div></td></tr>
+    <tr><td class="no">6</td><td class="zh">体格健壮</td><td class="ru">кре́пкое телосложе́ние<div class="alt">形容人：челове́к кре́пкого телосложе́ния</div></td></tr>
+    <tr><td class="no">7</td><td class="zh">热爱体育运动</td><td class="ru">увлека́ться спо́ртом<div class="alt"><em>≠</em> занима́ться спо́ртом（锻炼身体）</div></td></tr>
+    <tr><td class="no">8</td><td class="zh">健康生活（方式）</td><td class="ru">здоро́вый о́браз жи́зни<div class="alt">缩略 ЗОЖ；中文可省「方式」，俄语必须补出</div></td></tr>
+    <tr><td class="no">9</td><td class="zh">主要的兴趣爱好</td><td class="ru">гла́вное увлече́ние<div class="alt">两者并列时：основны́е интере́сы и увлече́ния</div></td></tr>
+    <tr><td class="no">10</td><td class="zh">从侧面观察自己</td><td class="ru">смотре́ть на себя́ со стороны́<div class="alt"><em>≠</em> ви́деть себя́ в про́филь（真·看侧脸）</div></td></tr>
+    <tr><td class="no">11</td><td class="zh">想象</td><td class="ru">представля́ть себе́<div class="alt">或：вообража́ть（带幻想色彩）／ воображе́ние（名）</div></td></tr>
+    <tr><td class="no">12</td><td class="zh">给某人留下……印象</td><td class="ru">производи́ть / произвести́ впечатле́ние на кого́<div class="alt"><em>接格</em>：на + 宾格，不是 кому́</div></td></tr>
+    <tr><td class="no">13</td><td class="zh">稀有书籍</td><td class="ru">ре́дкие кни́ги<div class="alt">«редкая книга» 即图书馆「珍本／善本」</div></td></tr>
+    <tr><td class="no">14</td><td class="zh">仿佛</td><td class="ru">как бу́дто<div class="alt">或：сло́вно（更文学）、бу́дто</div></td></tr>
+    <tr><td class="no">15</td><td class="zh">生活了数十年</td><td class="ru">прожи́ть не́сколько десятиле́тий<div class="alt"><em>体</em>：完成体 прожи́ть 才带出「了」</div></td></tr>
+    <tr><td class="no">16</td><td class="zh">国家图书馆</td><td class="ru">Госуда́рственная библиоте́ка<div class="alt">专名见下方「易错」；俄语机构名只首词大写</div></td></tr>
+    <tr><td class="no">17</td><td class="zh">未必</td><td class="ru">вряд ли<div class="alt">委婉推测；本身已含否定，不再加 не</div></td></tr>
+    <tr><td class="no">18</td><td class="zh">习惯小声说话</td><td class="ru">привы́кнуть говори́ть шёпотом<div class="alt">或 ти́хо；шёпотом 是工具格当副词用</div></td></tr>
+    <tr><td class="no">19</td><td class="zh">某人发生不幸</td><td class="ru">С ним случи́лось несча́стье.<div class="alt">或：У него́ несча́стье；<em>不能写</em> он случи́лся</div></td></tr>
+    <tr><td class="no">20</td><td class="zh">定制墓碑</td><td class="ru">заказа́ть па́мятник на моги́лу<div class="alt">更精确：заказа́ть надгро́бие；俄殡葬业通用前一种</div></td></tr>
+    <tr><td class="no">21</td><td class="zh">乍一看</td><td class="ru">на пе́рвый взгляд<div class="alt"><em>≠</em> с пе́рвого взгля́да（一眼就／一见钟情）</div></td></tr>
+    <tr><td class="no">22</td><td class="zh">作出决定</td><td class="ru">приня́ть реше́ние<div class="alt"><em>不能写</em> сде́лать реше́ние</div></td></tr>
+    <tr><td class="no">23</td><td class="zh">某人没有意愿做（什么）</td><td class="ru">У него́ нет жела́ния (+ 不定式)<div class="alt">口语：Ему́ не хо́чется (+ 不定式)</div></td></tr>
+    <tr><td class="no">24</td><td class="zh">图书索引部</td><td class="ru">библиографи́ческий отде́л<div class="alt"><em>≠</em> библиоте́чный（图书馆的）；现多称 информацио́нно-библиографи́ческий отде́л</div></td></tr>
+    <tr><td class="no">25</td><td class="zh">书占据了书架一米半的地方。</td><td class="ru">Кни́ги занима́ют полтора́ ме́тра по́лки.<div class="alt">删虚词「地方」；полтора́ + 单数属格；结果义用 заня́ли</div></td></tr>
+    <tr><td class="no">26</td><td class="zh">近日</td><td class="ru">на днях<div class="alt">双向：近几天已发生 / 未来几天，靠动词时体消歧</div></td></tr>
+    <tr><td class="no">27</td><td class="zh">及时告知某人某事</td><td class="ru">своевре́менно сообщи́ть кому́ что (о чём)<div class="alt"><em>接格</em>：кому́ + 与格；或 сообщи́ть о чём</div></td></tr>
+    <tr><td class="no">28</td><td class="zh">成百上千名学者都得益于他的才华、知识和勤劳</td><td class="ru">Со́тни и ты́сячи учёных обяза́ны свои́ми успе́хами его́ тала́нту, зна́ниям и трудолю́бию.<div class="alt">明白话版：…доби́лись успе́ха благодаря́ его́ тала́нту, зна́ниям и трудолю́бию.</div></td></tr>
+    <tr><td class="no">29</td><td class="zh">在世时，生前</td><td class="ru">при жи́зни<div class="alt">或 ещё при жи́зни；用于已故者；临死前那段时间是 до сме́рти</div></td></tr>
+  </tbody>
+</table>
+
+<div class="pitfalls">
+  <h2>最容易踩的 6 个坑（打印保留）</h2>
+  <ol>
+    <li><b>人 → 状语</b>：4 / 19 / 23 三句同构，中文「人做主语」，俄语一律 <span class="ru">У кого́…</span> / <span class="ru">С кем…</span>。</li>
+    <li><b>«给某人» 不是与格</b>：12 是 <span class="ru">на кого́</span>（宾格），27 才是 <span class="ru">кому́</span>（与格）。</li>
+    <li><b>一个前置词之差</b>：21 <span class="ru">на пе́рвый взгляд</span> ≠ <span class="ru">с пе́рвого взгля́да</span>。</li>
+    <li><b>固定搭配不能造</b>：22 <span class="ru">приня́ть реше́ние</span>，不是 сде́лать；13 <span class="ru">ре́дкий</span>（数量少）≠ необыкнове́нный（评价高）。</li>
+    <li><b>体</b>：15 <span class="ru">прожи́ть</span> 完成体带出「了」；25 表状态用 <span class="ru">занима́ют</span>，表结果才用 <span class="ru">заня́ли</span>。</li>
+    <li><b>专名</b>：16 莫斯科 РГБ / 圣彼得堡 РНБ / 中国国图 <span class="ru">Национа́льная библиоте́ка Кита́я</span>，三者别混。</li>
+  </ol>
+</div>
+
+<footer>
+  来源：教材 Урок 2 汉译俄词组练习（图片 29 条，第 29 条后的「分节符（连续）」为 Word 版式标记，不译）。<br>
+  用词与《俄语单词详解 · Урок 2》《俄语生词记忆策略与计划》的 51 词表一致 · 2026-11-04
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>两套「出厂设置」· 中英思维差异与汉译英</title>
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --card:#14141b;
+    --card2:#1a1a24;
+    --line:#2a2a38;
+    --pink:#ff5fa2;
+    --pink-soft:rgba(255,95,162,.12);
+    --txt:#e8e8ef;
+    --body:#cfcfdb;
+    --dim:#9a9aae;
+    --dim2:#6e6e82;
+    --green:#3fbf8f;
+    --gold:#f2c464;
+    --blue:#7aa2ff;
+    --teal:#4dd0c1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--body);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+    line-height:1.95;
+    padding:0 24px 90px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .en{
+    font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--teal);letter-spacing:.01em;
+  }
+  code{
+    font-family:"SF Mono",Consolas,"Courier New",monospace;
+    font-size:12.5px;background:#20121b;color:var(--pink);
+    padding:1px 6px;border-radius:4px;border:1px solid rgba(255,95,162,.18);
+  }
+  b,strong{color:var(--txt);font-weight:700}
+
+  #bar{
+    position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--pink),#ff8fc0);
+    z-index:99;transition:width .1s linear;
+  }
+
+  .layout{max-width:1100px;margin:0 auto;display:flex;gap:44px;align-items:flex-start}
+
+  aside{
+    position:sticky;top:34px;width:214px;flex:0 0 214px;
+    padding-top:56px;font-size:13px;
+  }
+  aside .toc-title{
+    font-size:11px;letter-spacing:.16em;color:var(--dim2);
+    margin-bottom:12px;padding-left:12px;
+  }
+  aside a{
+    display:block;color:var(--dim2);text-decoration:none;
+    padding:6px 12px;border-left:2px solid transparent;
+    line-height:1.5;transition:all .18s;margin-bottom:2px;
+  }
+  aside a:hover{color:var(--txt)}
+  aside a.on{color:var(--pink);border-left-color:var(--pink);background:var(--pink-soft)}
+
+  main{flex:1;min-width:0;max-width:800px;padding-top:56px}
+
+  header.hero{margin-bottom:44px}
+  .kicker{
+    display:inline-block;font-size:11.5px;letter-spacing:.18em;
+    color:var(--pink);border:1px solid rgba(255,95,162,.35);
+    background:var(--pink-soft);border-radius:999px;
+    padding:4px 14px;margin-bottom:20px;
+  }
+  h1{
+    font-size:38px;font-weight:800;letter-spacing:-.8px;
+    line-height:1.35;margin-bottom:16px;color:var(--txt);
+  }
+  h1 em{font-style:normal;color:var(--pink)}
+  .lead{font-size:15.5px;color:var(--dim);max-width:680px;margin-bottom:22px}
+  .honest{
+    background:var(--card);border:1px dashed var(--line);border-radius:10px;
+    padding:14px 18px;font-size:13px;color:var(--dim);line-height:1.85;
+  }
+  .honest b{color:var(--pink)}
+
+  section{margin-bottom:56px;scroll-margin-top:28px}
+  .sec-num{
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:12px;color:var(--pink);letter-spacing:.1em;
+    margin-bottom:6px;
+  }
+  h2{
+    font-size:25px;font-weight:800;color:var(--txt);
+    letter-spacing:-.3px;line-height:1.5;margin-bottom:8px;
+  }
+  h2 .sub{display:block;font-size:13.5px;font-weight:400;color:var(--dim2);margin-top:6px;letter-spacing:0}
+  .rule{height:1px;background:linear-gradient(90deg,var(--pink),transparent 70%);margin:14px 0 24px;opacity:.5}
+
+  h3{
+    font-size:17.5px;font-weight:700;color:var(--txt);
+    margin:34px 0 12px;padding-left:12px;
+    border-left:3px solid rgba(255,95,162,.6);line-height:1.6;
+  }
+  p{margin-bottom:15px;font-size:15.5px}
+  ul,ol{margin:0 0 16px 0;padding-left:22px}
+  li{font-size:15.5px;margin-bottom:9px}
+  li::marker{color:var(--pink)}
+
+  .story{
+    background:linear-gradient(160deg,rgba(255,95,162,.07),rgba(20,20,27,.6) 55%);
+    border:1px solid rgba(255,95,162,.25);
+    border-radius:14px;padding:26px 28px;margin:22px 0 28px;
+  }
+  .story .st-title{
+    font-size:12px;letter-spacing:.14em;color:var(--pink);
+    margin-bottom:14px;font-weight:700;
+  }
+  .story p{font-size:15px;margin-bottom:13px}
+  .story p:last-child{margin-bottom:0}
+
+  .quote-line{
+    background:var(--card2);border:1px solid var(--line);
+    border-left:2px solid var(--teal);border-radius:0 8px 8px 0;
+    padding:13px 16px;margin:14px 0;font-size:14px;line-height:1.85;
+  }
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  .split .box{
+    background:var(--card2);border:1px solid var(--line);
+    border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.8;
+  }
+  .split .box .who{
+    font-size:11.5px;letter-spacing:.1em;color:var(--dim2);
+    display:block;margin-bottom:6px;
+  }
+  .split .box.cn{border-left:2px solid var(--pink)}
+  .split .box.en-side{border-left:2px solid var(--teal)}
+  .split .box.cn .who{color:var(--pink)}
+  .split .box.en-side .who{color:var(--teal)}
+
+  .callout{
+    background:rgba(255,95,162,.055);
+    border-left:3px solid var(--pink);
+    border-radius:0 10px 10px 0;
+    padding:15px 20px;margin:20px 0;
+    font-size:14.5px;line-height:1.9;color:#d8d8e4;
+  }
+  .callout .lb{
+    display:block;font-size:11.5px;letter-spacing:.12em;
+    color:var(--pink);font-weight:700;margin-bottom:6px;
+  }
+  .callout b{color:var(--txt)}
+  .callout.warn{
+    background:rgba(242,196,100,.06);border-left-color:var(--gold);
+  }
+  .callout.warn .lb{color:var(--gold)}
+
+  blockquote{
+    border-left:2px solid var(--line);
+    padding:4px 0 4px 18px;margin:18px 0;
+    color:var(--dim);font-size:14.5px;
+  }
+
+  .tw{overflow-x:auto;margin:20px 0 26px}
+  table{
+    width:100%;border-collapse:collapse;font-size:13.5px;
+    background:var(--card);border-radius:10px;overflow:hidden;
+  }
+  th{
+    background:var(--card2);color:var(--pink);
+    font-size:12px;font-weight:700;letter-spacing:.05em;
+    text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  td{
+    padding:11px 14px;border-bottom:1px solid rgba(42,42,56,.6);
+    color:var(--body);vertical-align:top;line-height:1.75;
+  }
+  tr:last-child td{border-bottom:none}
+  td.num{font-family:"SF Mono",Consolas,monospace;color:var(--pink);white-space:nowrap}
+  td .en{font-style:normal}
+  .hl{background:rgba(255,95,162,.07)}
+
+  .scene{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:0;margin:26px 0;overflow:hidden;
+  }
+  .scene-head{
+    display:flex;align-items:center;gap:12px;
+    padding:15px 22px;background:var(--card2);
+    border-bottom:1px solid var(--line);
+  }
+  .scene-no{
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:12px;color:var(--pink);font-weight:700;
+    border:1px solid rgba(255,95,162,.4);background:var(--pink-soft);
+    border-radius:6px;padding:1px 8px;
+  }
+  .scene-head .st{font-size:16px;font-weight:700;color:var(--txt)}
+  .scene-body{padding:20px 22px 22px}
+  .cn-line{
+    font-size:15.5px;color:var(--txt);margin-bottom:18px;
+    padding-left:12px;border-left:2px solid var(--pink);
+  }
+  .cn-line small{display:block;font-size:11.5px;color:var(--dim2);letter-spacing:.1em;margin-bottom:3px}
+  .bad,.good{
+    border-radius:9px;padding:13px 16px;margin-bottom:12px;
+    font-size:14px;line-height:1.85;
+  }
+  .bad{background:rgba(224,82,99,.07);border:1px solid rgba(224,82,99,.28)}
+  .good{background:rgba(63,191,143,.07);border:1px solid rgba(63,191,143,.28)}
+  .bad .mark{color:#e05263;font-weight:700;font-size:12px;letter-spacing:.08em;display:block;margin-bottom:5px}
+  .good .mark{color:var(--green);font-weight:700;font-size:12px;letter-spacing:.08em;display:block;margin-bottom:5px}
+  .bad .en{color:#f0a8b2}
+  .good .en{color:#9fe3c8}
+  .el{display:block;margin-bottom:6px}
+  .why{font-size:13px;color:var(--dim);margin:6px 0 0 0}
+  .law{
+    margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);
+    font-size:14px;color:#d8d8e4;
+  }
+  .law b{color:var(--pink)}
+
+  .players{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .players .lab{font-size:12px;color:var(--pink)}
+  audio{height:34px;filter:invert(.9) hue-rotate(280deg) saturate(1.4)}
+
+  .steps{counter-reset:st;margin:22px 0}
+  .step{position:relative;padding:0 0 0 46px;margin-bottom:26px}
+  .step::before{
+    counter-increment:st;content:counter(st);
+    position:absolute;left:0;top:2px;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--pink-soft);border:1px solid rgba(255,95,162,.4);
+    color:var(--pink);font-size:14px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .step h4{font-size:16px;color:var(--txt);margin-bottom:7px;font-weight:700}
+  .step p{font-size:14.5px;margin-bottom:8px}
+
+  .checklist{
+    background:linear-gradient(160deg,rgba(255,95,162,.07),transparent 60%);
+    border:1px solid rgba(255,95,162,.3);
+    border-radius:14px;padding:26px 28px;margin:24px 0;
+  }
+  .checklist ol{padding-left:0;list-style:none;counter-reset:ck;margin-bottom:0}
+  .checklist li{
+    counter-increment:ck;position:relative;padding-left:38px;
+    font-size:14.5px;margin-bottom:13px;color:#d8d8e4;
+  }
+  .checklist li::before{
+    content:counter(ck);position:absolute;left:0;top:3px;
+    width:23px;height:23px;border-radius:50%;
+    background:var(--pink-soft);border:1px solid rgba(255,95,162,.35);
+    color:var(--pink);font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .checklist li b{color:var(--txt)}
+
+  .ending{
+    background:linear-gradient(135deg,rgba(255,95,162,.1),rgba(20,20,27,.5) 65%);
+    border:1px solid rgba(255,95,162,.35);
+    border-radius:16px;padding:30px 32px;margin:34px 0;
+  }
+  .ending p{font-size:15.5px;color:#dfdde8}
+  .ending p:last-child{margin-bottom:0}
+  .ending .big{
+    font-size:19px;font-weight:800;color:var(--pink);
+    line-height:1.7;margin-bottom:14px;letter-spacing:-.2px;
+  }
+
+  .refs{font-size:12.5px;color:var(--dim2);line-height:1.9}
+  .refs b{color:var(--dim);font-weight:600}
+
+  footer{
+    margin-top:52px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--dim2);text-align:center;line-height:2;
+  }
+  footer a{color:var(--dim);text-decoration:none;border-bottom:1px dotted var(--line)}
+  footer a:hover{color:var(--pink)}
+
+  @media(max-width:900px){
+    aside{display:none}
+    main{max-width:100%}
+    body{padding:0 18px 70px}
+    h1{font-size:29px}
+    h2{font-size:21px}
+    .split{grid-template-columns:1fr}
+    .story,.checklist,.ending{padding:20px 20px}
+    .scene-body{padding:18px 18px}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="layout">
+
+  <aside>
+    <div class="toc-title">目录</div>
+    <a href="#s0" class="on">00 开场 · 一封没人看懂的客套</a>
+    <a href="#s1">01 从王力到 Kaplan</a>
+    <a href="#s2">02 加厚 · 差异是被历史造出来的</a>
+    <a href="#s3">03 五条差异轴</a>
+    <a href="#s4">04 四个场景对译</a>
+    <a href="#s5">05 五个操作动作</a>
+    <a href="#s6">06 自检表与结语</a>
+  </aside>
+
+  <main>
+
+    <header class="hero">
+      <span class="kicker">ENGLISH · 教学长文</span>
+      <h1>两套「出厂设置」<br><em>中英思维差异，与汉译英的转换逻辑</em></h1>
+      <p class="lead">从王力、吕叔湘、连淑能、潘文国，到 Li &amp; Thompson、Nida、Pinkham；从 1066 年诺曼征服、印刷术与词典标准化，到四个场景的十六句对译。不谈玄学，只谈明天就能用上的东西。</p>
+      <div class="honest">
+        <b>阅读须知：</b>这一篇比俄语版更厚——因为中英这对组合的<b>历史渊源确实更长</b>：两种语言分属不同语系，各自被历史事件改造过，而这些改造的痕迹今天还留在每一个句子里。但有一条始终不变：<b>文中所有「中文如何、英文如何」，都应读作「默认设置的差别」，不是规则。</b>中文里也有高度衔接的段落，英文口语里也有什么都不点明的句子。我们谈的是概率，不是铁律。
+      </div>
+    </header>
+
+    <!-- ================= 00 ================= -->
+    <section id="s0">
+      <div class="sec-num">00 / 开场</div>
+      <h2>这封邮件里没有一个错词，但对方什么也没看懂</h2>
+      <div class="rule"></div>
+
+      <p>先讲一个每周五下午都在发生的事。</p>
+
+      <div class="story">
+        <div class="st-title">周五 17:00 · 某中国制造企业 vs 英国客户 · 第三次邮件往返</div>
+        <p>一批货要延期。英方项目经理连着两封邮件追问交期，中方项目经理需要回一个「说法」。他斟酌了二十分钟，写下这段话：</p>
+        <div class="quote-line">
+          <span class="en">We fully understand your concern. We are now making every effort to push the work forward, and we sincerely hope you can understand our difficulties and give us more time. Thank you for your kind understanding.</span>
+          <div class="players">
+            <span class="lab">朗读</span><audio controls preload="none" src="audio_en/e23.mp3"></audio>
+            <span class="lab">慢速</span><audio controls preload="none" src="audio_en/e23_slow.mp3"></audio>
+          </div>
+        </div>
+        <p>这封信<b>语法零错误</b>，用词体面，<code>fully</code>、<code>sincerely</code>、<code>every effort</code>、<code>kind understanding</code> 四个词全在表达诚恳。</p>
+        <p>当天晚上，英方 PM 在内部频道对同事说了一句话：<b>"They still haven't told me anything. Is it three days or three weeks? And who owns it?"</b> —— 然后他把这件事升级到了双方高层的电话会。</p>
+        <p>中方经理很委屈：<b>「我态度这么好，怎么就变成不专业了？」</b></p>
+      </div>
+
+      <div class="split">
+        <div class="box cn">
+          <span class="who">中方心里的话</span>
+          我已经说了「理解你的关切」「我们在尽全力」「希望你能体谅」——该给的客气一样没少。加上「感谢你的理解」，把姿态放得很低了。他还要我怎样？难道要我指天发誓吗？
+        </div>
+        <div class="box en-side">
+          <span class="who">英方心里的话</span>
+          他一个数字都没给。<code>making every effort</code> 不是进度，<code>hope you can understand</code> 不是方案。我需要三样东西：<b>谁负责、什么时候、到什么程度</b>。他一样都没说。
+        </div>
+      </div>
+
+      <p>两个人都没错。<b>中文把诚意装在形容词里，英文把诚意装在坐标里。</b></p>
+
+      <p>注意这里最要命的一点：那四个客气词<b>不是废话，它们是中文交际里真正在干活的部件</b>——「我们在尽全力」是在表明态度，「希望您理解」是在请求宽限，「感谢理解」是在给对方面子。中文读者读到这四个词，就自动推算出「大概要延一点，对方很抱歉，我别逼太紧」。<b>这一段推算，是读者自己完成的。</b></p>
+
+      <p>而英文读者不会做这段推算。他等着你把结论写出来，你没写，他就认为<b>你还没有结论</b>。</p>
+
+      <p>这篇文章要处理的，就是这类东西：它不在单词表里，不在语法书里，但它决定了你写的英文是「被读完」还是「被读烦」。</p>
+    </section>
+
+    <!-- ================= 01 ================= -->
+    <section id="s1">
+      <div class="sec-num">01 / 坐标系</div>
+      <h2>别人怎么解释这件事：从王力到 Kaplan<span class="sub">先把散落的观点收成一份能引用的清单</span></h2>
+      <div class="rule"></div>
+
+      <h3>1.1　先把两个词说清楚</h3>
+
+      <div class="callout">
+        <span class="lb">术语定义 · 形合 / 意合</span>
+        <b>形合（hypotaxis）</b>：借助语言形式手段（连接词、关系词、分词、介词、形态变化）实现连接，重在语句形式上的接应。<br>
+        <b>意合（parataxis）</b>：借助意义与逻辑联系实现连接，重在行文意义上的连贯。<br>
+        —— 依据刘宓庆《新编汉英对比与翻译》（2006）的界定；而这对中文译名，是<b>王力在《中国语法理论》（1944）里首创的</b>。他当时的判断是：意合在欧洲语言里是变态，在汉语里是常态。
+      </div>
+
+      <p>奈达（Eugene Nida）在 <i>Translating Meaning</i>（1982）里给了一句被引用到烂的话：就英语和汉语而言，最重要的语言学区别就是 hypotaxis 与 parataxis 之别。这句话常被转述成「汉语没有形合」——<b>那是误读</b>。他说的是「最重要的区别是这两者的<b>对照</b>」，不是说汉语里不存在形合手段。这个区别是程度的，不是有无的。</p>
+
+      <h3>1.2　国内：谁说过什么</h3>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:12%">学者</th><th style="width:20%">著作 / 年份</th><th style="width:38%">核心命题</th><th style="width:30%">对译者最有用的那一条</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>王力</b></td>
+              <td>《中国语法理论》1944</td>
+              <td>汉语复句可以不用连词，关系由意义确定；意合在汉语是常态</td>
+              <td>别急着给中文每个逗号补 <code>and</code>——先看那两个小句到底什么关系</td>
+            </tr>
+            <tr>
+              <td><b>吕叔湘</b></td>
+              <td>《汉语语法分析问题》1979</td>
+              <td>「汉语口语里特多流水句，一个小句接一个小句，很多地方可断可连」</td>
+              <td><b>断句是译者的第一个决策</b>，不是排版问题</td>
+            </tr>
+            <tr class="hl">
+              <td><b>连淑能</b></td>
+              <td>《英汉对比研究》1993</td>
+              <td>十对范畴：综合语与分析语、聚集与流散、形合与意合、繁复与简短、物称与人称、被动与主动、静态与动态、抽象与具体、间接与直接、替换与重复</td>
+              <td>第 03 章那张差异轴表的直接来源；<b>「树状与竹状」不在他这里，见下</b></td>
+            </tr>
+            <tr>
+              <td><b>潘文国</b></td>
+              <td>《汉英语对比纲要》1997</td>
+              <td>汉语＝语义型 / 音足型，英语＝形态型 / 形足型；<b>英语是树式结构，汉语是竹式结构</b>；汉语向左扩展、英语向右扩展</td>
+              <td>为什么中文一句话可以没有动词而英文不行；为什么英文的背景要往右挂</td>
+            </tr>
+            <tr>
+              <td><b>刘宓庆</b></td>
+              <td>《新编汉英对比与翻译》2006</td>
+              <td>意合—形合是汉英语段间的<b>异质性特征</b>；汉语重主体性叙述，英语倾向客体性描述</td>
+              <td>「物称主语」这条的依据：为什么英文爱让东西当主语</td>
+            </tr>
+            <tr>
+              <td><b>申小龙</b></td>
+              <td>《中国句型文化》1988</td>
+              <td>汉语句子按逻辑事理横向铺排，是「散点透视」；西语以定式动词为焦点，是「焦点透视」；概括为「句读本位、逻辑铺排、意尽为界」</td>
+              <td>画面感最强的比喻——<b>但老一辈并不都买账，见 1.5</b></td>
+            </tr>
+            <tr>
+              <td><b>Pinkham</b></td>
+              <td><i>The Translator's Guide to Chinglish</i>《中式英语之鉴》2000</td>
+              <td>中式英语的主要病灶：多余名词与动词、多余修饰语、同义孪生、重复指代、<b>名词肿胀</b>、悬垂修饰、逻辑连接词缺失</td>
+              <td>最可直接执行的一本；第 05 章有两个动作直接来自她</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.3　国外：几条经典理论</h3>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:24%">理论</th><th style="width:16%">出处</th><th style="width:60%">命题与备注</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>主语显著 / 话题显著</td>
+              <td>Li &amp; Thompson 1976</td>
+              <td>按 ±topic / ±subject 四分：<b>英语＝主语显著，汉语＝话题显著</b>。汉语可以先摆处所、对象、受事，主语不必与动词有施动关系。<b>修正见 03 章末</b></td>
+            </tr>
+            <tr>
+              <td>意合 / 形合</td>
+              <td>Nida 1982</td>
+              <td>英汉最重要的语言学区别。<b>是程度对照，不是有无之别</b></td>
+            </tr>
+            <tr>
+              <td>作者负责 / 读者负责</td>
+              <td>Hinds 1987</td>
+              <td>英语＝作者负责（写清楚是作者的事）；日语＝读者负责。<b>⚠ 他并没有把现代汉语判为读者负责——见 1.4</b></td>
+            </tr>
+            <tr>
+              <td>高语境 / 低语境</td>
+              <td>Hall 1959 / 1976</td>
+              <td>高语境：信息留在语境里；低语境：信息必须编码进语言。<b>是连续体不是二分；2008 年有元分析认为它缺少实证支持</b></td>
+            </tr>
+            <tr>
+              <td>对比修辞（螺旋 vs 直线）</td>
+              <td>Kaplan 1966</td>
+              <td>≈600 篇二语作文的图示归纳：英语议论文直线推进，东方语言「绕着主题转」。<b>争议最大，见 1.4</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.4　两处必须打折的地方</h3>
+
+      <div class="callout warn">
+        <span class="lb">打折一 · 那张最有名的螺旋图，今天该怎么用</span>
+        Kaplan 1966 那篇文章影响极大，但它的问题也很硬：<b>①</b> 样本是<b>二语学生的英语作文</b>，却反过来推断其母语的修辞传统；<b>②</b> 分析粗糙、分类过宽；<b>③</b> 把英语放在「直线、清晰」的位置，其他传统就自动成了「偏离」，这个框架本身带着英语中心主义；<b>④</b> Kaplan 本人在 1987 年把强决定论改成弱版本——所有修辞模式在任何语言里都可能出现，只是各文化对某种模式<b>有偏好</b>，他甚至自嘲那篇是「涂鸦之作」。<br>
+        <b>但它带来的那条观察依然有效</b>：英语议论文的段落确实普遍把论点放在段首。<b>把它当成一条有启发、欠证据的观察来用，而不是当成证明。</b>
+      </div>
+
+      <div class="callout warn">
+        <span class="lb">打折二 · 「Hinds 说中文是读者负责语言」——这句话至少错了两处</span>
+        网上几乎所有讲汉英思维差异的文章都这么写。但 Hinds 1987 的原文：<b>谈的是日语</b>。对汉语，他明确写的是——<b>文言偏读者负责，而现代汉语由于百年来对西方语言的开放，正在向作者负责移动</b>。而且他这个判断的依据，只是<b>单篇文言文本与其今译的对比</b>，这一点被 Scollon &amp; Scollon（2000）直接点破。<br>
+        <b>但这不妨碍它有用</b>：因为「意在言外」「回味」「画龙点睛」这套中文审美标准确实存在，只是<b>它的证据不在 Hinds 那里，而在中文自己的文章学传统里</b>——《文心雕龙》以来的章法、「起承转合」的结构观、以及「说破了就没味道」的评语习惯。
+      </div>
+
+      <h3>1.5　一桩学界公案：提出者之外，前辈并不买账</h3>
+
+      <p>申小龙提出「散点透视」后，<b>吕叔湘在 1990 年 2 月 15 日给他的信里明确表示这个说法欠妥</b>：</p>
+
+      <blockquote>按照生理学讲视觉，必须有焦点才能成像……中国画与西洋画的不同，不是一个有焦点、一个没有焦点，一个是「散点」，而是一个是焦点固定，一个是焦点流动。</blockquote>
+
+      <p>吕叔湘建议改成「固定焦点与流动焦点」。申小龙在复信中坚持保留「散点视」，理由是它想强调的是「视点流动」带来的整体性。史有为也指出过：<b>「有透视必有焦点」，「散点透视」本身是个矛盾语。</b></p>
+
+      <p>我把这桩公案原样搬过来，不是为了评判谁对，而是想说明一件事：<b>凡是比喻型的术语，都要标注它的边界。</b>「树式/竹式」「散点/焦点」都是极好的教学比喻，用它们来理解没问题，拿它们当结论就有问题。</p>
+
+      <p>把这一章收个尾。几十年来，中外学者从不同角度反复描述同一件事：<b>英语把关系写在形式上，汉语把关系留在意思里。</b>分歧从来不在结论，而在<b>证据强度</b>和<b>术语边界</b>。</p>
+
+      <p>那么下一个问题自然就是：为什么会这样？是被谁造成的？——这就进入第 02 章。</p>
+    </section>
+
+    <!-- ================= 02 ================= -->
+    <section id="s2">
+      <div class="sec-num">02 / 溯源</div>
+      <h2>加厚：这些差异是被历史造出来的<span class="sub">语言起源 → 文化传统 → 思维习惯 → 句法表现 → 翻译动作</span></h2>
+      <div class="rule"></div>
+
+      <p>这一章回答一个问题：<b>为什么是汉语长成这样、英语长成那样？</b>答案不在「民族性」这种虚的地方，而在三次具体的历史事件和两套具体的书写系统里。</p>
+
+      <h3>2.1　两套出身：一个汉藏，一个印欧</h3>
+
+      <p>汉语属<b>汉藏语系汉语族</b>，英语属<b>印欧语系日耳曼语族西日耳曼分支</b>。这不是两个名字的差别，是两套完全不同的「造句材料」：</p>
+
+      <div class="split">
+        <div class="box cn">
+          <span class="who">汉语 · 分析语 / 孤立语倾向</span>
+          缺乏严格的形态变化：没有时态屈折、没有格、没有性数一致。语法关系主要靠<b>语序</b>与<b>虚词</b>承担。基本单位是「字」（一音节一义），词与词之间不强制标记关系。
+        </div>
+        <div class="box en-side">
+          <span class="who">英语 · 日耳曼骨架，屈折大幅简化</span>
+          古英语屈折丰富（名词有格与性，动词变位繁复），中古英语以后屈折大量坍塌，但<b>SV 框架与主谓一致这条硬约束留了下来</b>；失去的格功能改由<b>介词和固定语序</b>接管。
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="lb">反常识 · 上古汉语并不是没有形态，而是把形态「用掉」了</span>
+        汉字的性质掩盖了上古汉语的形态变化，学界主要通过<b>反切里的破音（多音字）</b>来还原。例如「解」：中古「古隘切」（清声母）是<b>及物</b>（解牛），「胡買切」（浊声母）是<b>不及物</b>（松懈）——<b>声母清浊直接对应动词的自动/他动</b>。「见 / 现」同理：去声读法表「出现」，另一读法表「看见」。<br>
+        更远一层：Haudricourt（1954）通过越南语及亲属语言的比较提出，<b>原始汉语可能本无声调，声调是韵尾脱落后的产物</b>；Baxter &amp; Sagart（2014）则系统构拟了上古汉语的<b>前缀形态</b>。<br>
+        <b>所以更准确的说法是：汉语在传世文献可见的历史里把形态用掉了，改用语序、虚词和节律来做语法。</b>这正是现代汉语给你「没有形态」印象的原因，也是它没长出主谓一致、格、时态系统的原因。
+      </div>
+
+      <h3>2.2　改造英语的三次历史事件</h3>
+
+      <p>英语今天的样子，是被三件事依次塑成的：</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:16%">时间</th><th style="width:30%">事件</th><th style="width:54%">留下的痕迹（今天还在）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">1066</td>
+              <td><b>诺曼征服</b>：法语（准确地说是诺曼第的 Anglo-Norman）成为宫廷、行政、法律、时尚的语言，长达三百余年；英语降为底层口语</td>
+              <td><b>词汇三分层</b>：同一件事有两三套词，日常层来自古英语，正式层来自法语/拉丁语</td>
+            </tr>
+            <tr>
+              <td class="num">1476 起</td>
+              <td><b>Caxton 引入印刷术</b>，拼写围绕伦敦与 Chancery 方言固定；同期发生<b>元音大推移</b>（约 1400–1700）</td>
+              <td>拼写先被印刷固定、读音后变，造成英语<b>拼写与读音脱节</b>；搭配开始变硬</td>
+            </tr>
+            <tr>
+              <td class="num">1755</td>
+              <td><b>Samuel Johnson《英语词典》</b>出版（美国一侧后来有 Webster 的词典传统）</td>
+              <td>「标准写法」被写死；<b>搭配（collocation）成为可以查、可以判对错的硬东西</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>其中 1066 那一条，是本文最重要的一块砖。它制造了这样一批成对词：</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:33%">日常 / 本族（古英语）</th><th style="width:33%">正式 / 借入（法语·拉丁语）</th><th style="width:34%">说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="en">ask</span></td><td><span class="en">inquire</span></td><td>同一件事，语域差两档</td></tr>
+            <tr><td><span class="en">help</span></td><td><span class="en">assist</span></td><td>写日常邮件用 help，用 assist 立刻变官方</td></tr>
+            <tr><td><span class="en">buy</span></td><td><span class="en">purchase / procure</span></td><td>purchase 是商务，procure 是采购流程</td></tr>
+            <tr><td><span class="en">begin</span></td><td><span class="en">commence</span></td><td>commence 只出现在议程、法庭、仪式</td></tr>
+            <tr><td><span class="en">kingly</span></td><td><span class="en">royal</span></td><td>本族词更「土」，借词更「雅」</td></tr>
+            <tr class="hl"><td><span class="en">freedom</span></td><td><span class="en">liberty</span></td><td>同一概念两套词源，语感完全不同</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>换句话说：<b>在英语里，「正式感」这件事可以不靠换句式，只靠换一整套词源就完成。</b>这是中文没有的工具——中文的正式感靠句法和专用词（「兹定于」「拟」「业已」），不是靠一整套平行词汇。</p>
+
+      <h3>2.3　数据钉子：词典里六成是罗曼词，嘴里八成是日耳曼词</h3>
+
+      <p>这是第 02 章最硬的一组数字，两组对照着看才有意义：</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:26%">统计</th><th style="width:20%">口径</th><th style="width:54%">结果</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Finkenstaedt &amp; Wolff 1973</b></td>
+              <td>《简编牛津词典》75,150 个<b>词条</b></td>
+              <td>法语 28.30% ＋ 拉丁语 28.24% ＝ <b>约 56% 来自拉丁语及其后裔</b>；日耳曼本族 25%；希腊语 5.32%</td>
+            </tr>
+            <tr class="hl">
+              <td><b>Williams 1975</b></td>
+              <td>商务信函中抽取的 10,000 个<b>实际用词</b></td>
+              <td>法语 41%、本族 33%、拉丁 15%……<b>但最高频的 1000 个词里，83% 是本族词</b>；最低频的词里本族词只占 25%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <span class="lb">两组数字合起来的那句话</span>
+        <b>词典里六成是罗曼词，嘴里八成是日耳曼词。</b>这不是矛盾，这恰恰就是 1066 留下的形状——<b>英语被分成上下两层：日常生活用本族短词，正式、学术、书面用借来的长词。</b>中文没有这一层分化。<br><br>
+        于是中文译者写英文时，最常见的两个毛病是：<b>① 整体太「文」</b>——连日常邮件也写成 <span class="en">hereby / pursuant to / Kindly be advised that</span>，读起来像 1890 年的律师函；<b>② 或整体太「白」</b>——在需要分量的地方还在用短词，读起来像没正形。<br><br>
+        <b>历史给英语留了一整套调语域的旋钮。你要学会用它，而不是随手乱拧。</b>
+      </div>
+
+      <p class="note" style="font-size:13px;color:var(--dim2)">注：这类百分比随语料、词频口径而变，不能照字面理解；这里引它是为了说明「词典统计 ≠ 使用频率」这一层结构。</p>
+
+      <h3>2.4　汉语这边：节律成了形式的替代品</h3>
+
+      <p>既然汉语没有形态可用，它拿什么来做「形式」？答案是<b>节律</b>。</p>
+
+      <p>汉语以单音节语素为基础，双音节化是主流，四字格是标配（2+2 的节奏）。组词造句时，节律在实质性地参与——这就是为什么中文天生偏爱<b>并列对称</b>：调查研究、贯彻落实、稳步推进、深入人心。<b>两个近义成分凑成一个四字格，读起来才稳。</b></p>
+
+      <p>而这套习惯一进英文，就正好撞上 Pinkham 归纳的那类病灶——<b>Redundant Twins（同义孪生）</b>：<span class="en">views and opinions</span>、<span class="en">help and assistance</span>、<span class="en">prudent and cautious</span>。中文里这是节律的需要（凑成四字），英文里这是废话（两个词一个意思）。</p>
+
+      <p><b>所以「调查研究」译成英文时经常只需要一个词——不是因为中文啰嗦，而是因为中文那第二个词是给耳朵的，不是给意思的。</b></p>
+
+      <h3>2.5　因果链：从历史事实一路走到翻译动作</h3>
+
+      <p>把前面所有东西压成一张表。左边是历史与文化事实，中间是它在句法上的后果，右边是你在第 05 章要做的那个动作：</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:32%">历史 / 文化事实</th><th style="width:36%">句法后果</th><th style="width:32%">对应动作</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>汉藏语系，缺乏严格形态，主谓不必一致</td>
+              <td>主语可省；主语不必与动词有施动关系；「话题—说明」是基础句式</td>
+              <td><b>动作 2 · 钉主干</b></td>
+            </tr>
+            <tr>
+              <td>节律补偿：双音化、四字格、对称</td>
+              <td>偏爱并列对，「贯彻——落实」式堆叠</td>
+              <td><b>动作 4 · 换词性</b>（先砍同义孪生）</td>
+            </tr>
+            <tr class="hl">
+              <td>文言 / 白话分层，书面语压缩度极高</td>
+              <td>一个字可承载一个命题；书面语信息密度大，句子边界模糊</td>
+              <td><b>动作 1 · 切句</b>（先放大再翻译）</td>
+            </tr>
+            <tr>
+              <td>英语：印欧语，古英语屈折丰富</td>
+              <td>SV 框架与主谓一致是硬约束；无实体时须用 <code>it / there</code> 假位主语</td>
+              <td><b>动作 2 · 钉主干</b></td>
+            </tr>
+            <tr>
+              <td>英语：1066 词汇三分层</td>
+              <td>「正式 / 委婉」可以<b>只靠换词域</b>实现</td>
+              <td><b>动作 5 · 加路标</b>（先定 register，同层不混）</td>
+            </tr>
+            <tr>
+              <td>英语：印刷 + 词典标准化</td>
+              <td>搭配变硬：<code>make a decision</code> 不能说 <code>do a decision</code></td>
+              <td>中文靠语感处，英文必须查搭配</td>
+            </tr>
+            <tr>
+              <td>英语：屈折磨失（中古英语起加速）</td>
+              <td>语序固定、介词与虚词刚性化；关系必须由连接词显式标出</td>
+              <td><b>动作 3 · 定主次</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>一句话说完这一章：<b>历史给了英语一把多用刀（形态换成了介词、词序、连接词、语域词库），给了汉语一片留白（形态用掉了，改用语序、虚词、节律）。翻译时你做的那件事，就是把留白换成显式的成本——而每一刀都落在具体的位置上。</b></p>
+
+      <p>下面把那些位置标出来。</p>
+    </section>
+
+    <!-- ================= 03 ================= -->
+    <section id="s3">
+      <div class="sec-num">03 / 归纳</div>
+      <h2>五条差异轴，一张查错清单<span class="sub">从句到语篇，每一层只留一条解释力最强的</span></h2>
+      <div class="rule"></div>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th style="width:14%">轴</th><th style="width:24%">汉语习惯</th><th style="width:24%">英语习惯</th><th style="width:38%">翻译时会犯的错</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>① 连接机制<br>意合 vs 形合</b></td>
+              <td>小句按时间/事理顺序排列，连词可省；「很多地方可断可连」</td>
+              <td>并列用连接词、主从用关系词/分词/介词显式标出；SV 框架不可省，标点容量有限</td>
+              <td>①一逗到底写成 <b>run-on sentence</b>；②反向过度：每句都塞 <code>moreover / furthermore</code>，把并列写成糖葫芦</td>
+            </tr>
+            <tr>
+              <td><b>② 句子骨架<br>话题显著 vs 主语显著</b></td>
+              <td>句子＝话题—说明；可以先摆处所/对象/受事；主语可无，且不必与动词有施动关系</td>
+              <td>句子＝主语—谓语，是强制框架；主谓须在人称与数上一致；无实体时用假位主语</td>
+              <td>①把「过去十年，收入翻番」写成 <code>The past ten years, income doubled</code>；②一律用 <code>we / China</code> 兜底补主语，导致全篇失焦；③零主语处忘记补代词，产出 fragment</td>
+            </tr>
+            <tr>
+              <td><b>③ 词性偏好<br>动态 vs 静态</b></td>
+              <td>动词连用、连动谓语，具体动作先行</td>
+              <td>一句只留 1–2 个主句动词，其余交给<b>名词化 + 介词</b>（<code>make a decision</code>、<code>due to</code>）</td>
+              <td>①把连动句译成一串并列谓语；②走到反面——过度名词化：<code>the promotion of the development of the city</code>（<b>名词肿胀</b>）</td>
+            </tr>
+            <tr>
+              <td><b>④ 主语立场<br>人称 vs 物称</b></td>
+              <td>从「人」出发；被动少用且常带不如意色彩；泛指主语发达（有人认为 / 大家觉得）</td>
+              <td>允许且偏爱<b>无灵主语</b>（<code>The past decade saw…</code>）；正式书面用被动降低主观性</td>
+              <td>①每句都写「我们」；②在需要担责的地方用 <code>It is hoped that</code> 逃避主语，英文读者会追问「谁说的」</td>
+            </tr>
+            <tr>
+              <td><b>⑤ 语篇契约<br>高语境 vs 低语境</b></td>
+              <td>结论常后置，留白由语境补足；重含蓄、重「意在言外」</td>
+              <td>段首论点、每段主题句、显式路标（<code>First / However / In short</code>）</td>
+              <td>①通篇没有 thesis statement，英美读者读完第一段不知道你要说什么；②以 <code>With the development of…</code> 开场（英语议论文里最典型的「没内容」信号）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这五条不是并列的，它们有层次：<b>①②是句法层，③④是句内的取舍，⑤是超出句子的那一层。</b></p>
+
+      <p>所以改译文的时候，<b>从①和②入手最快</b>（有明确的形式可以改），<b>从⑤入手最根本</b>（改的是你替不替读者负责的态度）。而<b>③和④是唯二需要你在「两种英语」之间做选择的地方</b>——因为它们本身就承载语气和语域。</p>
+
+      <div class="callout warn">
+        <span class="lb">关于第②轴的当代修正</span>
+        Li &amp; Thompson 1976 的结论至今被广泛引用，但有三处要打折：<b>①</b> 他们自己承认范畴之间没有清晰边界，更接近连续体；<b>②</b> 他们当年「话题显著语言缺乏被动、无假主语、多为 SOV 语序」的具体断言，<b>已被后续跨语言证据推翻</b>；<b>③</b> LaPolla（2009）主张更准确的表述是「<b>汉语是话题—说明（topic-comment）语言</b>」，并认为「topic-prominent」这个标签本身不够精确。<br>
+        对译者来说，结论不受影响：<b>英文一句必须有一个能和谓语对得上的主语，这条不变。</b>
+      </div>
+
+      <div class="callout">
+        <span class="lb">补第 6 条 · 替换与重复（连淑能十对之末）</span>
+        汉语不怕重复（同一个名词隔三个小句再来一次），英语要求用代词、<code>one</code>、<code>do so</code>、<code>the former/latter</code> 替换，同时对跨句重复格外敏感（Pinkham 专章讲 Repeated References）。<b>这是最便宜的一条：初稿写完，搜索自己的高频名词，替换掉一半，句子立刻「像」英文。</b>
+      </div>
+    </section>
+
+    <!-- ================= 04 ================= -->
+    <section id="s4">
+      <div class="sec-num">04 / 实战</div>
+      <h2>四个场景，四组对译<span class="sub">每组按「中文原句 → Chinglish → 地道 → 规律」四段走</span></h2>
+      <div class="rule"></div>
+
+      <p>说明一下读音对照：<b>Chinglish 版本用男声，地道版本用女声</b>——两个版本都读得出来（母语者也能读出别扭的句子），你可以直接听出节奏差别。</p>
+
+      <!-- 场景 1 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">01</span>
+          <span class="st">公文 / 外宣腔：「随着……的深入开展」</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>随着乡村振兴战略的深入开展，我县农村人居环境得到了明显改善，群众的获得感和幸福感不断增强。</div>
+
+          <div class="bad">
+            <span class="mark">✕ Chinglish</span>
+            <span class="en el">Along with the deep-going development of the rural revitalization strategy, the human settlement environment in our county's rural areas has obtained obvious improvement, and the masses' sense of gain and happiness has been continuously strengthened.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e01.mp3"></audio></div>
+            <p class="why"><b>四处硬伤：</b>① <code>the deep-going development of…</code> 是<b>名词壳</b>——中文的套语被整段搬进了名词；② <code>human settlement environment</code> 是「人居环境」的逐字对译，母语者说 <span class="en">living conditions</span>；③ <code>has obtained obvious improvement</code> 不是英文搭配（不说「获得改善」）；④ <code>the masses' sense of gain</code> —— <code>the masses</code> 带强烈政治社论色彩，对外发布常适得其反，而「获得感」逐字成 sense of gain，英文读者无从解码。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道 · A 版（对外发布稿）</span>
+            <span class="en el">Living conditions in the county's villages have improved markedly since the rural revitalization drive began, and residents say the changes are widely felt.</span>
+            <div class="players">
+              <span class="lab">朗读</span><audio controls preload="none" src="audio_en/e02.mp3"></audio>
+              <span class="lab">慢速</span><audio controls preload="none" src="audio_en/e02_slow.mp3"></audio>
+            </div>
+            <p class="why">（自乡村振兴工作启动以来，我县各村的生活条件明显改善，居民说这些变化大家都能感受到。）</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道 · B 版（书面报告）</span>
+            <span class="en el">As the rural revitalization drive gathers pace, living conditions in the county's villages have improved significantly, and residents say they feel the difference in their daily lives.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e03.mp3"></audio></div>
+            <p class="why">（随着乡村振兴工作推进提速，我县各村生活条件显著改善——居民说他们在日常生活中就能感到差别。）</p>
+          </div>
+
+          <div class="law"><b>规律：</b>中文的「随着……的深入开展」是一个<b>不需要主语的开场白</b>；英文必须把它拆成一个有主语、有时态的句子——因为英语的标准动作是「先把进展说出来」，而汉语的标准动作是「先把背景铺出来」。<b>一旦把框架换成 <code>Since X began, Y has…</code> 或 <code>As X gathers pace, Y has…</code>，真实主语和真实谓语就被迫出现了。</b>至于「获得感 / 幸福感」这类抽象评价，最稳的处理是换成<b>有主语、可核查的事实</b>：<code>residents say…</code>。</div>
+        </div>
+      </div>
+
+      <!-- 场景 2 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">02</span>
+          <span class="st">流水句 / 连动句：一逗到底</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>他昨天下午先去了一趟建材市场，看了几家店，发现价格都比预算高，就又打车去了西郊那个仓库，见到老板聊了两个多小时，最后只签了个意向，货还没定。</div>
+
+          <div class="bad">
+            <span class="mark">✕ Chinglish</span>
+            <span class="en el">Yesterday afternoon he first went to the building materials market, looked at several shops, found the prices were all higher than the budget, then took a taxi to the warehouse in the western suburbs, saw the boss and talked for more than two hours, finally only signed a letter of intent, the goods have not been decided.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e04.mp3"></audio></div>
+            <p class="why"><b>两处致命：</b>① 七个谓语全用逗号连起来，是典型的 <b>run-on sentence</b>，英文标点点容量装不下这么多并列动作，读者会丢失主谓线索；② <code>the goods have not been decided</code> 是<b>语法错误</b>——<code>decide</code> 的主语必须是有决策权的人，不能是「货」。中文能说「货还没定」，英文必须换主语、换动词。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道</span>
+            <span class="en el">Yesterday afternoon he went to the building-materials market and visited a few suppliers. Every quote came in above budget, so he took a cab out to the warehouse in the western suburbs and spent over two hours talking with the owner. In the end they signed nothing more than a letter of intent: the order itself is still up in the air.</span>
+            <div class="players">
+              <span class="lab">朗读</span><audio controls preload="none" src="audio_en/e05.mp3"></audio>
+              <span class="lab">慢速</span><audio controls preload="none" src="audio_en/e05_slow.mp3"></audio>
+            </div>
+            <p class="why">（昨天下午他去了建材市场，逛了几家。每一份报价都超出预算，所以他打车去了西郊的仓库，跟老板聊了两个多小时。最后他们只不过签了份意向书——订单本身还悬着。）</p>
+          </div>
+
+          <div class="law"><b>规律：</b>中文一个句号里能装七件事，英文一个句子只装两三件，剩下的要么断句，要么降级成从句 / 分词 / 介词短语。<b>你在中文里从来不用决定「句号在哪」，但在英文里，这是第一个、也是最重要的决定。</b>注意 <code>Every quote came in above budget</code> —— 给中文的「价格都比预算高」找到了真正的主语（quote 报价）和固定说法（come in above budget）；而 <code>the order is still up in the air</code> 则替掉了那句不可能成立的「货还没定」。</div>
+        </div>
+      </div>
+
+      <!-- 场景 3 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">03</span>
+          <span class="st">无主语句 / 泛指：「有人认为」「大家觉得」</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>有人认为这个政策力度不够，也有人觉得步子迈得有点急；大家普遍担心的是执行过程中会不会走样。</div>
+
+          <div class="bad">
+            <span class="mark">✕ Chinglish</span>
+            <span class="en el">Someone thinks this policy's strength is not enough, also someone feels the step is a bit hurried; everybody commonly worries whether in the process of implementation it will go out of shape.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e06.mp3"></audio></div>
+            <p class="why"><b>三处：</b>① <code>Someone thinks</code> 是<b>错的</b>——<code>someone</code> 指某一个具体的人，而中文的「有人」是<b>泛指</b>；② <code>the step</code>（步子）、<code>this policy's strength</code>（力度）都是逐字对译，英语里不这么说；③ <code>go out of shape</code> 在英文里是「变形 / 发胖」的字面义，不是「走样」。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道 · A 版（通用讨论语境）</span>
+            <span class="en el">Some say the policy doesn't go far enough; others think it's moving too fast. What worries people most is whether it will be watered down in implementation.</span>
+            <div class="players">
+              <span class="lab">朗读</span><audio controls preload="none" src="audio_en/e07.mp3"></audio>
+              <span class="lab">慢速</span><audio controls preload="none" src="audio_en/e07_slow.mp3"></audio>
+            </div>
+            <p class="why">（有人说这政策力度还不够；另一些人认为推进太快。人们最担心的是它到了落实环节会不会被稀释。）</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道 · B 版（正式书面 / 报告）</span>
+            <span class="en el">Some observers argue that the policy does not go far enough, while others consider its rollout too rapid. The common concern is whether it will survive implementation intact.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e08.mp3"></audio></div>
+            <p class="why">（一些观察者认为该政策力度不足，另一些则认为其推进过快。共同的担忧是它在落实中能否保持原样。）</p>
+          </div>
+
+          <div class="law"><b>规律：</b>中文允许「有人 / 大家」这样的人称泛指当主语，甚至允许没有主语；英文必须先把泛指落到一个<b>承担得起主语位置的词</b>上。<code>Some say…; others think…</code> 就是处理「有人认为……也有人觉得……」的标准句式；而中文的动词性话题（「会走样」），在英文里通常被重新包装成<b>一个主语从句</b>——<code>What worries people most is whether…</code>，主语、系动词、表语从句三件套齐全，这正是主语显著语言的典型解法。<b>另外注意语域：A 版用 <code>watered down</code>，B 版用 <code>survive implementation intact</code>，一篇里只能选一种。</b></div>
+        </div>
+      </div>
+
+      <!-- 场景 4 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">04</span>
+          <span class="st">委婉与面子：拒绝、建议、客套</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>王总，您这个方案思路特别好，不过考虑到我们现在人手和时间都比较紧，您看能不能下次再议？另外，里面有些数据啊，可能还得再核实核实。</div>
+
+          <div class="bad">
+            <span class="mark">✕ Chinglish</span>
+            <span class="en el">Manager Wang, your plan's thinking is very good, but considering we are now short of hands and time, do you think if it can be discussed next time? Besides, some data inside, maybe still need to check check.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e09.mp3"></audio></div>
+            <p class="why"><b>最危险的一句是中间那句。</b>中文的「您看能不能」是<b>把决定权推给对方以示尊重</b>；但在英文里它是一次<b>真正的提问</b>——对方完全可以回答 <span class="en">Sure, let's do it on Friday</span>，你就被锁死了。此外：<code>Manager Wang</code> 在英文里几乎不成立（「姓氏＋职位」不是英文的称呼方式）；<code>short of hands</code> 生硬；<code>check check</code> 是中文动词重叠的字面搬运。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道（邮件版）</span>
+            <span class="en el">Thanks for sending this through, Peter. There's a lot to like in it. My concern is timing: given how thin we're stretched on both people and deadlines right now, I'd rather not rush it. Could we park it until next week? Separately, I'd feel better if we double-checked a few of the figures before we take it any further.</span>
+            <div class="players">
+              <span class="lab">朗读</span><audio controls preload="none" src="audio_en/e10.mp3"></audio>
+              <span class="lab">慢速</span><audio controls preload="none" src="audio_en/e10_slow.mp3"></audio>
+            </div>
+            <p class="why">（谢谢你发过来，Peter——这里头有很多可取之处。我担心的是时间：我们现在人手和截止日期都太紧，所以我不想匆忙推进。能不能先搁到下周？另外，在进一步往下走之前，我希望我们再核一遍里头的几个数据。）</p>
+          </div>
+
+          <div class="law"><b>规律：</b>中文的礼貌＝<b>把决定交给对方</b>（「您看能不能」）＋留在空气里的余地；英文的礼貌＝<b>承认自己的立场</b>（<code>I'd rather not rush it</code>）＋<b>给你一个替代坐标</b>（<code>Could we park it until next week?</code>）。<b>在中文里把决定权推给对方是尊重；在英文里，那只是把球踢回去——读者会把你的客气读成逃避。</b><br><br>另外注意这句的语法：<code>I'd feel better if we double-checked a few of the figures</code> —— 主句用 <code>would</code>、条件从句用<b>过去时</b>，这是标准的时态后退（backshift）表含蓄，很多人会误写成 <code>I will feel better if we will check</code>。</div>
+        </div>
+      </div>
+
+      <!-- 场景 5 -->
+      <div class="scene">
+        <div class="scene-head">
+          <span class="scene-no">05</span>
+          <span class="st">补充 · 寒暄与客套：「您辛苦了」「招待不周」</span>
+        </div>
+        <div class="scene-body">
+          <div class="cn-line"><small>中文原句</small>您一路辛苦了！今天招待不周，还请您多包涵。</div>
+
+          <div class="bad">
+            <span class="mark">✕ Chinglish</span>
+            <span class="en el">You must be tired after the journey. Today's reception was not thoughtful. Please forgive us more.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e11.mp3"></audio></div>
+            <p class="why"><code>You must be tired</code> 在英文里是对<b>身体状况的判断</b>，不是慰问——听者会答「No, I'm fine」，场面更冷。中文的<b>自贬式客气</b>（「不周」「包涵」）直译成英文，会变成<b>真的在承认失职</b>，听者会追问「哪里不周？」。</p>
+          </div>
+
+          <div class="good">
+            <span class="mark">✓ 地道</span>
+            <span class="en el">Thanks for making the trip. It's good to have you here.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e12.mp3"></audio></div>
+            <span class="en el" style="margin-top:8px">And apologies if anything fell short today. Do let us know if there's anything we can do to make your stay more comfortable.</span>
+            <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e13.mp3"></audio></div>
+            <p class="why">（谢谢你专程过来——很高兴你在这儿。／如果今天有哪里招待不周，请原谅——如果我们还能做什么让你更舒服，一定告诉我们。）</p>
+          </div>
+
+          <div class="law"><b>规律：</b>「辛苦了」<b>没有单一英文对应</b>，必须按场合拆：远道而来是 <code>Thanks for making the trip</code>，工作场合是 <code>Thank you for all your work on this</code>，收工关心是 <code>You've had a long day</code>。而自贬用<b>条件句</b>把风险降到最低（<code>apologies if anything fell short</code>），再用一句<b>正向补偿</b>替换中文的「包涵」。<b>中文的谦虚靠自贬（对自己下手），英文的谦虚靠降低判断强度 + 转向对方（对对方下手）。</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 ================= -->
+    <section id="s5">
+      <div class="sec-num">05 / 方法</div>
+      <h2>五个动作，按序做完<span class="sub">从「把句子切开」到「给整篇修路」——顺序有意义</span></h2>
+      <div class="rule"></div>
+
+      <p>这五个动作<b>不能跳步</b>。大多数失败译文的原因不是不会换词，而是<b>还没断句就先忙着换词性</b>。</p>
+
+      <div class="steps">
+
+        <div class="step">
+          <h4>切句 —— 先决定句号在哪</h4>
+          <p>中文一个句号里能装七件事，英文一个句子只装两三件。剩下的必须断句，或降级成从句、分词、介词短语。</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th style="width:16%">版本</th><th>句子</th></tr></thead>
+              <tbody>
+                <tr><td>中文</td><td>他去年从深圳辞职，去了大理，租了个小院，养了条狗，现在做自由设计师。</td></tr>
+                <tr><td>✕ 直译</td><td><span class="en">He quit his job in Shenzhen last year, went to Dali, rented a small yard, raised a dog, now is a freelance designer.</span></td></tr>
+                <tr class="hl"><td>✓ 地道</td><td><span class="en">He quit his job in Shenzhen last year and moved to Dali, where he now rents a small courtyard house and works as a freelance designer, dog included.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="players"><span class="lab">朗读（✕）</span><audio controls preload="none" src="audio_en/e14.mp3"></audio><span class="lab">朗读（✓）</span><audio controls preload="none" src="audio_en/e15.mp3"></audio><span class="lab">慢速（✓）</span><audio controls preload="none" src="audio_en/e15_slow.mp3"></audio></div>
+          <p><b>好在哪：</b><code>where</code> 引导的非限制性定语从句把「租院＋做设计」挂到 Dali 上，<code>dog included</code> 收尾。过去的事用过去时（quit / moved），现在的状态用现在时（rents / works）——<b>时体分工清楚了，就不必拿逗号串一串动词。</b></p>
+        </div>
+
+        <div class="step">
+          <h4>钉主干 —— 补主语、定谓语、查人称与数的一致</h4>
+          <p>拿到任何一个中文小句，先问三个问题：<b>这句的英文主语是谁？谓语是哪个动词？两者在人称和数上对不对得上？</b>回答不了，说明这句还没有翻译资格。（对应差异轴②④）</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th style="width:16%">版本</th><th>句子</th></tr></thead>
+              <tbody>
+                <tr><td>中文</td><td>过去十年，中国城镇居民人均可支配收入翻了一番。</td></tr>
+                <tr><td>✕ 直译</td><td><span class="en">The past ten years, China urban residents per capita disposable income doubled.</span></td></tr>
+                <tr class="hl"><td>✓ 地道</td><td><span class="en">Over the past decade, per-capita disposable income among urban residents doubled.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e16.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_en/e16_slow.mp3"></audio></div>
+          <p><b>好在哪：</b>「过去十年」在中文里是<b>话题</b>，在英文里只能做<b>介词短语作状语</b>；真正的主语是 <code>per-capita disposable income</code>，谓语 <code>doubled</code>，二者天然一致。很多人第一反应是把 China 放主语位置——那会让信息重心从「收入翻番」偏到「中国做了什么」。</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th style="width:16%">版本</th><th>句子</th></tr></thead>
+              <tbody>
+                <tr><td>中文</td><td>这个问题需要尽快处理。</td></tr>
+                <tr><td>✕ 直译</td><td><span class="en">This problem needs solve as soon as possible.</span></td></tr>
+                <tr class="hl"><td>✓ 地道</td><td><span class="en">This needs to be sorted out as soon as possible.</span> / <span class="en">We need to resolve this urgently.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e17.mp3"></audio></div>
+          <p><b>好在哪：</b><code>need</code> 后接不定式须带 <code>to</code>；逻辑主语为物时，要么用被动不定式（<code>to be sorted out</code>），要么干脆换回人称主语（<code>we resolve</code>）。</p>
+        </div>
+
+        <div class="step">
+          <h4>定主次 —— 只留一根主干，其余一律降级</h4>
+          <p>英语的句子是「树干＋挂件」：挑出唯一的主干（主语＋谓语＋必要补足），把背景、时间、原因、方式分别降级为<b>分词短语、从句、介词短语或同位语</b>。</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th style="width:16%">版本</th><th>句子</th></tr></thead>
+              <tbody>
+                <tr><td>中文</td><td>始建于明代的这座石桥，历经多次洪水仍基本完好，当地人把它当作镇水的宝贝。</td></tr>
+                <tr class="hl"><td>✓ 地道</td><td><span class="en">First built in the Ming dynasty, the stone bridge has come through repeated floods largely intact. Locals treat it almost as a talisman against the river.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e18.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_en/e18_slow.mp3"></audio></div>
+          <p><b>好在哪：</b>① <code>First built in the Ming dynasty</code> 是<b>过去分词短语作状语</b>，把背景降级，主句只留一根主干；② <code>has come through … intact</code> 用现在完成时＋形容词补语处理「历经洪水仍完好」；③ 中文第三个小句<b>换了话题</b>，所以另起一句用 <code>locals</code> 作主语，强行并入会变成 run-on；④ 「镇水之宝」不可直译，用 <code>talisman against the river</code> 传达文化功能，正式场合可再加一句解释。</p>
+        </div>
+
+        <div class="step">
+          <h4>换词性 —— 动词优先，同时杀掉名词肿胀</h4>
+          <p>Pinkham 的总纲只有一句：<b>"Plain English is based on verbs; Chinglish is based on nouns."</b> 中文靠名词撑门面，英文靠动词给力气。把抽象名词逐个审一遍，能动词化的动词化，能砍掉的砍掉。</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th style="width:30%">中文</th><th style="width:35%">✕ 直译</th><th style="width:35%">✓ 地道</th></tr></thead>
+              <tbody>
+                <tr><td>加快经济改革的<b>步伐</b></td><td><span class="en">accelerate the pace of economic reform</span></td><td><span class="en">accelerate economic reform</span></td></tr>
+                <tr><td>加强对安全生产<b>工作</b>的监管<b>力度</b></td><td><span class="en">strengthen the strength of supervision on safety production work</span></td><td><span class="en">tighten oversight of workplace safety</span></td></tr>
+                <tr><td>继续推进数字化转型的<b>进程</b></td><td><span class="en">continue to promote the process of digital transformation</span></td><td><span class="en">keep up the momentum on digital transformation</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e19.mp3"></audio><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e20.mp3"></audio></div>
+          <p><b>为什么：</b>第一行是 Pinkham 的原例——<code>accelerate</code> 本身就是 increase the pace of，中间那个 pace 是<b>冗余名词</b>；第二行里 <code>work</code> 是典型的<b>类属名词</b>（category noun），在汉译英里几乎总是多余的；第三行的 <code>the process of</code> 是<b>空壳名词</b>，要么换成更有信息量的名词（momentum），要么换成动词（keep pushing … forward）。</p>
+          <p><b>同理还有同义孪生</b>：<code>views and opinions</code>、<code>help and assistance</code>、<code>prudent and cautious</code> —— 中文的四字格需要两个成分才稳，英文只需要一个。</p>
+        </div>
+
+        <div class="step">
+          <h4>加路标 —— 段首给论点，句间给关系，全篇定语域</h4>
+          <p>中文允许读者自己找出论点，英文要求你把它写在最显眼的位置；同时，<b>一篇（或一封邮件）只能选一个语域</b>——1066 留下的那三层词就是这台旋钮，用来定调，不是用来混着走的。</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th style="width:16%">版本</th><th>段落</th></tr></thead>
+              <tbody>
+                <tr><td>中文</td><td>随着社会的发展，移动支付越来越普及，给人们的生活带来了很大方便，但我们也要看到它的风险。</td></tr>
+                <tr><td>✕ 直译</td><td><span class="en">With the development of the society, mobile payment has become more and more popular, and it brings great convenience to people's life, but we should also see its risks.</span></td></tr>
+                <tr class="hl"><td>✓ 地道</td><td><span class="en">Mobile payment is now close to universal in China, and it has made everyday transactions far easier. But the convenience comes at a cost: fraud and data misuse have grown alongside it.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="players"><span class="lab">朗读</span><audio controls preload="none" src="audio_en/e21.mp3"></audio><span class="lab">慢速</span><audio controls preload="none" src="audio_en/e21_slow.mp3"></audio></div>
+          <p><b>好在哪：</b>① <code>With the development of the society</code> 整句去掉（空壳开场，而且 society 泛指时不加 the）；② 第一句只讲事实，第二句用 <code>But the convenience comes at a cost:</code> <b>把论点做成冒号前的一句话</b>——这就是英文议论文要的 thesis sentence。</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th style="width:22%">语域</th><th>同一件事的三种说法</th></tr></thead>
+              <tbody>
+                <tr><td>日常层（本族词）</td><td><span class="en">We'll start shipping on May third.</span></td></tr>
+                <tr><td>中间层（借词）</td><td><span class="en">We will begin delivery on May 3.</span></td></tr>
+                <tr><td>正式层（拉丁源）</td><td><span class="en">Delivery will commence on Monday the third of May.</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="players"><span class="lab">朗读（日常 / 正式）</span><audio controls preload="none" src="audio_en/e22.mp3"></audio></div>
+          <p><b>好在哪：</b>同一封信里混用 <code>hereby / commence / forthwith</code> 与 <code>kick it off</code>，是汉译英里最容易被忽略的一类错误——<b>它不会让句子出错，但会让读者觉得这篇东西「不是一个人写的」</b>。选定一层，全篇不动。</p>
+        </div>
+
+      </div>
+
+      <div class="callout">
+        <span class="lb">五个动作之外 · 称呼与语体</span>
+        中文的「王总」「李工」「张老师」在英文里<b>没有直译形式</b>——英语几乎不用「姓氏＋职位」作称呼。按关系选：熟用名字（<code>Thanks, Peter</code>）、正式用 <code>Mr. Wang</code>、极正式用 <code>Dear Professor Zhang</code>。同理，中文的「您」在英文里没有对应（现代英文的 you 不分尊卑），尊卑靠<b>句式和语域</b>体现，不靠代词。<b>称呼一旦定错，后面写得再好也救不回来。</b>
+      </div>
+    </section>
+
+    <!-- ================= 06 ================= -->
+    <section id="s6">
+      <div class="sec-num">06 / 收尾</div>
+      <h2>八条自检，和一句实话<span class="sub">译完一段，对照八问过一遍</span></h2>
+      <div class="rule"></div>
+
+      <div class="checklist">
+        <ol>
+          <li><b>这一次我是把句子断开了，还是让它一路逗号拖到第四个动词？</b>（切句 / 流水句；吕叔湘 1979）</li>
+          <li><b>每个句子都有主语吗？主语和谓语在人称和数上对得上吗？该用 it / there 的地方用了吗？</b>（主语显著；Li &amp; Thompson 1976）</li>
+          <li><b>这一句只有一根主干吗？剩下的背景是不是已经降级成从句、分词或介词短语了？</b>（树式—竹式；潘文国 1997）</li>
+          <li><b>有没有「推动 / 开展 / 进程 / 工作 / 力度」这类名词壳，和两个连在一起的同义词（「调查研究」）？能换成动词吗，能砍掉一半吗？</b>（名词肿胀与同义孪生；Pinkham 2000）</li>
+          <li><b>这一句的主语是「人」还是「物」？在这里英文读者期待哪一个坐主位？</b>（物称 vs 人称；连淑能 1993）</li>
+          <li><b>「有人认为」「大家觉得」这类泛指，我换成 some…others / there is a concern that 了吗？同一个名词是不是重复了三次还没替换？</b>（泛指主语与替换；连淑能 1993）</li>
+          <li><b>句与句之间的因果、转折、让步，是我写出来的，还是在等读者自己悟？</b>（形合 vs 意合；王力 1944、Nida 1982）</li>
+          <li><b>翻开第一段，读者能在第一页里找到我的论点吗？全篇的语域统一吗——同一个意思，我是不是一半在 ask，一半在 inquire？</b>（作者负责与语域一致；Hinds 1987、1066 的遗产）</li>
+        </ol>
+      </div>
+
+      <p>最后说句实话。</p>
+
+      <p>我们习惯把翻译想成「把中文换成英文」，所以努力方向是<b>背单词、记搭配、练语法</b>。但做完上面这些你会发现，真正卡住你的从来不是词不认识，而是<b>你在用中文的站位写英文的句子</b>——你在等读者自己悟出结论，而英文读者不会悟；你把决定权推给对方，而英文读者把那读成逃避；你用一个名词壳把背景铺在前头，而英文要求先出主语。</p>
+
+      <p>回到开头那封信。那四个客气词没错，错的是<b>它们承担了本该由数字承担的工作</b>。中文允许意思悬着，英文要求关系落地。</p>
+
+      <div class="ending">
+        <p class="big">中文允许意思悬着，<br>英文要求关系落地。</p>
+        <p>译者的活，就是把悬着的东西一件件钉到句子上——<b>补出来的主语是钉子，写出来的连接词是钉子，压掉的那半个抽象名词也是钉子。</b></p>
+        <p>一万年以前汉语开始把形态用掉，一千年前英语也开始失去屈折——但它们失去的方式不同：汉语改用语序和节律，英语改用介词和词序。<b>你补的那一刀，补的正是这两种不同失去之间的差额。</b></p>
+        <p>剩下的，是练。</p>
+      </div>
+
+      <div class="honest" style="margin-top:28px">
+        <b>材料与边界说明</b>
+        <ul style="margin:10px 0 0 0;font-size:12.5px;line-height:1.9;color:var(--dim)">
+          <li style="color:var(--dim);font-size:12.5px"><b>① 已被推翻或必须打折的说法：</b>Bloom 1981 曾据实验主张「汉语缺乏反事实表达，说汉语者不擅长反事实推理」，<b>Au 1983 用更地道的汉语材料重测，说汉语者的反事实解读率从 23% 升到 88%</b>——问题出在实验材料的翻译，不在思维（这是强版萨丕尔-沃尔夫最著名的一次翻车）；强版本身今天已被否定（Hopi 语「没有时间表达」的论断被 Malotki 1983 的田野证据推翻）。Kaplan 1966 的螺旋图只能当「有启发、欠证据的观察」用。Hinds 1987 原文谈的是<b>日语</b>，不是现代汉语。高/低语境框架有 2008 年元分析认为它「缺乏实证支持、发展不足」。</li>
+          <li style="color:var(--dim);font-size:12.5px"><b>② 术语出处的纠偏：</b>「树状与竹状」出自<b>潘文国《汉英语对比纲要》（1997）</b>，<b>不是</b>连淑能——连淑能《英汉对比研究》（1993）第 2 对是「聚集与流散」（增订本改为「刚性与柔性」）。「散点视」出自申小龙（1988），但<b>吕叔湘 1990 年致其信中明确反对这个比喻</b>。「英语 60% 词汇来自拉丁语及其后裔」引自 Finkenstaedt &amp; Wolff（1973）对<b>词典词条</b>的抽样，<b>不等于使用频率</b>（Williams 1975：最高频 1000 词中 83% 是本族词）。</li>
+          <li style="color:var(--dim);font-size:12.5px"><b>③ 本文自身的边界：</b>所有英译例句为<b>教学示例</b>，用于示范改写思路，非出自特定语料库，实际使用须结合语境与语体调整；文中所有「中文……、英文……」应读作<b>默认设置的差别</b>而非规则；版本不一处（如王力《中国语法理论》1944 初版与 1984 文集本、吕叔湘 1979 的不同页码、Nida 1982 的不同页码）<b>一律只标年份，不标页码</b>。此外，Pinkham 本人也指出：名词肿胀并非中国人独有，英语母语者的学位论文和政府公文同样存在这个问题。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      两套「出厂设置」· 中英思维差异与汉译英 · 教学长文<br>
+      配套资料：<a href="中俄思维差异与汉译俄_教学页.html">《中俄思维差异与汉译俄》俄语版</a> ·
+      <a href="汉译俄核心方法_教学页.html">《汉译俄核心方法》教学页</a> ·
+      <a href="中俄思维差异资源导航.html">中俄思维差异资源导航</a><br>
+      例句音频为美音合成语音（常速 + 慢速），Chinglish 版用男声、地道版用女声，便于对照<br>
+      音频存放在同目录的 <b>audio_en/</b> 文件夹中 —— 单独转发本页时，请连同该文件夹一起发送
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  var links = Array.prototype.slice.call(document.querySelectorAll('aside a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  function onScroll(){
+    var h = document.documentElement;
+    var sc = h.scrollTop || document.body.scrollTop;
+    var total = h.scrollHeight - h.clientHeight;
+    bar.style.width = (total > 0 ? (sc / total * 100) : 0) + '%';
+
+    var idx = 0;
+    for(var i = 0; i < secs.length; i++){
+      if(secs[i] && secs[i].getBoundingClientRect().top <= 120) idx = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
+</script>
+</body>
+</html>

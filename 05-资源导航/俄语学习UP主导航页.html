@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>俄语学习 UP 主导航 · 汉译俄补给站</title>
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --card:#14141b;
+    --card2:#1a1a24;
+    --line:#2a2a38;
+    --pink:#ff5fa2;
+    --pink-soft:rgba(255,95,162,.12);
+    --txt:#e8e8ef;
+    --dim:#9a9aae;
+    --dim2:#6e6e82;
+    --green:#3fbf8f;
+    --gold:#f2c464;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,sans-serif;
+    line-height:1.75;
+    padding:48px 24px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+
+  /* ---------- 头部 ---------- */
+  header{margin-bottom:36px}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.18em;
+    color:var(--pink);border:1px solid rgba(255,95,162,.35);
+    background:var(--pink-soft);border-radius:999px;
+    padding:4px 14px;margin-bottom:18px;
+  }
+  h1{font-size:34px;font-weight:700;letter-spacing:-.5px;margin-bottom:14px}
+  h1 em{font-style:normal;color:var(--pink)}
+  .sub{color:var(--dim);font-size:15px;max-width:720px}
+
+  .reality{
+    margin-top:22px;padding:16px 20px;
+    background:var(--card);border:1px solid var(--line);
+    border-left:3px solid var(--pink);border-radius:0 10px 10px 0;
+    font-size:14px;color:var(--dim);
+  }
+  .reality b{color:var(--txt)}
+
+  /* ---------- 搜索 ---------- */
+  .toolbar{
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+    margin:30px 0 26px;
+  }
+  #q{
+    flex:1;min-width:240px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--txt);border-radius:10px;
+    padding:11px 16px;font-size:14px;outline:none;
+    transition:border-color .2s;
+  }
+  #q:focus{border-color:var(--pink)}
+  #q::placeholder{color:var(--dim2)}
+  .count{font-size:13px;color:var(--dim2);white-space:nowrap}
+
+  /* ---------- 分类 ---------- */
+  section{margin-bottom:38px}
+  .sec-head{
+    display:flex;align-items:baseline;gap:12px;
+    margin-bottom:6px;padding-bottom:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .sec-num{
+    font-size:13px;color:var(--pink);font-weight:700;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .sec-title{font-size:19px;font-weight:700}
+  .sec-why{font-size:13px;color:var(--dim2);margin-left:auto;text-align:right}
+  .sec-desc{font-size:14px;color:var(--dim);margin:10px 0 16px}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:20px 22px;margin-bottom:14px;
+    transition:border-color .2s, transform .2s;
+  }
+  .card:hover{border-color:rgba(255,95,162,.45);transform:translateY(-1px)}
+  .card-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .name{font-size:17px;font-weight:700}
+  .tag{
+    font-size:11px;padding:2px 9px;border-radius:999px;
+    border:1px solid var(--line);color:var(--dim);white-space:nowrap;
+  }
+  .tag.star{color:var(--gold);border-color:rgba(242,196,100,.4);background:rgba(242,196,100,.08)}
+  .tag.pink{color:var(--pink);border-color:rgba(255,95,162,.4);background:var(--pink-soft)}
+  .tag.green{color:var(--green);border-color:rgba(63,191,143,.35);background:rgba(63,191,143,.08)}
+  .card p{font-size:14px;color:var(--dim);margin-bottom:14px}
+  .card p b{color:var(--txt);font-weight:600}
+
+  .links{display:flex;flex-direction:column;gap:8px}
+  .link-row{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card2);border:1px solid var(--line);
+    border-radius:8px;padding:9px 12px;
+  }
+  .link-row .lt{font-size:13px;color:var(--txt);flex:1;min-width:0}
+  .link-row .lt small{color:var(--dim2);display:block;font-size:11.5px;margin-top:1px}
+  .btn{
+    font-size:12px;text-decoration:none;white-space:nowrap;
+    padding:5px 13px;border-radius:6px;
+    border:1px solid rgba(255,95,162,.45);
+    color:var(--pink);background:var(--pink-soft);
+    transition:background .2s;cursor:pointer;font-family:inherit;
+  }
+  .btn:hover{background:rgba(255,95,162,.25)}
+  .btn.ghost{border-color:var(--line);color:var(--dim);background:transparent}
+  .btn.ghost:hover{border-color:var(--pink);color:var(--pink)}
+
+  /* ---------- 组合建议 ---------- */
+  .combo{
+    background:linear-gradient(135deg,rgba(255,95,162,.07),transparent 60%);
+    border:1px solid rgba(255,95,162,.3);
+    border-radius:14px;padding:26px 28px;margin-top:44px;
+  }
+  .combo h2{font-size:20px;margin-bottom:16px}
+  .combo h2 em{font-style:normal;color:var(--pink)}
+  .combo ol{list-style:none;counter-reset:c}
+  .combo li{
+    counter-increment:c;position:relative;padding-left:38px;
+    margin-bottom:14px;font-size:14px;color:var(--dim);
+  }
+  .combo li::before{
+    content:counter(c);position:absolute;left:0;top:2px;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--pink-soft);border:1px solid rgba(255,95,162,.4);
+    color:var(--pink);font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .combo li b{color:var(--txt)}
+
+  .tips{
+    margin-top:22px;padding:16px 20px;
+    background:var(--card);border:1px dashed var(--line);border-radius:10px;
+    font-size:13.5px;color:var(--dim);
+  }
+  .tips b{color:var(--pink)}
+
+  footer{
+    margin-top:46px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--dim2);text-align:center;
+  }
+  .hidden{display:none!important}
+  @media(max-width:640px){
+    body{padding:32px 16px 60px}
+    h1{font-size:26px}
+    .sec-why{display:none}
+    .link-row{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">RUSSIAN · BILIBILI</span>
+    <h1>俄语学习 UP 主导航<br><em>汉译俄补给站</em></h1>
+    <p class="sub">配合《汉译俄核心方法》使用。方法管方向，这些账号管弹药 —— 语料、耳朵、评判标准。</p>
+
+    <div class="reality">
+      <b>先说实话：</b>B 站没有专门系统讲「汉译俄方法论」的 UP 主，这个领域太小众。但有四类账号能从不同角度补缺 —— 按下方优先级取用即可。搜索关键词建议用「俄译汉 / 中式俄语 / 俄语翻译」，直接搜「汉译俄」基本搜不到东西。
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="q" type="text" placeholder="搜索：翻译 / 母语者 / 口语 / 专八 / MTI …">
+    <span class="count" id="count"></span>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section data-cat="翻译">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">翻译专业向</span>
+      <span class="sec-why">最接近「汉译俄」的硬内容</span>
+    </div>
+    <p class="sec-desc">国内俄语圈最成体系的团队，讲师出自北外/上外，CATTI 一级笔译审稿。B 站只有讲座切片，系统课付费 —— 但免费切片里的真题拆解已经很有营养。</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">叶琳俄语</span>
+        <span class="tag star">⭐ 首选</span>
+        <span class="tag pink">翻译方法论</span>
+        <span class="tag">付费课为主</span>
+      </div>
+      <p>考研/MTI 讲座里直接拆解<b>俄汉翻译采分点</b>。MTI 那场会讲考研翻译题怎么踩点、怎么避免翻译腔，是这份教学页最好的「实战校验器」。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">中央民族大学 · 俄语语言文学讲座<small>53:44 · 2023-04-04</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV1v24y157EZ" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">北京第二外国语学院 · 俄语 MTI 讲座<small>1:02:15 · 2023-04-04 · 翻译采分点</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV1NM4y1m7ce" target="_blank" rel="noopener">打开</a>
+        </div>
+        <div class="link-row">
+          <span class="lt">UP 主主页<small>space.bilibili.com/48488621</small></span>
+          <a class="btn ghost" href="https://space.bilibili.com/48488621/" target="_blank" rel="noopener">主页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section data-cat="母语者 俄罗斯人">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">俄语母语者</span>
+      <span class="sec-why">听俄罗斯人怎么组织句子</span>
+    </div>
+    <p class="sec-desc">教学页里那些「思维差异」，在这些人的视频里是活的。比背十条规则管用。</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">1课俄语 · 安德烈老师</span>
+        <span class="tag star">⭐ 首选</span>
+        <span class="tag green">俄罗斯人</span>
+        <span class="tag">全免费</span>
+      </div>
+      <p>俄罗斯人用中文讲俄语，1000+ 节课。特点是<b>不抠语法，只让你重复我说的句子</b> —— 正好是「摆脱翻译腔」的活教材：母语者的语序和搭配习惯，听多了自然会长在身上。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">1课俄语（主视频）<small>2024-06-26 · 为中国人开设的免费俄语课</small></span>
+          <a class="btn" href="https://bilibili.com/video/BV1t53MedEUS/" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">俄罗斯弗拉德（Влад）</span>
+        <span class="tag pink">中俄思维差异</span>
+        <span class="tag green">俄罗斯人</span>
+      </div>
+      <p>圣彼得堡人，《非正式会谈》俄罗斯代表。发《全俄语 Q&A》《俄语吐槽》系列，<b>讲中俄文化差异特别地道</b>，中文极好，几乎没有理解门槛。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">相关主页入口<small>space.bilibili.com/3493291997792526 · 可顺藤摸瓜找到其投稿</small></span>
+          <a class="btn" href="https://space.bilibili.com/3493291997792526" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section data-cat="口语 地道 语料">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">口语 / 地道表达</span>
+      <span class="sec-why">汉译俄的「语料库」</span>
+    </div>
+    <p class="sec-desc">把词放回剧情语境里，才能知道什么时候用、什么语气用。</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">鱼子酱字幕组</span>
+        <span class="tag star">⭐ 首选</span>
+        <span class="tag pink">中俄对照</span>
+      </div>
+      <p>逐集整理《战斗民族养成记》口语表述。<b>нувориш（暴发户）、до ишачьей пасхи（猴年马月）</b>这类词，放回剧情里才有生命力 —— 汉译俄最缺的就是这种「带语气的对应」。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">战斗民族养成记 11 · 中俄双语字幕<small>2021-05-05 · 配套口语表述整理</small></span>
+          <a class="btn" href="https://www.bilibili.com/video/BV1V64y127st" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section data-cat="基础 系统 入门 专四 专八 语法">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">系统打基础</span>
+      <span class="sec-why">语法底子要补就看这里</span>
+    </div>
+    <p class="sec-desc">如果变格变位、动词体还含糊，先补基础再谈翻译。三位都是长年更新的系统课账号。</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">娜塔莎俄语</span>
+        <span class="tag">教材网课最全</span>
+      </div>
+      <p>《走遍俄罗斯》《黑大俄语》《大学俄语》全套同步网课，企业认证账号。<b>教材覆盖面最广</b>，适合跟着课本逐课推进。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">娜塔莎俄语主页<small>space.bilibili.com/338550485</small></span>
+          <a class="btn ghost" href="https://space.bilibili.com/338550485/" target="_blank" rel="noopener">主页</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">萨沙俄语</span>
+        <span class="tag">专四专八真题</span>
+        <span class="tag pink">讲接格</span>
+      </div>
+      <p>专四专八真题解析 + <b>每日单词讲解接格与常考词组</b>。「这个词接什么格」正是汉译俄最容易翻车的地方，这个账号是专项补给。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">萨沙俄语主页<small>space.bilibili.com/400999277</small></span>
+          <a class="btn ghost" href="https://space.bilibili.com/400999277/" target="_blank" rel="noopener">主页</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">辣蛙俄语</span>
+        <span class="tag">零基础到高级</span>
+        <span class="tag green">真人辅导</span>
+      </div>
+      <p>俄语专业毕业在职老师，零基础入门到高级系统课，更新勤。<b>入门到精通一条线</b>，不用自己拼资源。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">辣蛙俄语主页<small>space.bilibili.com/3493094353799270</small></span>
+          <a class="btn ghost" href="https://space.bilibili.com/3493094353799270/" target="_blank" rel="noopener">主页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section data-cat="方法论 额外">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">意外收获</span>
+      <span class="sec-why">一段比教程实在的方法论自白</span>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="name">某俄语翻译字幕组的停更说明</span>
+        <span class="tag pink">方法论</span>
+      </div>
+      <p>这个账号已停更，但停更公告里有一段<b>关于汉译俄的坦诚自白</b>，比很多教程都实在 —— 讲翻译不是字词一一对应，也讲了 AI 翻译对人工的冲击。五分钟，值得看。</p>
+      <div class="links">
+        <div class="link-row">
+          <span class="lt">频道停更说明（含翻译方法论自述）<small>b23.tv/270Upy3</small></span>
+          <a class="btn" href="https://b23.tv/270Upy3" target="_blank" rel="noopener">打开</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 组合建议 ============ -->
+  <div class="combo">
+    <h2>怎么用？<em>三步组合法</em></h2>
+    <ol>
+      <li><b>立标准</b> —— 先看叶琳俄语的 MTI 讲座，知道阅卷老师在意什么、翻译腔错在哪。<b>方法没有评判标准是空的。</b></li>
+      <li><b>养耳朵</b> —— 每天 20 分钟安德烈老师或弗拉德，让母语者的语序和搭配往脑子里渗。<b>规则背十遍，不如耳朵听熟一遍。</b></li>
+      <li><b>攒弹药</b> —— 刷《战斗民族养成记》时开个备忘录，把「带语气的对应」记下来。遇到中文句子先自己想怎么翻，再对照原文。<b>语料没有方法是乱的。</b></li>
+    </ol>
+    <div class="tips">
+      <b>💡 搜索技巧：</b>在 B 站搜「汉译俄」基本搜不到东西。改搜 <b>俄译汉 / 中式俄语 / 俄语翻译 / 俄语接格</b>，能翻出十倍量的相关视频。
+    </div>
+  </div>
+
+  <footer>
+    俄语学习 UP 主导航 · 黑粉配色 · 链接均经核实<br>
+    配套资料：《汉译俄核心方法_教学页.html》
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var total = cards.length;
+
+  function update(){
+    var kw = q.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(c){
+      var sec = c.closest('section');
+      var text = (c.textContent + ' ' + (sec.getAttribute('data-cat')||'')).toLowerCase();
+      var show = !kw || text.indexOf(kw) > -1;
+      c.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    sections.forEach(function(s){
+      var any = Array.prototype.slice.call(s.querySelectorAll('.card'))
+        .some(function(c){ return !c.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !any);
+    });
+    count.textContent = kw ? ('匹配 ' + visible + ' / ' + total + ' 个账号') : ('共 ' + total + ' 个账号 · 5 类');
+  }
+
+  q.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>
