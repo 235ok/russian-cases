@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>检索 · 俄语学习知识库</title>
+<style>
+  :root{--bg:#0a0a0f;--card:#15151d;--line:#2a2a35;--txt:#e8e6e3;--dim:#8b8794;--pink:#ff5fa2;--soft:#ffa8cd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 24px 80px}
+  a{color:var(--soft)}
+  h1{font-size:1.9rem;margin:0 0 6px}h1 span{color:var(--pink)}
+  .sub{color:var(--dim);margin:0 0 28px;font-size:.92rem}
+  #q{width:100%;padding:16px 18px;font-size:1.05rem;background:var(--card);color:var(--txt);
+     border:1px solid var(--line);border-radius:10px;outline:none}
+  #q:focus{border-color:var(--pink)}
+  .hint{color:var(--dim);font-size:.85rem;margin:10px 0 26px}
+  .hint code{background:#1e1e28;padding:2px 6px;border-radius:4px;color:var(--soft)}
+  .group{margin:0 0 26px}
+  .group h2{font-size:.95rem;color:var(--pink);letter-spacing:1px;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .res{display:block;background:var(--card);border:1px solid var(--line);border-radius:9px;
+       padding:13px 16px;margin:0 0 9px;text-decoration:none;color:var(--txt);transition:.15s}
+  .res:hover{border-color:var(--pink);transform:translateX(3px)}
+  .res .t{color:var(--soft);font-weight:600}
+  .res .p{color:var(--dim);font-size:.78rem;margin:3px 0 0;word-break:break-all}
+  .res .b{color:var(--dim);font-size:.84rem;margin:5px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  mark{background:rgba(255,95,162,.28);color:#fff;border-radius:2px}
+  .empty{color:var(--dim);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+  .foot{margin-top:40px;color:var(--dim);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>检索<span>知识库</span></h1>
+  <p class="sub">输入中文、俄文或文件名，即时筛选全部 37 份材料 · 点结果直接打开</p>
+  <input id="q" type="search" placeholder="例如：二格 / по / 形动词 / Урок6 / селят / 前置词…" autocomplete="off" autofocus>
+  <p class="hint">试试：<code>二格</code> <code>по</code> <code>形动词</code> <code>重音</code> <code>Урок4</code> <code>生词</code> <code>思维差异</code></p>
+  <div id="out"></div>
+  <p class="foot"><a href="index.html">← 返回首页</a> · 数据来自 <code>search-index.json</code>，每次仓库更新自动生成</p>
+</div>
+<script>
+const CAT_ORDER=['根目录','01-语法','00-方法','02-词汇','03-课文预习','04-文学与诗歌','05-资源导航'];
+let data=[];
+fetch('search-index.json').then(r=>r.json()).then(d=>{data=d;render('');}).catch(e=>{
+  document.getElementById('out').innerHTML='<div class="empty">索引加载失败：'+e+'</div>';
+});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hi(s,q){
+  if(!q)return esc(s);
+  const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+  return esc(s).replace(re,'<mark>$1</mark>');
+}
+function render(q){
+  const out=document.getElementById('out');
+  const ql=q.trim().toLowerCase();
+  let hits=data;
+  if(ql){
+    hits=data.filter(it=>{
+      const hay=[it.title,it.brief,it.path,it.cat,it.ext].join(' ').toLowerCase();
+      // 多词 AND：每个词都要命中
+      return ql.split(/\s+/).every(t=>hay.includes(t));
+    });
+  }
+  if(!hits.length){out.innerHTML='<div class="empty">没有匹配。换个词试试，或去 <a href="index.html">首页地图</a> 按目录找。</div>';return;}
+  const by={};
+  hits.forEach(it=>{(by[it.cat]=by[it.cat]||[]).push(it);});
+  let cats=Object.keys(by);
+  cats.sort((a,b)=>{
+    const ia=CAT_ORDER.indexOf(a),ib=CAT_ORDER.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib);
+  });
+  let html='';
+  cats.forEach(c=>{
+    html+='<div class="group"><h2>'+esc(c)+' · '+by[c].length+'</h2>';
+    by[c].forEach(it=>{
+      html+='<a class="res" href="'+encodeURI(it.path)+'">'
+          +'<div class="t">'+hi(it.title,ql)+'</div>'
+          +'<div class="p">'+hi(it.path,ql)+' · '+esc(it.ext.toUpperCase())+'</div>'
+          +(it.brief?'<div class="b">'+hi(it.brief,ql)+'</div>':'')
+          +'</a>';
+    });
+    html+='</div>';
+  });
+  out.innerHTML=html;
+}
+document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+</script>
+</body>
+</html>
