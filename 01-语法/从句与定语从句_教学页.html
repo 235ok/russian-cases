@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>从句与定语从句 · 区别与联系</title>
+<style>
+:root{--bg:#0a0a0f;--card:#14141c;--line:#2a2a35;--txt:#e8e6e3;--dim:#8b8794;--pink:#ff5fa2;--soft:#ffa8cd;--ok:#7fd1a8;--bad:#ff7b91;--gold:#e3c07b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding:42px 26px 80px}
+h1{font-size:2rem;margin:0 0 8px}h1 span{color:var(--pink)}
+.sub{color:var(--dim);margin:0 0 30px}
+h2{font-size:1.3rem;color:var(--pink);margin:38px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{font-size:1.06rem;color:var(--soft);margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#1b1219,#14141c);border:1px solid var(--pink);border-radius:12px;padding:20px 24px;margin:18px 0 28px}
+.ru{font-family:"Times New Roman",Georgia,serif;font-size:1.07em}
+.hl{color:var(--pink);font-weight:600}
+.good{color:var(--ok)}.bad{color:var(--bad)}.gold{color:var(--gold)}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#1b1b25;color:var(--soft);font-weight:600}
+code{background:#1e1e28;padding:2px 6px;border-radius:4px;color:var(--soft)}
+.tree{font-family:ui-monospace,Consolas,monospace;font-size:.87rem;line-height:1.95;white-space:pre-wrap}
+.tree .b{color:var(--pink)}.tree .g{color:var(--dim)}.tree .y{color:var(--gold)}
+.ex{background:#12121a;border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:8px;padding:13px 16px;margin:10px 0}
+.ex .num{display:inline-block;background:var(--pink);color:#0a0a0f;font-weight:700;border-radius:5px;padding:0 7px;margin-right:8px}
+.cn{color:var(--dim)}
+.note{background:#171720;border:1px dashed var(--line);border-radius:8px;padding:12px 16px;color:var(--dim);font-size:.9rem;margin:14px 0}
+.tag{display:inline-block;border:1px solid var(--pink);color:var(--soft);border-radius:20px;padding:2px 12px;font-size:.8rem;margin-right:8px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--soft);font-size:.9rem}
+.ans{color:var(--dim);font-size:.9rem;padding:8px 0 0 14px;border-left:2px solid var(--line)}
+.foot{color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+@media print{body{background:#fff;color:#000}.wrap{max-width:none}h1,h2,h3,.hl,.tag,.num{color:#000}table th{background:#eee;color:#000}.card,.ex,.note,.hero{border-color:#999;background:#fff}details>summary{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>从句 <span>vs</span> 定语从句</h1>
+  <p class="sub">先纠正一个分类错误：它们不是并列关系 · 依据黄颖《新编俄语语法》第十九章 p430 及权威俄语教学资料</p>
+
+  <div class="hero">
+    <span class="tag">先破题</span>
+    <b class="gold">"从句"是大类，"定语从句"是大类里的一种。</b><br>
+    就像"水果"和"苹果"——你不会问"水果和苹果有什么区别"，因为苹果<b>就是</b>水果的一种。<br>
+    真正该问的是：<b class="hl">定语从句在主从复合句这个大家族里，凭什么单独占一格？它和其他从句差在哪？</b>
+  </div>
+
+  <h2>一、知识导图（把层级看清楚）</h2>
+  <div class="card tree"><span class="b">复合句</span>（сложное предложение，两个及以上分句）
+├─ <span class="b">并列复合句</span>（第十八章 p423）
+│   └─ 分句平等：и / а / но / или　例：Я чита́ю, а он пи́шет.
+├─ <span class="b">主从复合句</span>（第十九章 p430）　<span class="g">← "从句"通常指这里</span>
+│   ├─ 主句（главное）+ 从句（придато́чное），分句不平等
+│   ├─ <span class="y">★ 带限定从句 = 定语从句（p431）</span>　← 你问的第二个词
+│   │   ├─ 说明名词（名词修饰句）
+│   │   └─ 说明代词（代词修饰句，p436）
+│   ├─ 带说明从句（что / чтобы，p437）
+│   ├─ 带目的 / 原因 / 条件 / 时间 / 处所 / 比较 / 让步 / 结果 / 接续从句…
+│   └─ 共 12 类，全靠<b>连接词/关联词 + 从句职能</b>区分
+└─ <span class="b">无连接词复合句</span>（第二十章 p476）
+    └─ 靠冒号、破折号、逗号连接</div>
+
+  <div class="note"><b>术语对齐</b>：中文教材里的「定语从句」「限定从句」「修饰从句」指的都是同一个东西——俄语 <span class="ru">придато́чное определи́тельное</span>（限定从句）。黄颖书用"带限定从句的主从复合句"，其他教材用"带修饰从句的主从复句"——<b>名字不同，一回事</b>。</div>
+
+  <h2>二、两个概念各自是什么</h2>
+
+  <h3>1. 从句（придато́чное предложение）—— 一个"岗位"概念</h3>
+  <div class="card">
+    从句不是一个具体的句型，而是<b>主从复合句里"从属那个分句"的统称</b>。它的识别标志有两个：<br>
+    ① 有<b>主从连接词或关联词</b>（что / что́бы / е́сли / когда́ / потому́ что / which 类的 который…）；<br>
+    ② 语法上依赖主句——不能独立成句。<br>
+    <span class="ru">Я зна́ю, <span class="hl">что он прие́хал</span>.</span>　我知道<span class="hl">他来了</span>。<br>
+    <span class="cn">这里 «что он прие́хал» 是从句，但它<b>不是</b>定语从句——它是"说明从句"（说明"我知道"的内容）。</span>
+  </div>
+
+  <h3>2. 定语从句（限定从句）—— 一个"职能"概念</h3>
+  <div class="card">
+    它的职能很专一：<b>像形容词一样，说明主句里某个名词/代词的"什么样的、哪一本、哪一位"</b>。<br>
+    <span class="ru">Это студе́нт, <span class="hl">кото́рый учи́лся в на́шей гру́ппе</span>.</span>　这就是那位在我们班学习过的学生。<br>
+    <span class="cn">从句说明「студе́нт」是"哪一位"——这就是定语职能，所以叫定语从句。</span>
+  </div>
+
+  <h2>三、真正的区别：三个维度</h2>
+  <table>
+    <tr><th>维度</th><th>从句（泛指）</th><th>定语从句（特指一种）</th></tr>
+    <tr><td><b>层级</b></td><td>大类：主从复合句里所有从属分句的统称</td><td>小类：12 类从句中的第 1 类</td></tr>
+    <tr><td><b>职能</b></td><td>可以是主语、补语、状语、定语…什么角色都当</td><td><b>只当定语</b>——限定名词/代词</td></tr>
+    <tr><td><b>回答的问题</b></td><td>看类型：什么内容（说明）、为什么（原因）、什么时候（时间）…</td><td><b>哪个？什么样的？</b>（which one / what kind）</td></tr>
+    <tr><td><b>典型关联词</b></td><td>что, что́бы, е́сли, когда́, потому́ что, хотя́…</td><td><b>кото́рый</b>（最常用）、како́й、кто、что、чей、где、куда́</td></tr>
+    <tr><td><b>位置</b></td><td>视类型可在主句前、中、后</td><td><b>紧跟被说明的名词之后</b>（俄语定语在名词后，正好和中文相反）</td></tr>
+  </table>
+
+  <div class="ex">
+    <div class="stem"><span class="num">对比</span><span class="ru">① Я зна́ю, <span class="hl">что он прие́хал</span>.<br>② Я зна́ю студе́нта, <span class="hl">кото́рый прие́хал</span>.</span></div>
+    <div class="cn">① 我知道<b>他来了</b>——从句说明"知道的内容"→ 说明从句。<br>② 我认识<b>那位来了的学生</b>——从句说明"哪个学生"→ 定语从句。</div>
+    <details><summary>点开看：怎么一眼判断？</summary><div class="ans">
+      <b>问自己一句</b>：去掉从句后，主句里是不是有个名词"缺了个定语"？<br>
+      ① 去掉后 «Я зна́ю»（我知道）——完整，"知道什么"是内容，不是定语。<br>
+      ② 去掉后 «Я зна́ю студе́нта»（我认识一个学生）——学生还在，但"哪个"没说清 → 从句在给它当定语。<br>
+      <span class="good">口诀</span>：<b>能问"哪一个"的是定语从句；问"什么内容/为什么/什么时候"的是其他从句。</b>
+    </div></details>
+  </div>
+
+  <h2>四、定语从句的两大核心关联词（专四必考）</h2>
+
+  <h3>1. кото́рый —— "就是同一个"</h3>
+  <div class="card">
+    <span class="ru">Принеси́ мне ту кни́гу, <span class="hl">о кото́рой ты мне говори́л</span>.</span><br>
+    <span class="cn">把<b>你跟我说的那本书</b>拿来。</span><br>
+    <b>变格规则</b>：性、数跟<b>被说明的名词</b>一致（кни́га → кото́рая）；格由它在<b>从句里的角色</b>决定（这里 о + 六格 → о кото́рой）。<br>
+    <span class="bad">中文母语者的坑</span>：中文"的"字不变形，俄语关联词要<b>同时管两头</b>——性数看主句名词，格看从句角色。这是造句最容易被扣分的地方。
+  </div>
+
+  <h3>2. како́й —— "同一类，但不是同一个"</h3>
+  <div class="card">
+    <span class="ru">Я дал ему́ слова́рь, <span class="hl">кото́рый я то́лько что купи́л</span>.<br>Я дал ему́ слова́рь, <span class="hl">како́й вы неда́вно купи́ли</span>.</span><br>
+    <span class="cn">第一句：我给了他<b>我刚买的那本词典</b>（同一本）。<br>第二句：我给了他<b>你最近买的那种词典</b>（同类，但另一本）。</span>
+    <div class="note" style="margin:10px 0 0"><b>专四陷阱</b>：这两句不能互换！кото́рый 指"同一个"，како́й 指"这一类"。考试常拿这对做辨析。</div>
+  </div>
+
+  <table>
+    <tr><th>关联词</th><th>指什么</th><th>特别说明</th></tr>
+    <tr><td><b>кото́рый</b></td><td>同一个（人/物都可）</td><td>有性数格变化；最常用，优先想到它</td></tr>
+    <tr><td><b>како́й</b></td><td>同一<b>类</b>，非同一个</td><td>常与指示词 тако́й 呼应：«така́я ночь, каку́ю я никогда́ не ви́дел»</td></tr>
+    <tr><td><b>кто</b></td><td>人（who）</td><td>只指人、口语色彩；相当于"кого́рый 指人"的简版</td></tr>
+    <tr><td><b>что</b></td><td>物（that）</td><td>只有一二格形式，作从句主语或直宾</td></tr>
+    <tr><td><b>где / куда́ / когда́</b></td><td>地点/方向/时间</td><td>可替换 «в кото́ром / куда́ / в кото́ром»，如 «дом, где роди́лся Ле́нин»</td></tr>
+  </table>
+
+  <h2>五、专四难度练习（8 题）</h2>
+
+  <div class="ex"><div class="stem"><span class="num">1</span>Э́то студе́нт, ____ учи́лся в на́шей гру́ппе.　（这就是那位在我们班学习过的学生）</div>
+    <details><summary>点开看答案</summary><div class="ans">**кото́рый** — 指人且是从句主语，一格；性数跟 студе́нт（阳性单数）。<span class="cn">中文：这就是那位在我们班学习过的学生。</span><br><b>路径</b>：说明"哪个学生"→ 定语从句；从句缺主语 → 一格；被说明词阳性 → кото́рый。<br><span class="good">可换</span>：кто（口语），但考试优先 кото́рый。</div></details></div>
+
+  <div class="ex"><div class="stem"><span class="num">2</span>Принеси́ мне кни́гу, ____ ты мне говори́л.　（把你跟我说的那本书拿来）</div>
+    <details><summary>点开看答案</summary><div class="ans">**о кото́рой** — 从句动词 говори́ть 要求 о + 六格；кни́га 阴性单数 → о кото́рой。<span class="cn">中文：把你跟我说的那本书拿来。</span><br><b>路径</b>：性数看主句名词（кни́га → которая），格看从句动词要求（говори́ть о ком/чём → 六格）。两头都要管。</div></details></div>
+
+  <div class="ex"><div class="stem"><span class="num">3</span>Вот дом, ____ роди́лся Ле́нин.　（这就是列宁出生的那座房子）</div>
+    <details><summary>点开看答案</summary><div class="ans">**где**（＝ в кото́ром）— 地点关联词，从句缺"在哪里"的地点状语。<span class="cn">中文：这就是列宁出生的那座房子。</span><br><b>路径</b>：从句成分齐全（роди́лся 不及物），缺的是地点 → где；换成 в кото́ром 也对，但 где 更自然。</div></details></div>
+
+  <div class="ex"><div class="stem"><span class="num">4</span>Я дал ему́ слова́рь, ____ вы неда́вно купи́ли.　（我给了他你最近买的那种词典）</div>
+    <details><summary>点开看答案</summary><div class="ans">**како́й** — 中文明确说"那种"（同类但非同一本）→ како́й，<b>不能</b>用 кото́рый。<span class="cn">中文：我给了他你最近买的那种词典。</span><br><b>路径</b>：先问"同一个还是同一类"——"那种"＝同一类 → како́й；若改成"那本"才是 кото́рый。这是专四经典辨析。</div></details></div>
+
+  <div class="ex"><div class="stem"><span class="num">5</span>Я зна́ю, ____ он прие́хал.　（我知道他来了）</div>
+    <details><summary>点开看答案</summary><div class="ans">**что** — 这是<b>说明从句</b>不是定语从句！说明"知道的内容"。<span class="cn">中文：我知道他来了。</span><br><b>路径</b>：去掉从句 «Я зна́ю» 完整，问"知道什么"而非"哪个"→ 说明从句 → что。<br><span class="bad">错</span>：~~кото́рый~~（前面没有可被限定的名词）。</div></details></div>
+
+  <div class="ex"><div class="stem"><span class="num">6</span>У меня́ есть полное собра́ние сочине́ний Пу́шкина, стихи́ ____ я о́чень люблю́.　（我有普希金全集，我很喜欢他的诗）</div>
+    <details><summary>点开看答案</summary><div class="ans">**кото́рого** — 非一致定语：кото́рый 二格修饰从句里的 стихи́（"他的诗"＝ стихи́collection），性数跟 собра́ние（中性单数）→ кото́рого。<span class="cn">中文：我有普希金全集，我很喜欢（其中）他的诗。</span><br><b>路径</b>：关联词在从句中作 стихи́ 的非一致定语（"谁的诗"）→ 二格；性数仍看主句被说明词 собра́ние。原书 p431 例。</div></details></div>
+
+  <div class="ex"><div class="stem"><span class="num">7</span>Э́то была́ така́я ночь, ____ я никогда́ не ви́дела ра́ньше.　（那是一个我从未见过的夜晚）</div>
+    <details><summary>点开看答案</summary><div class="ans">**каку́ю** — 主句有指示词 така́я，从句用 како́й 呼应（"那样的…"）；ви́деть 要求四格 → каку́ю。<span class="cn">中文：那是一个我以前从未见过的夜晚。</span><br><b>路径</b>：看到 тако́й/така́я → 想到 како́й；格由从句动词 ви́деть 决定（四格），性数跟 ночь（阴性单数）→ каку́ю。<br><span class="bad">错</span>：~~что~~（说明从句的关联词，不能作限定从句的非一致定语）。</div></details></div>
+
+  <div class="ex"><div class="stem"><span class="num">8</span>改错：Я купи́л кни́гу, что я говори́л о ней.　（我买了那本我说过的书）</div>
+    <details><summary>点开看答案</summary><div class="ans">**Я купи́л кни́гу, о кото́рой я говори́л.** — 定语从句里 что 只有一二格，不能带前置词；"谈论某物"要求 о + 六格 → 必须用 о кото́рой。<span class="cn">中文：我买了那本我说过的书。</span><br><b>路径</b>：从句里有前置词 о → что 出局 → о кото́рой（кни́га 阴性六格）。</div></details></div>
+
+  <h2>六、答案速查</h2>
+  <table>
+    <tr><th>题</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><td>答案</td><td>кото́рый</td><td>о кото́рой</td><td>где</td><td>како́й</td><td>что</td><td>кото́рого</td><td>каку́ю</td><td>о кото́рой</td></tr>
+  </table>
+
+  <p class="foot"><b>依据</b>：黄颖《新编俄语语法》第十九章「主从复合句」PDF p430–436（限定从句 p431、代词修饰句 p436）、第十八章 p423；联网核验沪江俄语知识库「限定从句是主从复合句的一种」及超星慕课俄语语法（кото́рый vs како́й 同一/同类之别）。变位与重音按黄颖书规则。<br>
+  <b>相关</b>：[六格总纲](俄语六格总整理_v2.md) · [词条模板](../06-词条库/词条模板与写作规范.md) · [中俄思维差异与汉译俄](中俄思维差异与汉译俄_教学页.html)。</p>
+</div>
+</body>
+</html>
